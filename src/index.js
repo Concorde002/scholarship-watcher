@@ -13,8 +13,8 @@ import { dateKey, fingerprint, itemId, mapLimit, similarTitles, daysUntil } from
 import { loadSeen, loadStore, markSeen, pruneSeen, saveSeen, saveStore, updateStore, writeDigestFiles } from './store.js';
 import { prepareDigest, renderHtml, renderText, subjectFor } from './digest.js';
 import { describeMailConfig, sendDigest, sendTestEmail } from './mailer.js';
-import { installSchedule, nextRunAt, removeSchedule, scheduleStatus } from './schedule.js';
-import { buildSourceStatuses, loadStatus, saveStatus } from './status.js';
+import { installSchedule, nextRunAt, removeSchedule, runDue, scheduleStatus } from './schedule.js';
+import { buildSourceStatuses, lastDigestSentAt, loadStatus, recordDigestSent, saveStatus } from './status.js';
 import { loadProfile } from './profile.js';
 import { checkCatalogPages, evaluateCatalog, findProgram, loadCatalog } from './catalog.js';
 import { matchItem } from './match.js';
@@ -59,6 +59,8 @@ Options for "run":
   --verbose                   Log each source and classification count
   --refresh-catalog           Re-read every renowned program's official page now
   --no-catalog                Skip the renowned-program page checks
+  --if-due                    Only run if today's scheduled digest has not gone out
+                              yet (the installed schedule uses this hourly)
 
 Options for "schedule":
   --time HH:MM                Daily run time (24-hour), default 08:00
@@ -194,9 +196,23 @@ async function verifyCandidates(store, profile, config, { now, useLlm }) {
   return { checked: candidates.length, dropped };
 }
 
+function localStamp(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 async function commandRun(options) {
   const config = loadConfig();
   const startedAt = new Date();
+  if (options.ifDue) {
+    const time = options.time || process.env.SCHEDULE_TIME || '08:00';
+    const check = runDue({ time, lastSentAt: lastDigestSentAt(), now: startedAt });
+    if (!check.due) {
+      log(`${localStamp(startedAt)} · digest already sent ${localStamp(check.last)} · next after ${localStamp(nextRunAt(time, startedAt))}`);
+      return;
+    }
+    log(`${localStamp(startedAt)} · digest due for ${localStamp(check.slot)}${check.last ? ` (last sent ${localStamp(check.last)})` : ''}`);
+  }
   let useLlm = options.llm ? true : options.noLlm ? false : config.useLlm;
   if (useLlm && config.llmModel && !/^[^/\s]+\/[^/\s]+/.test(config.llmModel)) {
     logWarn(`OPENCODE_MODEL "${config.llmModel}" is not in provider/model form. Skipping AI review for this run.`);
@@ -495,6 +511,7 @@ async function commandRun(options) {
     emailStatus.error = 'No matches and SEND_EMPTY is off';
     emailStatus.sent = null;
     writeRunStatus();
+    if (!options.dryRun) recordDigestSent({ day: digest.day, how: 'nothing-to-send' });
     log('No matches today and SEND_EMPTY is off. Nothing sent.');
     return;
   }
@@ -525,9 +542,11 @@ async function commandRun(options) {
     }
     emailStatus.sent = true;
     emailStatus.transport = result.transport;
+    recordDigestSent({ sentAt: emailStatus.at, day: digest.day, how: 'email' });
     log(`Email sent to ${config.mail.to} via ${result.transport}.`);
   } else {
     emailStatus.error = mailStatus.reason;
+    recordDigestSent({ day: digest.day, how: 'local' });
     logWarn(`No email configured (${mailStatus.reason}). Local mode: digest written only.`);
     console.log(`\n${text}\n`);
   }
@@ -748,7 +767,8 @@ async function commandSchedule(options) {
       ? `Daily schedule installed for ${result.time} (${result.file}).`
       : `Schedule written to ${result.file}, but not confirmed by launchctl.`,
   );
-  log(`Run it now with: ${result.command}`);
+  log(`It checks every hour and at login, and sends once a day after ${result.time}: a run missed while the computer was off, asleep or offline goes out later.`);
+  log(`Send one now with: ${result.command}`);
 }
 
 async function main() {
@@ -761,6 +781,7 @@ async function main() {
       'no-wait': { type: 'boolean', default: false },
       'refresh-catalog': { type: 'boolean', default: false },
       'no-catalog': { type: 'boolean', default: false },
+      'if-due': { type: 'boolean', default: false },
       llm: { type: 'boolean', default: false },
       limit: { type: 'string' },
       verbose: { type: 'boolean', short: 'v', default: false },
@@ -791,6 +812,7 @@ async function main() {
     noWait: values['no-wait'],
     refreshCatalog: values['refresh-catalog'],
     noCatalog: values['no-catalog'],
+    ifDue: values['if-due'],
     llm: values.llm,
     limit: values.limit,
     verbose: values.verbose,

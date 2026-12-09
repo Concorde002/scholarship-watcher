@@ -15,6 +15,7 @@ export const paths = {
   store: join(ROOT, 'data', 'opportunities.json'),
   seen: join(ROOT, 'data', 'seen.json'),
   status: join(ROOT, 'data', 'status.json'),
+  lastDigest: join(ROOT, 'data', 'last-digest.json'),
   env: join(ROOT, '.env'),
   logs: join(ROOT, 'data', 'logs'),
 };

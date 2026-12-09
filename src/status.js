@@ -24,6 +24,35 @@ export function saveStatus(status) {
 }
 
 /**
+ * When the last digest actually went out. The hourly schedule uses it to decide
+ * whether today's digest is still owed. Falls back to the last run's status so
+ * an existing install does not send an extra digest after upgrading.
+ */
+export function lastDigestSentAt() {
+  try {
+    if (existsSync(paths.lastDigest)) {
+      const record = JSON.parse(readFileSync(paths.lastDigest, 'utf8'));
+      if (record?.sentAt) return record.sentAt;
+    }
+  } catch {
+    // fall through to the status file
+  }
+  const status = loadStatus();
+  return status?.kind === 'run' && status.email?.sent && status.email.at ? status.email.at : null;
+}
+
+export function recordDigestSent({ sentAt = new Date().toISOString(), day = null, how = 'email' } = {}) {
+  try {
+    mkdirSync(paths.data, { recursive: true });
+    const temp = `${paths.lastDigest}.tmp`;
+    writeFileSync(temp, `${JSON.stringify({ sentAt, day, how }, null, 2)}\n`, { mode: 0o600 });
+    renameSync(temp, paths.lastDigest);
+  } catch (error) {
+    console.warn(`[watcher] Could not write ${paths.lastDigest}: ${error.message}`);
+  }
+}
+
+/**
  * Merge the configured source list with this run's fetch results.
  * Disabled and skipped sources stay visible so the dashboard can explain them.
  */
