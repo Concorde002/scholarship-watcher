@@ -23,6 +23,26 @@ export function nextRunAt(time = '08:00', now = new Date()) {
   return next;
 }
 
+/** Most recent scheduled run time at or before `now` (local time). */
+export function lastSlot(time = '08:00', now = new Date()) {
+  const { hour, minute } = parseScheduleTime(time);
+  const slot = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute, 0, 0);
+  if (slot > now) slot.setDate(slot.getDate() - 1);
+  return slot;
+}
+
+/**
+ * The installed job wakes every hour and at login, but a run is due only when
+ * no digest has gone out since the most recent scheduled time. A Mac that was
+ * off or offline at that time catches up later; a failed send retries hourly.
+ */
+export function runDue({ time = '08:00', lastSentAt = null, now = new Date() } = {}) {
+  const slot = lastSlot(time, now);
+  const last = lastSentAt ? new Date(lastSentAt) : null;
+  const due = !last || Number.isNaN(last.getTime()) || last < slot;
+  return { due, slot, last };
+}
+
 function xmlEscape(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -70,6 +90,9 @@ function plistXml({ hour, minute }) {
     <string>${xmlEscape(process.execPath)}</string>
     <string>${xmlEscape(join(paths.root, 'src', 'index.js'))}</string>
     <string>run</string>
+    <string>--if-due</string>
+    <string>--time</string>
+    <string>${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}</string>
   </array>
   <key>WorkingDirectory</key>
   <string>${xmlEscape(paths.root)}</string>
@@ -82,15 +105,15 @@ function plistXml({ hour, minute }) {
     <key>TZ</key>
     <string>${xmlEscape(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC')}</string>
   </dict>
+  <!-- Wakes every hour at :${String(minute).padStart(2, '0')} and at login; "run --if-due" only sends when the
+       ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')} digest has not gone out yet, so a missed or failed run catches up. -->
   <key>StartCalendarInterval</key>
   <dict>
-    <key>Hour</key>
-    <integer>${hour}</integer>
     <key>Minute</key>
     <integer>${minute}</integer>
   </dict>
   <key>RunAtLoad</key>
-  <false/>
+  <true/>
   <key>ProcessType</key>
   <string>Background</string>
   <key>StandardOutPath</key>
@@ -130,14 +153,15 @@ export function installSchedule({ time = '08:00' } = {}) {
       file,
       time: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
       loaded: Boolean(state),
-      command: `launchctl kickstart -k gui/${uid()}/${LABEL}`,
+      command: 'npm run run',
     };
   }
 
   if (process.platform === 'linux') {
     mkdirSync(paths.logs, { recursive: true });
     const marker = '# scholarship-watcher';
-    const line = `${minute} ${hour} * * * cd "${paths.root}" && "${process.execPath}" "${join(paths.root, 'src', 'index.js')}" run >> "${join(paths.logs, 'cron.log')}" 2>&1 ${marker}`;
+    // Hourly at the configured minute; "run --if-due" only sends when the daily digest is still owed.
+    const line = `${minute} * * * * cd "${paths.root}" && "${process.execPath}" "${join(paths.root, 'src', 'index.js')}" run --if-due --time ${hour}:${String(minute).padStart(2, '0')} >> "${join(paths.logs, 'cron.log')}" 2>&1 ${marker}`;
     const current = quietExec('crontab', ['-l']);
     const kept = current
       .split('\n')
@@ -177,7 +201,8 @@ export function removeSchedule() {
   return { platform: process.platform, removed: false, file: null };
 }
 
-export function scheduleStatus() {  if (process.platform === 'darwin') {
+export function scheduleStatus() {
+  if (process.platform === 'darwin') {
     const file = launchAgentFile();
     const installed = existsSync(file);
     const loaded = installed ? Boolean(quietExec('launchctl', ['print', `gui/${uid()}/${LABEL}`])) : false;

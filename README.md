@@ -98,7 +98,7 @@ Decisions live in `data/decisions.json`; the newest decision wins.
 6. **Extracts the application deadline and the event/program dates** (not the other way around).
 7. **Matches** everything against your profile and the renowned-program catalog (above), then builds the tracker. Without a profile, the digest groups items as apply today, closing this week, new today and still open.
 8. **Emails you** via SMTP or Resend, including on days with no matches. If email is not configured yet, it writes the digest to `data/digests/` and prints it.
-9. **Runs daily** through macOS `launchd` or Linux `cron`.
+9. **Runs daily** through macOS `launchd` or Linux `cron`, and catches up if the computer was off, asleep or offline at the scheduled time.
 10. **Shows your list in a local dashboard** at `http://127.0.0.1:8787`, with Save / Applied / Later / Not for me buttons. Source health, email status and run countdown are on `/status`.
 
 ## The filter is deliberately strict
@@ -334,6 +334,14 @@ npm run schedule -- --remove         # remove it
 - **Linux:** adds a marked line to your user crontab.
 - **Windows:** use Task Scheduler with `node C:\path\to\scholarship-watcher\src\index.js run`.
 
+**You get one digest a day, even on a laptop.** The job wakes every hour (and at login) and runs `run --if-due`, which only does the work when no digest has gone out since the scheduled time. So:
+
+- On time: at 08:00 the digest is due and goes out; the hourly checks after it do nothing until tomorrow's 08:00.
+- Asleep: launchd runs the missed check as soon as the Mac wakes.
+- Off or offline: the next hourly check (or your next login) sends it. A failed send retries every hour, and the state is not advanced until it succeeds.
+
+The time of the last successful send is kept in `data/last-digest.json`. The computer has to be on at some point in the day; nothing runs while it is off.
+
 Logs:
 
 ```text
@@ -341,10 +349,10 @@ data/logs/launchd.out.log
 data/logs/launchd.err.log
 ```
 
-Run it immediately without waiting for the schedule:
+Send a digest now, without waiting for the schedule:
 
 ```bash
-launchctl kickstart -k gui/$(id -u)/com.scholarshipwatcher.daily
+npm run run
 ```
 
 ## Commands
@@ -376,6 +384,7 @@ node src/index.js run --llm              # enable AI verification for this run
 node src/index.js run --verbose          # per-source and per-item detail
 node src/index.js run --refresh-catalog  # re-read every catalog program's official page
 node src/index.js run --no-catalog       # skip the catalog page checks
+node src/index.js run --if-due           # only if today's digest has not gone out (used by the schedule)
 ```
 
 ## Sources
@@ -453,7 +462,7 @@ Set `"enabled": false` to keep a source documented without fetching it. `npm run
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | — / `465` / `true` | SMTP server |
 | `SMTP_USER` / `SMTP_PASS` | — | SMTP credentials |
 | `RESEND_API_KEY` | — | Use Resend instead of SMTP |
-| `SCHEDULE_TIME` | `08:00` | Time used by `npm run schedule` |
+| `SCHEDULE_TIME` | `08:00` | Daily digest time used by `npm run schedule` and `run --if-due` |
 | `SEND_EMPTY` | `true` | Send a short digest even when nothing matched |
 | `SAVE_WITHOUT_EMAIL` | `false` | Advance state when no email is configured (local-only mode) |
 | `MAX_AGE_DAYS` | `60` | Ignore feed items older than this |
@@ -565,7 +574,7 @@ The Instagram browser profile is at `data/instagram/profile/`. It contains sessi
 
 **A source is red in `npm run check-sources`.** That source is blocking the request (Cloudflare, timeout, changed markup). The rest of the run continues. Fix the feed/URL or disable the source.
 
-**The scheduled job does not run.** Check `launchctl print gui/$(id -u)/com.scholarshipwatcher.daily` and the logs under `data/logs/`. Reinstall with `npm run schedule -- --time 08:00`.
+**The scheduled job does not run.** Check `launchctl print gui/$(id -u)/com.scholarshipwatcher.daily` and the logs under `data/logs/`: every hourly check logs either `digest due` or `digest already sent`. Reinstall with `npm run schedule -- --time 08:00`.
 
 **Too many items.** Tighten `MAX_AGE_DAYS`, or disable Telegram/Instagram sources in `config/sources.json`. The digest only shows 20 new items per day.
 
