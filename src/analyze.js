@@ -1,5 +1,6 @@
 import { collapseWhitespace, dateKey, daysUntil, truncate } from './util.js';
-import { extractAgePolicy } from './eligibility.js';
+import { FACTS_VERSION, detectDelivery, detectLevels, extractAgePolicy } from './eligibility.js';
+import { extractGeo, normalizePlaces } from './geo.js';
 
 const MONTHS = {
   january: 1, jan: 1,
@@ -421,6 +422,9 @@ export function classify(item, { now = new Date() } = {}) {
   const deadlineInfo = extractDeadline(text, now);
   const eventDate = extractEventDate(text);
   const age = extractAgePolicy(text);
+  const delivery = detectDelivery(text);
+  const geo = extractGeo(text);
+  const level = detectLevels({ title: item.title, text });
   const fee = analyzeFees(text);
   const fullHits = activeHits(FULLY_FUNDED, text, { checkAfter: false });
   const negativeHits = activeHits(NOT_FULLY_FUNDED, text, { checkAfter: false });
@@ -475,6 +479,12 @@ export function classify(item, { now = new Date() } = {}) {
     eventDate,
     under18: age.under18,
     ageLabel: age.label,
+    minAge: age.minAge,
+    maxAge: age.maxAge,
+    format: delivery.format,
+    geo,
+    levels: level.levels,
+    factsVersion: FACTS_VERSION,
     daysLeft,
     reason,
     confidence:
@@ -513,8 +523,38 @@ export function mergeVerdict(item, verdict) {
       ? truncate(verdict.ageRange.trim(), 40)
       : item.ageLabel ?? null;
 
+  const intOrNull = (value) => (Number.isInteger(value) && value >= 8 && value <= 90 ? value : null);
+  const minAge = verdict.minAge === undefined ? item.minAge ?? null : intOrNull(verdict.minAge);
+  const maxAge = verdict.maxAge === undefined ? item.maxAge ?? null : intOrNull(verdict.maxAge);
+  const format = ['in-person', 'online', 'hybrid'].includes(verdict.format) ? verdict.format : item.format ?? 'unknown';
+  const allowed = normalizePlaces(verdict.eligibleCountries);
+  const excluded = normalizePlaces(verdict.excludedCountries) ?? [];
+  const geo =
+    allowed === null
+      ? item.geo ?? { restricted: null, allowed: [], except: [], evidence: null }
+      : {
+          restricted: allowed.length > 0 && !allowed.includes('ANY'),
+          allowed: allowed.length ? allowed : ['ANY'],
+          except: excluded,
+          evidence: `AI: ${(Array.isArray(verdict.eligibleCountries) ? verdict.eligibleCountries : [verdict.eligibleCountries]).join(', ')}`.slice(0, 120),
+        };
+  const knownLevels = ['high-school', 'undergraduate', 'graduate', 'phd', 'professional'];
+  const levels = Array.isArray(verdict.educationLevels)
+    ? verdict.educationLevels.filter((level) => knownLevels.includes(level))
+    : item.levels ?? [];
+  const programStart = /^\d{4}-\d{2}-\d{2}$/.test(String(verdict.programStart ?? '')) ? verdict.programStart : item.programStart ?? null;
+  const renown = Number.isInteger(verdict.renown) ? Math.min(3, Math.max(0, verdict.renown)) : item.renown ?? 0;
+
   return {
     ...item,
+    minAge,
+    maxAge,
+    format,
+    geo,
+    levels,
+    programStart,
+    renown,
+    factsVersion: FACTS_VERSION,
     status: accepted ? 'accepted' : 'rejected',
     fullyFunded: verdict.fullyFunded,
     applicationFee: verdict.applicationFee ? 'charged' : 'none-stated',

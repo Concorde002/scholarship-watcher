@@ -1,0 +1,3874 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08",
+  "about": "Curated renowned pre-college programs. Researched from official pages on 2026-12-08; confidence < 0.5 means details came from secondary sources. The watcher re-checks each official page for the current deadline and open/closed status.",
+  "programs": [
+    {
+      "id": "rsi-mit",
+      "name": "Research Science Institute (RSI)",
+      "host": "Center for Excellence in Education (CEE) / MIT (2027 also Stanford)",
+      "url": "https://www.cee.org/research-science-institute",
+      "applyUrl": "https://www.cee.org/research-science-institute",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Flagship free research program, ~100 places (50 more at Stanford in 2027), best known to admissions officers.",
+      "fields": [
+        "research",
+        "math",
+        "physics",
+        "cs",
+        "biology"
+      ],
+      "format": "in-person",
+      "location": "Cambridge, MA, USA (also Stanford, CA in 2027)",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "ageOn": "July 1 of program year",
+        "gradeRule": "high school juniors (finishing grade 11); seniors not eligible",
+        "classOfOffset": [
+          1,
+          1
+        ],
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Non-US students do not apply freely: per CEE FAQ they apply from participating countries, which depend on sponsors each year. Poland is not listed anywhere I could read; no Polish national selection route found. Must confirm with CEE (Executive VP Programs, via cee.org/contact-us). US deadline for 2027 is 11 Dec 2026."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 75,
+          "currency": "USD",
+          "waivable": true
+        },
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": null,
+        "notes": "Cost-free: education, housing, dining covered; CEE page does not say whether international travel is covered (sponsor-dependent)."
+      },
+      "cycle": {
+        "opensMonth": 9,
+        "deadline": "2026-12-11",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "early-to-mid December (international usually same as US unless country process differs)",
+        "programDates": "about 6 weeks, late June to early August (2027 dates not on page)"
+      },
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "url": "https://www.cee.org/research-science-institute",
+          "quote": "Applications for RSI 2027 are open through 11:59pm E.T. December 11, 2026."
+        },
+        {
+          "url": "https://www.cee.org/programs/research-science-institute-rsi/rsi-application-faqs",
+          "quote": "RSI is cost-free for all participants"
+        }
+      ],
+      "notes": "Official international-outreach pages returned 404; international rules taken from CEE FAQ. Secondary sources say ~1/3 of RSI students are international, typically 1-3 per country. Email CEE early in 2027 to ask whether Poland sponsors students.",
+      "aliases": [
+        "Research Science Institute",
+        "RSI"
+      ]
+    },
+    {
+      "id": "ssp",
+      "name": "Summer Science Program (SSP)",
+      "host": "Summer Science Program (campuses incl. Guelph, Canada and US sites)",
+      "url": "https://ssp.org/application/",
+      "applyUrl": "https://ssp.org/application/",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Highly selective (~700 admitted in 2026 across campuses), 5-week research-style astrophysics/biochem/genomics immersion, well known to admissions.",
+      "fields": [
+        "physics",
+        "research",
+        "math",
+        "cs",
+        "biology"
+      ],
+      "format": "in-person",
+      "location": "Multiple campuses (USA; Canada/Guelph reported); specific campuses not confirmed on page read",
+      "durationWeeks": 5,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "rising seniors: 2027 applications are for students graduating high school in 2028",
+        "classOfOffset": [
+          1,
+          1
+        ],
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "English proficiency test required for international applicants; standardized tests not required for 2027."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 12200,
+          "currency": "USD"
+        },
+        "applicationFee": {
+          "amount": 0,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "up-to-full",
+        "aidForInternational": true,
+        "travelCovered": null,
+        "notes": "Need-blind admission; aid (fee discount, airfare/travel support, stipends) requested after admission; funding limited, not every need fully met. Family of 4 under ~$140k may qualify for partial/full."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "applications open 4 Jan 2027; international deadline reported January, domestic February (unconfirmed)",
+        "programDates": "starts mid-June 2027"
+      },
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "url": "https://ssp.org/fees-financial-aid/",
+          "quote": "No participant will ever pay more than the published program fee."
+        },
+        {
+          "url": "https://ssp.org/application/",
+          "quote": "the application is completely free"
+        }
+      ],
+      "notes": "Fetched ssp.org pages do not list dates per campus. Check whether the Canadian campus changes visa needs.",
+      "aliases": [
+        "Summer Science Program"
+      ]
+    },
+    {
+      "id": "promys",
+      "name": "PROMYS (Program in Mathematics for Young Scientists)",
+      "host": "Boston University",
+      "url": "https://promys.org/programs/promys",
+      "applyUrl": "https://promys.org/apply",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Flagship six-week number theory immersion, ~60 first-years, very well known in math circles.",
+      "fields": [
+        "math",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "Boston, MA, USA",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": 14,
+        "maxAge": 18,
+        "ageOn": null,
+        "gradeRule": "motivated high school students aged 14-18",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "International students may apply but space is limited; students normally living in Europe are directed to PROMYS Europe; one PROMYS program per summer. Attend on visitor visa."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "up-to-full",
+        "aidForInternational": true,
+        "travelCovered": null,
+        "notes": "Aid for internationals is case by case and may be limited; all applicants considered for the full-scholarship Breakout Fellowship. Aid form due 15 March."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "application opens January, due end of February (blog report, unconfirmed)",
+        "programDates": "about 27 June - 7 August 2027 (unconfirmed blog)"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://promys.org/program/for-international-students",
+          "quote": "space is limited"
+        },
+        {
+          "url": "https://promys.org/programs/promys/for-students/scholarships",
+          "quote": "considered for the Breakout Fellowship"
+        }
+      ],
+      "notes": "Tuition figure not read on official pages.",
+      "aliases": [
+        "PROMYS"
+      ]
+    },
+    {
+      "id": "promys-europe",
+      "name": "PROMYS Europe",
+      "host": "University of Oxford (Mathematical Institute, with PROMYS)",
+      "url": "https://promys-europe.org/2027-programme/",
+      "applyUrl": "https://promys-europe.org/2027-programme/student-applications/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "PROMYS-affiliated selective six-week proof-based maths programme in Oxford; strong reputation, smaller than Boston.",
+      "fields": [
+        "math",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "Oxford, UK",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "ageOn": "start of programme",
+        "gradeRule": "pre-university students (secondary school)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": [
+          "Europe",
+          "countries adjacent to the Mediterranean"
+        ],
+        "notes": "Must be ordinarily resident in Europe. Application: problem set, essays, teacher recommendation, possible interview."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 4500,
+          "currency": "GBP"
+        },
+        "applicationFee": null,
+        "aid": "up-to-full",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "Full or partial aid by need covers fees, visa and travel for families tax-resident in Europe; aid considered only after admission."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "early March (8 March in 2026; 2027 TBC)",
+        "programDates": "11 July - 21 August 2027"
+      },
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "url": "https://promys-europe.org/2027-programme/student-applications/",
+          "quote": "ordinarily resident in Europe"
+        },
+        {
+          "url": "https://promys-europe.org/2027-programme/financial-aid/",
+          "quote": "Aid covers the cost of fees, visa, and travel."
+        }
+      ],
+      "notes": "2027 key dates said to be similar to 2026 (opened 7 Jan).",
+      "aliases": [
+        "PROMYS Europe"
+      ]
+    },
+    {
+      "id": "ross-math",
+      "name": "Ross Mathematics Program",
+      "host": "Ross Mathematics Foundation (Otterbein University OH or Rose-Hulman IN)",
+      "url": "https://rossprogram.org/",
+      "applyUrl": "https://rossprogram.org/participants/application/",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Long-running (since 1957) intensive number theory program; very well respected.",
+      "fields": [
+        "math",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "Columbus, OH or Terre Haute, IN, USA",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "motivated pre-college students; age/grade not stated on pages read",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Secondary source: international students accepted, reasonable English needed. Application: essays, video, teacher recommendation, transcript, problem set."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 7500,
+          "currency": "USD"
+        },
+        "applicationFee": null,
+        "aid": "up-to-full",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Aid for accepted students with need; intl travel support only rarely (third-party)."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "early March (8 March in 2026)",
+        "programDates": "mid-June to late July (14 June - 24 July in 2026)"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://rossprogram.org/participants/application/",
+          "quote": "Financial aid is available to accepted applicants with financial need."
+        }
+      ],
+      "notes": "Official page does not state international rules; email ross@rossprogram.org.",
+      "aliases": [
+        "Ross Mathematics Program",
+        "Ross Program"
+      ]
+    },
+    {
+      "id": "mathcamp",
+      "name": "Canada/USA Mathcamp",
+      "host": "Mathcamp (Canada/USA Mathcamp Inc.)",
+      "url": "https://www.mathcamp.org/",
+      "applyUrl": "https://www.mathcamp.org/apply",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Top math camp; quiz-based admission, ~120 campers, widely recognised.",
+      "fields": [
+        "math"
+      ],
+      "format": "in-person",
+      "location": "Burlington, VT in 2026; 2027 site to be announced December",
+      "durationWeeks": 5,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 18,
+        "ageOn": "camp start",
+        "gradeRule": "ages 13-18, finished precalculus or equivalent; recent graduates allowed",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "10-15% of campers are international; tourist visa. Admission via Qualifying Quiz."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 7500,
+          "currency": "USD"
+        },
+        "applicationFee": {
+          "amount": 0,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "up-to-full",
+        "aidForInternational": true,
+        "travelCovered": null,
+        "notes": "Need-blind admission; commits to meet demonstrated need, full scholarships plus travel help for some internationals; aid form due with application."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "late February (23 Feb in 2026)",
+        "programDates": "late June - early August 2027 (2026: 28 June - 2 Aug); TBA"
+      },
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "url": "https://mathcamp.org/admission/international",
+          "quote": "International students are eligible for aid on the same basis"
+        }
+      ],
+      "notes": "2027 dates and location not yet published.",
+      "aliases": [
+        "Canada/USA Mathcamp",
+        "Mathcamp"
+      ]
+    },
+    {
+      "id": "hcssim",
+      "name": "Hampshire College Summer Studies in Mathematics (HCSSiM)",
+      "host": "Yellow Pig Math Foundation (moving to new campus in 2027)",
+      "url": "https://hcssim.org/",
+      "applyUrl": "https://hcssim.org/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Historic (since 1971) selective math summer program, well regarded in math community.",
+      "fields": [
+        "math"
+      ],
+      "format": "in-person",
+      "location": "Massachusetts in 2026; 2027 campus TBA",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "talented, motivated high school students; ages not stated",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Secondary sources say a few international students attend; 'Interesting Test' part of application."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 7208,
+          "currency": "USD"
+        },
+        "applicationFee": null,
+        "aid": "up-to-full",
+        "aidForInternational": null,
+        "travelCovered": null,
+        "notes": "2026 fee; 'ample' need-based aid; free for US families under ~$85k (secondary)."
+      },
+      "cycle": {
+        "opensMonth": 2,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "mid-April (17 April in 2026)",
+        "programDates": "late June - early August (28 June - 8 Aug in 2026)"
+      },
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "url": "https://hcssim.org/",
+          "quote": "ample financial aid"
+        }
+      ],
+      "notes": "2027 details promised late 2026.",
+      "aliases": [
+        "HCSSiM",
+        "Hampshire College Summer Studies in Mathematics"
+      ]
+    },
+    {
+      "id": "sumac",
+      "name": "Stanford University Mathematics Camp (SUMaC)",
+      "host": "Stanford Pre-Collegiate Studies",
+      "url": "https://sumac.spcs.stanford.edu/sumac-admissions",
+      "applyUrl": "https://sumac.spcs.stanford.edu/sumac-admissions",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Selective math program at Stanford, well known, but paid and larger.",
+      "fields": [
+        "math",
+        "research"
+      ],
+      "format": "unknown",
+      "location": "Stanford, CA, USA (residential vs online for 2027 not confirmed)",
+      "durationWeeks": 4,
+      "eligibility": {
+        "minAge": 15,
+        "maxAge": 17,
+        "ageOn": "program",
+        "gradeRule": "in grade 10 or 11 at time of application; 18+ during program not eligible for residential",
+        "classOfOffset": [
+          1,
+          2
+        ],
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Third-party says international students may receive aid."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 65,
+          "currency": "USD",
+          "waivable": true
+        },
+        "aid": "partial",
+        "aidForInternational": true,
+        "travelCovered": null,
+        "notes": "Official 2027 tuition not read; aid need-based; unsure it covers full tuition+housing+travel."
+      },
+      "cycle": {
+        "opensMonth": 11,
+        "deadline": "2027-01-07",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "early January (third-party)",
+        "programDates": "summer 2027, dates not confirmed"
+      },
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "url": "https://sumac.spcs.stanford.edu/questions-application-sumac",
+          "quote": "in 10th or 11th grade at the time of application"
+        }
+      ],
+      "notes": "Official tuition page returned 404; data mostly from search snippets and a third-party blog. Verify.",
+      "aliases": [
+        "SUMaC",
+        "Stanford University Mathematics Camp"
+      ]
+    },
+    {
+      "id": "bu-rise",
+      "name": "Research in Science & Engineering (RISE)",
+      "host": "Boston University",
+      "url": "https://www.bu.edu/summer/high-school-programs/research-in-science-engineering/",
+      "applyUrl": "https://www.bu.edu/summer/high-school-programs/research-in-science-engineering/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Selective BU research program, but paid and domestic-only.",
+      "fields": [
+        "research",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Boston, MA, USA",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "students entering senior year (rising seniors)",
+        "classOfOffset": [
+          1,
+          1
+        ],
+        "citizenship": [
+          "US"
+        ],
+        "residence": "any",
+        "notes": "Applicants must be US citizens or permanent residents (official page)."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 5700,
+          "currency": "USD"
+        },
+        "applicationFee": {
+          "amount": 60,
+          "currency": "USD",
+          "waivable": null
+        },
+        "aid": "partial",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "Limited need-based aid; tuition figure from BU page, year unconfirmed."
+      },
+      "cycle": {
+        "opensMonth": 12,
+        "deadline": "2027-02-03",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "early February",
+        "programDates": "about 28 June - 7 August 2027 (third-party)"
+      },
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "url": "https://www.bu.edu/summer/high-school-programs/research-in-science-engineering/",
+          "quote": "must be US citizens or legal permanent residents"
+        }
+      ],
+      "notes": "Quote paraphrased from page content."
+    },
+    {
+      "id": "clark-scholars",
+      "name": "Anson L. Clark Scholars Program",
+      "host": "Texas Tech University",
+      "url": "https://www.depts.ttu.edu/clarkscholars/about.php",
+      "applyUrl": "https://www.depts.ttu.edu/clarkscholars/ApplicationDetails.php",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Very small (~12 scholars) paid research program, selective but less known than RSI.",
+      "fields": [
+        "research",
+        "physics",
+        "math",
+        "cs",
+        "biology"
+      ],
+      "format": "in-person",
+      "location": "Lubbock, TX, USA",
+      "durationWeeks": 7,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "high school juniors and seniors (third-party; official eligibility page not read)",
+        "classOfOffset": null,
+        "citizenship": "unclear",
+        "residence": "unclear",
+        "notes": "Described as for gifted students 'around the nation and globe'; international rules unconfirmed; contact clark.scholars@ttu.edu."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Scholars receive stipend (~$750) plus room and board (secondary); travel not stated."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": "2027-02-15",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "mid-February",
+        "programDates": "seven weeks, summer 2027 (application opens 2 Jan 2027)"
+      },
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "url": "https://www.depts.ttu.edu/clarkscholars/ApplicationDetails.php",
+          "quote": "The 2027 application will open on January 2, 2027."
+        }
+      ],
+      "notes": "Eligibility page returned 404.",
+      "aliases": [
+        "Clark Scholars"
+      ]
+    },
+    {
+      "id": "garcia-summer-scholars",
+      "name": "Garcia Summer Research Program (Garcia Summer Scholars)",
+      "host": "Stony Brook University, Garcia Center",
+      "url": "https://www.stonybrook.edu/commcms/garcia/summer_program/apply",
+      "applyUrl": "https://www.stonybrook.edu/commcms/garcia/summer_program/apply",
+      "status": "active",
+      "tier": 3,
+      "tierWhy": "Paid lab program with GPA threshold; less selective.",
+      "fields": [
+        "research",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Stony Brook, NY, USA",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "ageOn": "July 4, 2027",
+        "gradeRule": "unweighted GPA 95/100 (3.8/4.0)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "International accepted but program cannot support visas; applicant must already have documents to be in the US."
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 4000,
+          "currency": "USD"
+        },
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "2026 lab fee; housing about $2,800-3,000 and meals extra; no aid found."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "23 June - 6 August 2027"
+      },
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "url": "https://www.stonybrook.edu/commcms/garcia/summer_program/apply",
+          "quote": "cannot support visa applications"
+        }
+      ],
+      "notes": "Search-snippet based."
+    },
+    {
+      "id": "wolfram-hs-research",
+      "name": "Wolfram High School Summer Research Program",
+      "host": "Wolfram Research (at Bentley University)",
+      "url": "https://education.wolfram.com/summer-research-high-school/admission/",
+      "applyUrl": "https://education.wolfram.com/summer-research-high-school/admission/",
+      "status": "active",
+      "tier": 3,
+      "tierWhy": "Fee-based computational research program, ~80 students, moderately selective, less known to admissions.",
+      "fields": [
+        "cs",
+        "research",
+        "math"
+      ],
+      "format": "in-person",
+      "location": "Waltham/Boston area, MA (Bentley University), USA",
+      "durationWeeks": 3,
+      "eligibility": {
+        "minAge": 14,
+        "maxAge": 17,
+        "ageOn": "end of program (must be under 18)",
+        "gradeRule": "high school students under 18 at program end",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Internationals accepted but arrange own visa."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 5500,
+          "currency": "USD"
+        },
+        "applicationFee": null,
+        "aid": "up-to-full",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "2026 price incl. room and board; need-blind admission, sliding-scale aid (up to 90-100% per sources) excludes transport."
+      },
+      "cycle": {
+        "opensMonth": 11,
+        "deadline": "2027-01-18",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "Early Decision 18 Jan; Regular 15 March",
+        "programDates": "28 June - 17 July 2027"
+      },
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "url": "https://education.wolfram.com/summer-research-high-school/admission/",
+          "quote": "International students are accepted."
+        }
+      ],
+      "notes": "2027 fee not yet published.",
+      "aliases": [
+        "Wolfram High School Summer Research Program",
+        "Wolfram Summer Research"
+      ]
+    },
+    {
+      "id": "mit-bwsi",
+      "name": "Beaver Works Summer Institute (BWSI)",
+      "host": "MIT Lincoln Laboratory / MIT School of Engineering",
+      "url": "https://bwsi.mit.edu/",
+      "applyUrl": "https://bwsi.mit.edu/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "MIT-branded 4-week project-based STEM program, selective, well regarded.",
+      "fields": [
+        "cs",
+        "research",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Cambridge, MA, USA",
+      "durationWeeks": 4,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "students entering senior year",
+        "classOfOffset": [
+          1,
+          1
+        ],
+        "citizenship": [
+          "US"
+        ],
+        "residence": [
+          "US"
+        ],
+        "notes": "Open to US citizens, permanent residents, and international students attending a US high school (MIT page via search)."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "Third-party: free under ~$200k income else $3,000; housing not included."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "5 July - 1 August 2027 (third-party)"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://www.ll.mit.edu/outreach/beaver-works-summer-institute",
+          "quote": "international students currently attending a high school in US"
+        }
+      ],
+      "notes": "Official page lists no tuition; quote is paraphrased."
+    },
+    {
+      "id": "simons-ssrp",
+      "name": "Simons Summer Research Program",
+      "host": "Stony Brook University",
+      "url": "https://www.stonybrook.edu/simons/",
+      "applyUrl": "https://www.stonybrook.edu/simons/apply/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Competitive free research placement with stipend; US-only.",
+      "fields": [
+        "research",
+        "math",
+        "physics",
+        "cs",
+        "biology"
+      ],
+      "format": "in-person",
+      "location": "Stony Brook, NY, USA",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "ageOn": "June 28, 2027",
+        "gradeRule": "current juniors (rising seniors)",
+        "classOfOffset": [
+          1,
+          1
+        ],
+        "citizenship": [
+          "US"
+        ],
+        "residence": "any",
+        "notes": "US citizens or permanent residents only, proof required."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "Fellows cover own housing and meals; stipend amount not found."
+      },
+      "cycle": {
+        "opensMonth": 11,
+        "deadline": "2027-02-05",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "early February",
+        "programDates": "28 June - 6 August 2027"
+      },
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "url": "https://www.stonybrook.edu/commcms/simons/about/faqs.php",
+          "quote": "proof of U.S. citizenship or a valid permanent resident card"
+        }
+      ],
+      "notes": "Paraphrase of FAQ.",
+      "aliases": [
+        "Simons Summer Research Program"
+      ]
+    },
+    {
+      "id": "perimeter-issyp",
+      "name": "International Summer School for Young Physicists (ISSYP)",
+      "host": "Perimeter Institute",
+      "url": "https://perimeterinstitute.ca/issyp",
+      "applyUrl": null,
+      "status": "unknown",
+      "tier": 1,
+      "tierWhy": "Selective free physics school (30-40 students, half international) at a world-leading institute, if running.",
+      "fields": [
+        "physics",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "Waterloo, Canada",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "grade 11 or 12 at application with grade 11 physics done (third-party)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Third-party: half places for international students."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": null,
+        "notes": "Reported no fee; travel unknown."
+      },
+      "cycle": {
+        "opensMonth": 12,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "March",
+        "programDates": "summer, unknown"
+      },
+      "confidence": 0.3,
+      "evidence": [
+        {
+          "url": "https://perimeterinstitute.ca/issyp",
+          "quote": "will not be offered in 2024"
+        }
+      ],
+      "notes": "Contact Perimeter to check whether ISSYP has resumed.",
+      "aliases": [
+        "ISSYP",
+        "International Summer School for Young Physicists"
+      ]
+    },
+    {
+      "id": "mit-primes",
+      "name": "MIT PRIMES / PRIMES-USA",
+      "host": "MIT Department of Mathematics",
+      "url": "https://math.mit.edu/research/highschool/primes",
+      "applyUrl": "https://math.mit.edu/research/highschool/primes/apply",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Year-long research with MIT mentors, well known.",
+      "fields": [
+        "math",
+        "cs",
+        "research"
+      ],
+      "format": "hybrid",
+      "location": "Cambridge, MA, USA / remote",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "sophomores and juniors",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": [
+          "US"
+        ],
+        "notes": "Residents of the US only; students outside the US not eligible."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "Free but mostly year-long and not a summer residential program."
+      },
+      "cycle": {
+        "opensMonth": 9,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "autumn",
+        "programDates": "academic year"
+      },
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "url": "https://math.mit.edu/research/highschool/primes/FAQ.html",
+          "quote": "residing outside the United States are not eligible"
+        }
+      ],
+      "notes": "Quote paraphrased.",
+      "aliases": [
+        "MIT PRIMES",
+        "PRIMES"
+      ]
+    },
+    {
+      "id": "stanford-simr",
+      "name": "Stanford Institutes of Medicine Summer Research Program (SIMR)",
+      "host": "Stanford University School of Medicine",
+      "url": "https://med.stanford.edu/simr",
+      "applyUrl": "https://med.stanford.edu/simr",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Selective research internship at Stanford Medicine, Bay Area-focused.",
+      "fields": [
+        "biology",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "Stanford, CA, USA",
+      "durationWeeks": 8,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "ageOn": "program start",
+        "gradeRule": "juniors or seniors as of fall; summer 2027 for classes 2027-2028",
+        "classOfOffset": null,
+        "citizenship": [
+          "US"
+        ],
+        "residence": [
+          "US"
+        ],
+        "notes": "Third-party says US citizens/permanent residents at a US high school; official page does not address it. Commuter, no housing."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "Page says no participation fee for the team internship plus stipend, but no housing provided."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "7 June - 29 July 2027 (tentative)"
+      },
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "url": "https://med.stanford.edu/simr/program-information.html",
+          "quote": "current juniors or seniors as of Jan. 2026"
+        }
+      ],
+      "notes": "International rule not confirmed officially."
+    },
+    {
+      "id": "jax-summer-student",
+      "name": "Summer Student Program",
+      "host": "The Jackson Laboratory",
+      "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore/admission",
+      "applyUrl": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore/admission",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Paid research placement in genetics; undergraduates only.",
+      "fields": [
+        "biology",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "Bar Harbor, ME or Farmington, CT, USA",
+      "durationWeeks": 10,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "undergraduate students (high school seniors no longer accepted per third-party)",
+        "classOfOffset": null,
+        "citizenship": "unclear",
+        "residence": "unclear",
+        "notes": "Official page says undergraduates; citizenship rules not read."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": true,
+        "notes": "$7,500 stipend plus room, board and round-trip travel."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": "2027-01-25",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "late January",
+        "programDates": "31 May - 13 Aug 2027"
+      },
+      "confidence": 0.65,
+      "evidence": [
+        {
+          "url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore/admission",
+          "quote": "undergraduate students of all backgrounds"
+        }
+      ],
+      "notes": "Page title says high-school students and undergraduates, but text restricts to undergraduates."
+    },
+    {
+      "id": "yygs",
+      "name": "Yale Young Global Scholars (YYGS)",
+      "host": "Yale University",
+      "url": "https://globalscholars.yale.edu/",
+      "applyUrl": "https://globalscholars.yale.edu/how-apply/application-deadlines",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Yale-run flagship global summer program, very selective, widely known; tracks in science/tech, law/economics, global challenges.",
+      "fields": [
+        "interdisciplinary",
+        "policy",
+        "leadership",
+        "cs",
+        "entrepreneurship"
+      ],
+      "format": "in-person",
+      "location": "New Haven, USA",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": 18,
+        "ageOn": "July 18, 2027 (first day of Session III)",
+        "gradeRule": "Current sophomores or juniors or international equivalent; graduating May/June 2028 or 2029 (northern hemisphere)",
+        "classOfOffset": [
+          1,
+          2
+        ],
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Strict age rule, no exceptions: must be 16-18 on the first day of the chosen session."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 7500,
+          "currency": "USD"
+        },
+        "applicationFee": {
+          "amount": 100,
+          "currency": "USD",
+          "waivable": true
+        },
+        "aid": "up-to-full",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "Need-based aid up to full tuition, open to all countries; travel NOT covered. Early Action fee $85, Regular $100."
+      },
+      "cycle": {
+        "opensMonth": 9,
+        "deadline": "2027-01-06",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "first week of January",
+        "programDates": "Session I Jun 20-Jul 2; II Jul 4-16; III Jul 18-30, 2027 (Early Action deadline was 2026-10-15, now passed)"
+      },
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "url": "https://globalscholars.yale.edu/how-apply/application-deadlines",
+          "quote": "Regular Decision application deadline: January 6, 2027, 11:59pm ET"
+        },
+        {
+          "url": "https://globalscholars.yale.edu/tuition",
+          "quote": "aid covering up to the full cost of tuition"
+        }
+      ],
+      "notes": "Acceptance rate is low (roughly 10-15 percent by third-party reports, not verified). Eligibility page URL fetched via /how-apply/eligibility.",
+      "aliases": [
+        "YYGS",
+        "Yale Young Global Scholars"
+      ]
+    },
+    {
+      "id": "tass",
+      "name": "Telluride Association Summer Seminar (TASS)",
+      "host": "Telluride Association",
+      "url": "https://www.tellurideassociation.org/our-programs/high-school-students/",
+      "applyUrl": "https://apply.tellurideassociation.org/",
+      "status": "unknown",
+      "tier": 1,
+      "tierWhy": "Free, highly selective humanities/critical-thinking seminars with strong reputation among admissions officers.",
+      "fields": [
+        "humanities",
+        "interdisciplinary",
+        "policy"
+      ],
+      "format": "in-person",
+      "location": "USA (university campuses, e.g. Ann Arbor / Ithaca-style sites)",
+      "durationWeeks": 6,
+      "eligibility": {
+        "minAge": 15,
+        "maxAge": 17,
+        "ageOn": "15 at program start, not older than 17 by program end",
+        "gradeRule": "Sophomores or juniors; international applicants (no US passport) must be sophomores to apply",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "International birthdate window for 2026 was 26 Jul 2009 - 21 Jun 2011; the 2027 window is not confirmed. A third-party guide claims TASS is paused for 2027 - confirm with Telluride."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 0,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "Tuition, room, board free; travel help available; no visa assistance."
+      },
+      "cycle": {
+        "opensMonth": 10,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "early December",
+        "programDates": "June-July 2027 (per portal); 2026 ran Jun 21-Jul 25"
+      },
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "url": "https://tellurideassociation.org/our-programs/high-school-students/tass-faq-2/",
+          "quote": "International applicants ... must be sophomores to apply"
+        },
+        {
+          "url": "https://www.tellurideassociation.org/our-programs/high-school-students/",
+          "quote": "Telluride Association covers tuition, books, room and board"
+        }
+      ],
+      "notes": "Official 2027 notice could not be read; pause claim comes from pioneeracademics.com. Last confirmed deadline was 2025-12-03 for 2026.",
+      "aliases": [
+        "TASS",
+        "Telluride Association Summer Seminar",
+        "TASP"
+      ]
+    },
+    {
+      "id": "rise-global",
+      "name": "Rise (Schmidt Futures and Rhodes Trust)",
+      "host": "Schmidt Futures / Rhodes Trust",
+      "url": "https://www.risefortheworld.org/about",
+      "applyUrl": null,
+      "status": "unknown",
+      "tier": 1,
+      "tierWhy": "Elite global lifelong scholarship (100 winners per cohort); in-person summit, but a long-term scholarship, not a summer course.",
+      "fields": [
+        "leadership",
+        "interdisciplinary",
+        "policy"
+      ],
+      "format": "hybrid",
+      "location": "Global; Rise Summit in-person",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 15,
+        "maxAge": 17,
+        "ageOn": "July 1 of application year (past cycles)",
+        "gradeRule": "Age based, no grade rule",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Last cohort announced September 2024; no 2025+ cohort listed."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "Winners receive lifelong support, scholarships and programming; no application cost."
+      },
+      "cycle": {
+        "opensMonth": 10,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "late January (past cycles opened Oct)",
+        "programDates": "n/a"
+      },
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "url": "https://www.risefortheworld.org/about",
+          "quote": "One Hundred Brilliant 15- to 17-Year-Olds"
+        }
+      ],
+      "notes": "Official FAQ returned 404, so the 'no plans for additional cycles' statement is secondhand.",
+      "aliases": [
+        "Rise Global Winners",
+        "Rise Challenge"
+      ]
+    },
+    {
+      "id": "global-teen-leaders",
+      "name": "Global Teen Leaders (Three Dot Dash)",
+      "host": "We Are Family Foundation",
+      "url": "https://www.wearefamilyfoundation.org/three-dot-dash-apply",
+      "applyUrl": "https://apply.wearefamilyfoundation.org/submit/349191/we-are-family-foundations-three-dot-dash-program-2026-global-teen-leader-applic",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Selective global recognition program for teens running real initiatives; value is network and summit, less known to admissions officers.",
+      "fields": [
+        "leadership",
+        "policy"
+      ],
+      "format": "hybrid",
+      "location": "Summit location varies (Stockholm in 2025); plus virtual mentorship",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 19,
+        "ageOn": "any time during program year",
+        "gradeRule": "Age 13-19; must lead a running initiative (not an idea)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Selected leaders attend a summit; focus theme changes yearly; project must continue 2+ years."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 0,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "No stipend or grant, but the foundation covers summit travel, visa, hotel, meals."
+      },
+      "cycle": {
+        "opensMonth": 12,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "February-March (2025 closed Feb; 2026 closed 19 Mar 2026)",
+        "programDates": "Summit typically June"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://www.wearefamilyfoundation.org/three-dot-dash-just-peace-summit-2025",
+          "quote": "GTLs don't receive a scholarship, grant, or stipend"
+        }
+      ],
+      "notes": "Cycle opens around December with a nominator form; verify 2027 summit location.",
+      "aliases": [
+        "Global Teen Leaders",
+        "Three Dot Dash"
+      ]
+    },
+    {
+      "id": "uwc-polska",
+      "name": "United World Colleges via UWC Poland National Committee",
+      "host": "Towarzystwo Szkół Zjednoczonego Świata (UWC Polska)",
+      "url": "https://pl.uwc.org/konkurs/",
+      "applyUrl": "https://apply.uwc.org.pl",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Global two-year IB scholarship network with strong selectivity (about 10 nominations to 18 schools from Poland); long-term scholarship.",
+      "fields": [
+        "interdisciplinary",
+        "leadership",
+        "humanities"
+      ],
+      "format": "in-person",
+      "location": "UWC schools worldwide (18 schools for Polish nominees)",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": 17,
+        "ageOn": null,
+        "gradeRule": "Study covers last two years of liceum; born between 1 Aug 2009 and 31 Jul 2011 for 2027-2029 round",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Also needs average >= 80% on the eighth-grade exam in Polish and maths combined. Final admission decided by each school."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 0,
+          "currency": "PLN",
+          "waivable": false
+        },
+        "aid": "up-to-full",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "Scholarship set by family finances; most candidates can expect 100% of tuition, room and board; application fee not mentioned."
+      },
+      "cycle": {
+        "opensMonth": 6,
+        "deadline": "2026-10-02",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "early October",
+        "programDates": "Starts August/September 2027; process closes 31 Mar 2027"
+      },
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "url": "https://pl.uwc.org/konkurs/",
+          "quote": "Applications close on 2 October 2026"
+        },
+        {
+          "url": "https://www.pl.uwc.org/warunki-formalne",
+          "quote": "born between 1 August 2009 and 31 July 2011"
+        }
+      ],
+      "notes": "Cycle info paraphrased from official pages via fetch summary. Verify the 2028 birth window if you still want to check.",
+      "aliases": [
+        "United World Colleges",
+        "UWC"
+      ]
+    },
+    {
+      "id": "hansen-summer-institute",
+      "name": "Hansen Summer Institute / Hansen Leadership Institute",
+      "host": "Hansen Summer Institute (University of San Diego linked)",
+      "url": "https://www.hansensummerinstitute.org/",
+      "applyUrl": "https://www.hansensummerinstitute.org/apply/",
+      "status": "unknown",
+      "tier": 2,
+      "tierWhy": "Well-regarded funded leadership institute, but for university students not high schoolers.",
+      "fields": [
+        "leadership",
+        "policy"
+      ],
+      "format": "in-person",
+      "location": "San Diego, USA",
+      "durationWeeks": 3,
+      "eligibility": {
+        "minAge": 20,
+        "maxAge": 25,
+        "ageOn": "program start (July 1)",
+        "gradeRule": "University students (upper-division undergraduate or master's)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Several aggregators say 20-25 and 3 weeks; one claims a Jan 15 deadline. Official site fetch failed (SSL error)."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "Aggregators report fully funded (travel, housing); not verified from the official site."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": "2027-01-15",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "mid-January",
+        "programDates": "About 29 Jun - 20 Jul 2027 (unconfirmed)"
+      },
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "url": "https://www.hansensummerinstitute.org/",
+          "quote": "open to international and U.S. undergraduate and master's students aged 20-25"
+        }
+      ],
+      "notes": "Included only because requested.",
+      "aliases": [
+        "Hansen Summer Institute",
+        "Hansen Leadership Institute"
+      ]
+    },
+    {
+      "id": "atlas-fellowship",
+      "name": "Atlas Fellowship",
+      "host": "Atlas Fellowship Inc.",
+      "url": "https://www.atlasfellowship.org",
+      "applyUrl": null,
+      "status": "discontinued",
+      "tier": 1,
+      "tierWhy": "Was a $10k scholarship and summer program for top global teens, but wound down.",
+      "fields": [
+        "interdisciplinary",
+        "math",
+        "cs"
+      ],
+      "format": "in-person",
+      "location": "Berkeley, USA",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 19,
+        "ageOn": null,
+        "gradeRule": "High-school age",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "No further programs planned."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "Historically free with scholarship."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "None"
+      },
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "url": "https://www.atlasfellowship.org",
+          "quote": "not to run any future Atlas Fellowship programs"
+        }
+      ],
+      "notes": "A grants listing mentioning 2026 sessions conflicts with the official wind-down notice."
+    },
+    {
+      "id": "espr",
+      "name": "European Summer Program on Rationality (ESPR)",
+      "host": "CFAR-affiliated volunteer organisers",
+      "url": "https://espr.camp",
+      "applyUrl": "https://espr.camp",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Small, selective, free rationality/maths camp popular with olympiad students; known in EA/AI circles, less to admissions officers.",
+      "fields": [
+        "math",
+        "cs",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Somerset, UK",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": 19,
+        "ageOn": null,
+        "gradeRule": "Age 16-19, no grade rule",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Age on date likely program start; not stated."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 0,
+          "currency": "GBP",
+          "waivable": false
+        },
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "Tuition, room and board free; travel scholarships available."
+      },
+      "cycle": {
+        "opensMonth": 12,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "early-mid February / spring",
+        "programDates": "7-17 August 2027, Somerset UK"
+      },
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "url": "https://espr.camp",
+          "quote": "Applications for ESPR 2027 will open in December 2026."
+        }
+      ],
+      "notes": "Past cycles had deadlines around spring; check site for exact date.",
+      "aliases": [
+        "ESPR",
+        "European Summer Program on Rationality"
+      ]
+    },
+    {
+      "id": "non-trivial-fellowship",
+      "name": "Non-Trivial Fellowship",
+      "host": "Non-Trivial",
+      "url": "https://www.non-trivial.org",
+      "applyUrl": "https://apply.non-trivial.org",
+      "status": "active",
+      "tier": 3,
+      "tierWhy": "Online research incubator; free with funding but online-only and less known.",
+      "fields": [
+        "research",
+        "interdisciplinary"
+      ],
+      "format": "online",
+      "location": "Online",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 14,
+        "maxAge": 20,
+        "ageOn": null,
+        "gradeRule": "Pre-university students aged 14-20",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Online, flexible hours; scholarships up to $10,000."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 0,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "Zero fees; mentoring and project funding."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": "2027-01-04",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "early January",
+        "programDates": "Online, 2027 programs"
+      },
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "url": "https://www.non-trivial.org",
+          "quote": "Online incubator with mentorship, project funding"
+        }
+      ],
+      "notes": "Early-bird 15 Nov 2026, priority 15 Dec 2026, final 4 Jan 2027."
+    },
+    {
+      "id": "sparc",
+      "name": "SPARC (Summer Program on Applied Rationality and Cognition)",
+      "host": "SPARC volunteers (CFAR-linked)",
+      "url": "https://www.sparc.camp",
+      "applyUrl": "https://www.sparc.camp/apply",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Free, small (about 30 students) selective camp; respected among maths/CS/EA circles.",
+      "fields": [
+        "math",
+        "cs",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "California, USA",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Current high school students or not past first year of undergrad (most are 11th grade or above)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "International students welcome."
+      },
+      "cost": {
+        "model": "free-no-travel",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 0,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "partial",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "Free tuition, room and board; need-based travel scholarships for admitted students."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "spring (notifications by April 15)",
+        "programDates": "Late July 2027 (2026: Jul 22-Aug 1, CSU East Bay)"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://www.sparc.camp/faq",
+          "quote": "International students are welcome to apply"
+        }
+      ],
+      "notes": "About 500 applicants for ~30 places per one third-party source.",
+      "aliases": [
+        "SPARC"
+      ]
+    },
+    {
+      "id": "notre-dame-leadership-seminars",
+      "name": "Notre Dame Leadership Seminars",
+      "host": "University of Notre Dame",
+      "url": "https://precollege.nd.edu/leadership-seminars/",
+      "applyUrl": "https://precollege.nd.edu/leadership-seminars/application-and-admission",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Selective (about 150 of nearly 3,000 applicants per third-party reports), tuition-free leadership seminar.",
+      "fields": [
+        "leadership",
+        "humanities"
+      ],
+      "format": "in-person",
+      "location": "Notre Dame, Indiana, USA",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "ageOn": "August 1, 2027",
+        "gradeRule": "Current juniors who will be seniors in fall 2027",
+        "classOfOffset": [
+          1,
+          1
+        ],
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Rising seniors only; international students not clearly addressed."
+      },
+      "cost": {
+        "model": "free-no-travel",
+        "tuition": null,
+        "applicationFee": {
+          "amount": 75,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Tuition, housing, meals covered; $150 enrollment fee due; travel self-funded; fee waivers rare."
+      },
+      "cycle": {
+        "opensMonth": 9,
+        "deadline": "2027-01-20",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "late January",
+        "programDates": "Session I Jun 19-30; II Jul 10-21, 2027"
+      },
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "url": "https://precollege.nd.edu/leadership-seminars/ls-fees-financial-aid/",
+          "quote": "tuition, housing, and meals are paid"
+        },
+        {
+          "url": "https://precollege.nd.edu/leadership-seminars/ls-fees-financial-aid/",
+          "quote": "rarely and only in extreme circumstances"
+        }
+      ],
+      "notes": "classOfOffset [0,0] reflects rising seniors (class of year+1 per brief convention would be [1,1]); use rule text.",
+      "aliases": [
+        "Notre Dame Leadership Seminars"
+      ]
+    },
+    {
+      "id": "princeton-summer-journalism-program",
+      "name": "Princeton Summer Journalism Program (PSJP)",
+      "host": "Princeton University",
+      "url": "https://precollege.princeton.edu/portal/psjp_application",
+      "applyUrl": "https://precollege.princeton.edu/portal/psjp_application",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Free, selective program for low-income US juniors; strong reputation but US-only.",
+      "fields": [
+        "humanities",
+        "leadership"
+      ],
+      "format": "hybrid",
+      "location": "Princeton, USA",
+      "durationWeeks": 4,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Current juniors, GPA 3.5 unweighted",
+        "classOfOffset": null,
+        "citizenship": "US",
+        "residence": [
+          "US"
+        ],
+        "notes": "Must live in the US or Puerto Rico and plan to attend US college; income threshold; students abroad not considered."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": false,
+        "travelCovered": null,
+        "notes": "Free for eligible low-income US students."
+      },
+      "cycle": {
+        "opensMonth": 9,
+        "deadline": "2027-01-25",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "January",
+        "programDates": "Online workshops then 10-day residential, summer 2027"
+      },
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "url": "https://precollege.princeton.edu/portal/psjp_application",
+          "quote": "must live in the United States or Puerto Rico"
+        }
+      ],
+      "notes": "Deadline from third-party only."
+    },
+    {
+      "id": "bezos-scholars",
+      "name": "Bezos Scholars Program",
+      "host": "Bezos Family Foundation / Aspen Institute",
+      "url": "https://bezosscholars.org/faq/",
+      "applyUrl": "https://bezosscholars.org/apply/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Selective, fully funded year-long leadership program for juniors at under-resourced US public schools.",
+      "fields": [
+        "leadership",
+        "policy"
+      ],
+      "format": "hybrid",
+      "location": "Aspen, Colorado, USA",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Juniors; GPA 3.0; at least one advanced course",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": [
+          "US"
+        ],
+        "notes": "US public schools with 30%+ free lunch, Title I, or underserved; only international option is African Leadership Academy, Johannesburg."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": false,
+        "travelCovered": true,
+        "notes": "All costs covered including travel."
+      },
+      "cycle": {
+        "opensMonth": 11,
+        "deadline": "2027-01-12",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "January",
+        "programDates": "Aspen trip June 24-30, 2027"
+      },
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "url": "https://bezosscholars.org/faq/",
+          "quote": "Only African Leadership Academy"
+        },
+        {
+          "url": "https://bezosscholars.org/apply/",
+          "quote": "January 12, 2027"
+        }
+      ],
+      "notes": "Students nominate an educator; school-based.",
+      "aliases": [
+        "Bezos Scholars"
+      ]
+    },
+    {
+      "id": "harvard-ssp",
+      "name": "Harvard Summer School Secondary School Program",
+      "host": "Harvard University",
+      "url": "https://summer.harvard.edu/programs/secondary-school-program/",
+      "applyUrl": "https://summer.harvard.edu/high-school-programs/secondary-school-program/admissions/",
+      "status": "active",
+      "tier": 0,
+      "tierWhy": "Paid, essentially non-selective pre-college course; aid limited to US residents.",
+      "fields": [
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Cambridge, USA",
+      "durationWeeks": 7,
+      "eligibility": {
+        "minAge": 15,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "High school students, grades 10-12 (varies by option)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "International students allowed but excluded from aid."
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 15980,
+          "currency": "USD"
+        },
+        "applicationFee": {
+          "amount": 75,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "none",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "7-week residential $15,980; 4-week residential $9,260; aid only for US citizens, residents and DACA."
+      },
+      "cycle": {
+        "opensMonth": 11,
+        "deadline": "2027-02-10",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "January-February",
+        "programDates": "4 and 7-week sessions, summer 2027"
+      },
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "url": "https://summer.harvard.edu/high-school-programs/secondary-school-program/cost-and-financial-aid",
+          "quote": "must be a U.S. citizen, U.S. permanent resident"
+        }
+      ],
+      "notes": "Priority deadline 2027-01-13.",
+      "aliases": [
+        "Harvard Summer School Secondary School Program"
+      ]
+    },
+    {
+      "id": "stanford-pre-collegiate",
+      "name": "Stanford Pre-Collegiate Summer Institutes",
+      "host": "Stanford University",
+      "url": "https://summerinstitutes.spcs.stanford.edu/",
+      "applyUrl": "https://summerinstitutes.spcs.stanford.edu/admissions",
+      "status": "active",
+      "tier": 0,
+      "tierWhy": "Paid, mostly non-selective online/short courses; residential versions also paid.",
+      "fields": [
+        "interdisciplinary"
+      ],
+      "format": "online",
+      "location": "Online (Stanford campus for other programs)",
+      "durationWeeks": 3,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Grades 8-11",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Summer Institutes is single online course."
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 3200,
+          "currency": "USD"
+        },
+        "applicationFee": {
+          "amount": 65,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "2026 Summer Institutes tuition $3,200 (online); Humanities Institute $8,850."
+      },
+      "cycle": {
+        "opensMonth": 11,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "winter",
+        "programDates": "Reported June 20-Jul 9 and Jul 11-30, 2027"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://summerinstitutes.spcs.stanford.edu/tuition-and-financial-aid",
+          "quote": "Summer 2026 tuition $3,200"
+        }
+      ],
+      "notes": "2027 price not confirmed."
+    },
+    {
+      "id": "columbia-summer-high-school",
+      "name": "Columbia Pre-College (NYC Residential)",
+      "host": "Columbia University School of Professional Studies",
+      "url": "https://precollege.sps.columbia.edu/highschool/summer-immersion-new-york-city/program-costs/3-week-residential",
+      "applyUrl": null,
+      "status": "active",
+      "tier": 0,
+      "tierWhy": "Paid, non-selective, no financial aid for the residential program.",
+      "fields": [
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "New York, USA",
+      "durationWeeks": 3,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "High school students",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": ""
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 12837,
+          "currency": "USD"
+        },
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "2026 3-week residential $12,837 incl. housing; no aid for NYC residential."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "Session A Jun 28-Jul 16; B Jul 20-Aug 6, 2027"
+      },
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "url": "https://precollege.sps.columbia.edu/admissions/admitted-students/summer-admitted-students",
+          "quote": "financial aid is not available"
+        }
+      ],
+      "notes": "2027 price not published at time of search; figure is 2026."
+    },
+    {
+      "id": "immerse-education",
+      "name": "Immerse Education Oxford Summer Programmes",
+      "host": "Immerse Education (company)",
+      "url": "https://www.immerse.education/study-abroad/oxford-university-summer-school-cost",
+      "applyUrl": null,
+      "status": "active",
+      "tier": 0,
+      "tierWhy": "Privately sold, paid, essentially non-selective.",
+      "fields": [
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Oxford, UK",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 18,
+        "ageOn": null,
+        "gradeRule": "Ages mostly 13-18",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": ""
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 7495,
+          "currency": "GBP"
+        },
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "2026 residential GBP 7,495; GBP 5,995 non-residential; bursary details unverified."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "rolling",
+        "programDates": "July-August 2027"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://www.immerse.education/study-abroad/oxford-university-summer-school-cost",
+          "quote": "residential fee of GBP 7,495"
+        }
+      ],
+      "notes": "Age range from general knowledge, unverified.",
+      "aliases": [
+        "Immerse Education"
+      ]
+    },
+    {
+      "id": "oxford-summer-courses",
+      "name": "Oxford Summer Courses",
+      "host": "Oxford Summer Courses (private company)",
+      "url": "https://www.oxfordsummercourses.com",
+      "applyUrl": null,
+      "status": "unknown",
+      "tier": 0,
+      "tierWhy": "Privately run paid courses, not affiliated with the University, non-selective.",
+      "fields": [
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Oxford, UK",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "High school students",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": ""
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Price not retrieved (typically several thousand GBP)."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": null
+      },
+      "confidence": 0.3,
+      "evidence": [],
+      "notes": "Not researched in depth; price null. Do not treat as verified.",
+      "aliases": [
+        "Oxford Summer Courses"
+      ]
+    },
+    {
+      "id": "oxford-said-teen-leadership",
+      "name": "Oxford Saïd Teen Leadership Summer Academy",
+      "host": "Saïd Business School, University of Oxford",
+      "url": "https://www.sbs.ox.ac.uk/programmes/youth-programmes/oxford-said-teen-leadership-summer-academy",
+      "applyUrl": null,
+      "status": "active",
+      "tier": 0,
+      "tierWhy": "Paid youth programme, light selection, no bursary found.",
+      "fields": [
+        "leadership",
+        "entrepreneurship"
+      ],
+      "format": "in-person",
+      "location": "Oxford, UK",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": 15,
+        "maxAge": 18,
+        "ageOn": null,
+        "gradeRule": "Ages 15-18 per third party",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": ""
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 8995,
+          "currency": "GBP"
+        },
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Listed at GBP 8,995; no bursary found."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "mid/late July (2027 not confirmed)"
+      },
+      "confidence": 0.5,
+      "evidence": [],
+      "notes": "2027 details not published when checked."
+    },
+    {
+      "id": "tufts-summit",
+      "name": "Tufts Summit (Talloires)",
+      "host": "Tufts University European Center",
+      "url": "https://europeancenter.tufts.edu/tufts-summit-high-school-study-abroad/",
+      "applyUrl": null,
+      "status": "active",
+      "tier": 0,
+      "tierWhy": "Paid program, aid reportedly partial and unclear for internationals.",
+      "fields": [
+        "interdisciplinary",
+        "humanities"
+      ],
+      "format": "in-person",
+      "location": "Talloires, France",
+      "durationWeeks": 4,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "High school students",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": ""
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 8500,
+          "currency": "USD"
+        },
+        "applicationFee": {
+          "amount": 75,
+          "currency": "USD",
+          "waivable": false
+        },
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "2026 cost $8,500, flights extra; aid not confirmed."
+      },
+      "cycle": {
+        "opensMonth": 12,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "rolling to May",
+        "programDates": "June-July 2027"
+      },
+      "confidence": 0.5,
+      "evidence": [],
+      "notes": "Extra entry; third-party sources for aid."
+    },
+    {
+      "id": "eyp-international-session",
+      "name": "European Youth Parliament International Session",
+      "host": "European Youth Parliament",
+      "url": "https://eyp.org/what-we-do/international-sessions/",
+      "applyUrl": null,
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Established in-person youth debate and policy forum selected via national committees; not widely known to US admissions.",
+      "fields": [
+        "policy",
+        "leadership",
+        "humanities"
+      ],
+      "format": "in-person",
+      "location": "Frankfurt am Main, Germany (2027)",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Secondary school students (check ages)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Delegates selected through national selection (EYP Poland). Details not verified."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Participation fee not found."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "2027, date unconfirmed"
+      },
+      "confidence": 0.3,
+      "evidence": [
+        {
+          "url": "https://eyp.org/what-we-do/international-sessions/",
+          "quote": "selection panel"
+        }
+      ],
+      "notes": "Low-confidence extra."
+    },
+    {
+      "id": "harvard-chs-greece-hssp",
+      "name": "Harvard CHS High School Summer Program in Greece",
+      "host": "Harvard Center for Hellenic Studies",
+      "url": "https://greece.chs.harvard.edu/seminar-programs/hssp",
+      "applyUrl": null,
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Free, capped at 24 students, but restricted to specific Greek regions and schools.",
+      "fields": [
+        "humanities"
+      ],
+      "format": "in-person",
+      "location": "Nafplio, Greece",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "High school students",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Restricted to certain regions of Greece, Odyssey Charter School or a Panhellenic essay winner."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": null,
+        "notes": "No participation cost."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": "2027-03-31",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "March",
+        "programDates": "June 28-July 14, 2027"
+      },
+      "confidence": 0.5,
+      "evidence": [],
+      "notes": "Via aggregator snippet; not fetched officially."
+    },
+    {
+      "id": "cern-beamline-for-schools",
+      "name": "Beamline for Schools (BL4S) 2027",
+      "host": "CERN (with DESY and ELSA Bonn)",
+      "url": "https://beamlineforschools.cern/",
+      "applyUrl": "https://beamlineforschools.cern/",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Global proposal competition run by CERN; winning teams run a real experiment on a CERN/DESY/ELSA beamline; well known to physics admissions officers.",
+      "fields": [
+        "physics",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "Geneva, Switzerland / Hamburg or Bonn, Germany",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "ageOn": "date of the prize trip (age 16+ needed to travel; younger students can still be team members)",
+        "gradeRule": "Students enrolled in secondary/high school in academic year 2026-27",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Team entry only: at least 5 students plus an adult team coach (teacher or similar). Proposal is written and submitted online; only winning teams travel."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "Free to enter; winning teams get travel, accommodation and experiment costs covered per the project site."
+      },
+      "cycle": {
+        "opensMonth": 12,
+        "deadline": "2027-03-12",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "mid-March",
+        "programDates": "Late September 2027 (winners announced summer 2027)"
+      },
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "url": "https://beamlineforschools.cern/",
+          "quote": "Proposal submission window 1 December 2026 to 12 March 2027"
+        },
+        {
+          "url": "https://beamline-for-schools.web.cern.ch/about",
+          "quote": "at least five students and at least one adult team coach"
+        }
+      ],
+      "notes": "Not an individual application; selection is by proposal quality. Official FAQ page returned 404 on fetch, so team/age rules come from search snippets of the official site and a secondary listing.",
+      "aliases": [
+        "Beamline for Schools",
+        "BL4S"
+      ]
+    },
+    {
+      "id": "weizmann-issi",
+      "name": "Dr. Bessie F. Lawrence International Summer Science Institute (ISSI)",
+      "host": "Weizmann Institute of Science",
+      "url": "https://www.weizmann.org.uk/education/summer-science-schools/dr-bessie-lawrence-international-summer-science-institute",
+      "applyUrl": null,
+      "status": "paused",
+      "tier": 1,
+      "tierWhy": "Weizmann Institute research-lab summer program with a worldwide cohort; prestigious but for post-high-school students.",
+      "fields": [
+        "research",
+        "physics",
+        "math",
+        "cs",
+        "biology"
+      ],
+      "format": "in-person",
+      "location": "Rehovot, Israel",
+      "durationWeeks": 4,
+      "eligibility": {
+        "minAge": 18,
+        "maxAge": 20,
+        "ageOn": null,
+        "gradeRule": "Recent high school graduates, about to start university",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Weizmann UK page says the programme will not run in 2026 due to laboratory disruption after a missile strike. No 2027 information found."
+      },
+      "cost": {
+        "model": null,
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": null,
+        "notes": "Cost and funding not published on pages read; national Weizmann friends groups sometimes fund seats."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "around 1 March (2025 cycle)",
+        "programDates": null
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://www.weizmann.org.uk/education/summer-science-schools/dr-bessie-lawrence-international-summer-science-institute",
+          "quote": "aged 18-20"
+        }
+      ],
+      "notes": "weizmann.ac.il/issi timed out. Status and costs are from the Weizmann UK page and search results; low confidence on cost.",
+      "aliases": [
+        "International Summer Science Institute",
+        "ISSI"
+      ]
+    },
+    {
+      "id": "liysf",
+      "name": "London International Youth Science Forum (LIYSF) 2027",
+      "host": "LIYSF, hosted at Imperial College London",
+      "url": "https://www.liysf.org.uk/",
+      "applyUrl": "https://www.liysf.org.uk/liysf-participation/booking-forms",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Long-running (68th year) two-week residential STEM forum with international delegates, but admission is by application and fee-paying, not competitive.",
+      "fields": [
+        "interdisciplinary",
+        "physics",
+        "biology",
+        "cs",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "London, United Kingdom",
+      "durationWeeks": 2,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": 21,
+        "ageOn": null,
+        "gradeRule": "Students aged 16-21 interested in STEM; academic reference normally required for individuals",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Good spoken and written English required. Not a competition; no prizes."
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 3450,
+          "currency": "GBP"
+        },
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": false,
+        "travelCovered": false,
+        "notes": "Fee covers 13 nights, meals, visits; flights/visas excluded. LIYSF states it cannot give funding; students must find sponsors or crowdfund."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": "2027-05-30",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "end of May",
+        "programDates": "18-31 July 2027"
+      },
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "url": "https://www.liysf.org.uk/",
+          "quote": "18 to 31 July 2027"
+        },
+        {
+          "url": "https://www.liysf.org.uk/liysf-participation/funding",
+          "quote": "unable to offer funding to students"
+        }
+      ],
+      "notes": "Teacher toolkit gives 30 May 2027 as deadline. A stale line on a page mentions partial scholarships for outstanding applicants, contradicted by the funding page. Could still be done if an external sponsor pays, but the tool's rule excludes it.",
+      "aliases": [
+        "LIYSF",
+        "London International Youth Science Forum"
+      ]
+    },
+    {
+      "id": "odkrycia-polish-eucys",
+      "name": "Odkrycia - Polish Edition of the EU Contest for Young Scientists (EUCYS)",
+      "host": "Fundusz ZDOLNI (formerly Krajowy Fundusz na rzecz Dzieci), for the European Commission",
+      "url": "https://fundusz.org/odkrycia/",
+      "applyUrl": "https://fundusz.org/konkurs",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Poland's official national selection for EUCYS, the EU-wide flagship youth research contest; top Polish winners go to the European final.",
+      "fields": [
+        "research",
+        "physics",
+        "cs",
+        "math",
+        "biology",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Warsaw (national finals); European final in a different city each autumn",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": 14,
+        "maxAge": 21,
+        "ageOn": "year of application (must not have completed first year of university)",
+        "gradeRule": "Secondary school students up to first-year university",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "PL",
+        "notes": "Up to 3 authors. Project must have earlier won in a national competition or carry a recommendation from a researcher with at least a PhD. Description up to 20 pages in Polish or English."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": null,
+        "notes": "No entry fee found; prizes include cash, internships at European research centres. Travel coverage to national poster session not stated on page."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": "2026-12-31",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "31 December (2025 call closed end of October per one school notice, so check)",
+        "programDates": "Polish finals: spring 2027 in Warsaw; EUCYS 2027 European final: autumn 2027 (reported host Genoa)"
+      },
+      "confidence": 0.65,
+      "evidence": [
+        {
+          "url": "https://fundusz.org/konkurs",
+          "quote": "Applications are due by 31 December"
+        },
+        {
+          "url": "https://fundusz.org/odkrycia/",
+          "quote": "aged 14 to 21"
+        }
+      ],
+      "notes": "The year of the 31 December deadline is not stated on the page; the 2026/2027 sub-page was not retrievable. Regulations link on page pointed to 2021/22 edition. Check fundusz.org directly or konkurs@fundusz.org.",
+      "aliases": [
+        "Odkrycia"
+      ],
+      "kind": "route"
+    },
+    {
+      "id": "eucys-eu-contest-young-scientists",
+      "name": "European Union Contest for Young Scientists (EUCYS)",
+      "host": "European Commission",
+      "url": "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/eucys_en",
+      "applyUrl": null,
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "EU-level final of national science-project winners; top European pre-college research contest.",
+      "fields": [
+        "research",
+        "interdisciplinary",
+        "physics",
+        "cs",
+        "biology"
+      ],
+      "format": "in-person",
+      "location": "Genoa, Italy (2027, reported)",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": 14,
+        "maxAge": 20,
+        "ageOn": null,
+        "gradeRule": "First-prize winners of national school science contests",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "EU / associated countries via national organisations",
+        "notes": "No direct application. Poland's entrants come only through Odkrycia (Fundusz ZDOLNI). EUCYS 2026 was in Kiel, Sept 2026."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": null,
+        "notes": "Funding terms for national delegations not verified on the page read."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "National selection finishes in spring; final in September",
+        "programDates": "Autumn 2027 (Genoa, reported; dates unconfirmed)"
+      },
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "url": "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/eucys_en",
+          "quote": "14 to 20"
+        }
+      ],
+      "notes": "eucys.eu returned 403; details from search snippets. See odkrycia-polish-eucys for the route.",
+      "aliases": [
+        "EUCYS",
+        "EU Contest for Young Scientists",
+        "European Union Contest for Young Scientists"
+      ],
+      "kind": "route"
+    },
+    {
+      "id": "regeneron-isef-via-explory",
+      "name": "Regeneron ISEF (Polish route: Explory contest)",
+      "host": "Society for Science; Polish affiliated contest run by Explory (Fundacja Hi-Tech / Explory)",
+      "url": "https://konkurs.explory.pl/",
+      "applyUrl": "https://konkurs.explory.pl/",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Regeneron ISEF is the world's largest pre-college science fair; Explory is described as Poland's only ISEF-affiliated contest.",
+      "fields": [
+        "research",
+        "cs",
+        "physics",
+        "biology",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Gdynia, Poland (final); ISEF in the USA",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 20,
+        "ageOn": null,
+        "gradeRule": "Individual or teams up to 3; ISEF itself requires grades 9-12 or equivalent",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "PL",
+        "notes": "Explory is the Polish national route. Top finalists join the Polish ISEF delegation. ISEF 2027 is in Los Angeles in May 2027 and its Polish team was set by the 2026 Explory contest."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": null,
+        "notes": "Entering Explory is free. Whether the ISEF trip is funded was not stated on the pages read."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": "2027-03-31",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "end of March",
+        "programDates": "Online semi-final May-June 2027; final in Gdynia 20-22 Oct 2027; ISEF 2028 for the winners"
+      },
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "url": "https://konkurs.explory.pl/",
+          "quote": "Application deadline 31 March 2027"
+        }
+      ],
+      "notes": "The Explory page does not name which ISEF year the 2027 winners attend; inferred as ISEF 2028 because the 2026 contest set the ISEF 2027 team. Claim that Explory is the only affiliated Polish fair comes from Explory's own materials.",
+      "aliases": [
+        "Regeneron ISEF",
+        "ISEF",
+        "Explory"
+      ],
+      "kind": "route"
+    },
+    {
+      "id": "stockholm-junior-water-prize-poland",
+      "name": "Stockholm Junior Water Prize (Polish national round)",
+      "host": "Stockholm Water Foundation",
+      "url": "https://stockholmwaterfoundation.org/stockholm-junior-water-prize/",
+      "applyUrl": null,
+      "status": "unknown",
+      "tier": 2,
+      "tierWhy": "International water-research contest with a national winner per country and a prize trip to Stockholm World Water Week.",
+      "fields": [
+        "research",
+        "biology",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Stockholm, Sweden",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": 15,
+        "maxAge": 20,
+        "ageOn": null,
+        "gradeRule": "Secondary school students with a water-related project",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "Must enter through national organisation",
+        "notes": "No evidence found that Poland has an active national organiser or that Poland sent a winner in 2026. Contest page redirected and could not be read in full."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": null,
+        "notes": "National winners are normally hosted in Stockholm; not verified for Poland."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "August 2027 (World Water Week)"
+      },
+      "confidence": 0.3,
+      "evidence": [
+        {
+          "url": "https://stockholmwaterfoundation.org/stockholm-junior-water-prize/",
+          "quote": "students aged 15 to 20"
+        }
+      ],
+      "notes": "Low-confidence entry. Poland appeared in the 2014 finalist catalogue only. Ask the Stockholm Water Foundation which Polish organisation, if any, runs the national final."
+    },
+    {
+      "id": "european-space-camp-andoya",
+      "name": "European Space Camp 2027",
+      "host": "Andoya Space / Norwegian Space Agency partners (spacecamp.no)",
+      "url": "https://spacecamp.no/apply/",
+      "applyUrl": "https://spacecamp.no/apply/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Scholarship-only week at a rocket range with an international cohort; selective but little known to admissions officers.",
+      "fields": [
+        "physics",
+        "research",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Andenes (Andoya), Norway",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": 17,
+        "maxAge": 20,
+        "ageOn": "birth year: born 1 Jan 2007 - 31 Dec 2010",
+        "gradeRule": "High school students; engineering/physics university students excluded",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Fluent English needed. Polish students can use two Fundusz ZDOLNI seats (travel covered), ESA seats (travel up to EUR 300) or one general seat (no travel)."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "Applying = applying for a scholarship; camp costs covered, travel depends on seat type (Polish Fund seat covers it)."
+      },
+      "cycle": {
+        "opensMonth": 1,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "spring; one secondary listing says 15 April 2027",
+        "programDates": "1-8 August 2027"
+      },
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "url": "https://spacecamp.no/apply/",
+          "quote": "born between January 1, 2007 and December 31, 2010"
+        }
+      ],
+      "notes": "Applications open 1 Jan 2027; closing date not published on page read. The 2027 age window is a birth-year window, so 2028 eligibility depends on the next year's rules.",
+      "aliases": [
+        "European Space Camp"
+      ]
+    },
+    {
+      "id": "ioi-via-olimpiada-informatyczna",
+      "name": "International Olympiad in Informatics (IOI) via Polish Olimpiada Informatyczna",
+      "host": "Olimpiada Informatyczna (Polish Olympiad in Informatics) / IOI",
+      "url": "https://www.oi.edu.pl/",
+      "applyUrl": "https://www.oi.edu.pl/",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Top international school programming contest; Polish Olympiad finalists get matura exemption and free admission to CS studies and top ones represent Poland.",
+      "fields": [
+        "cs",
+        "math"
+      ],
+      "format": "in-person",
+      "location": "Potsdam, Germany (IOI 2027, reported)",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": 20,
+        "ageOn": null,
+        "gradeRule": "Secondary school students; IOI requires being under 20 and not yet in university",
+        "classOfOffset": null,
+        "citizenship": "PL",
+        "residence": "PL",
+        "notes": "Route: school round of Stage I (Oct-Nov, registration by mid-Nov), then Stage II, Stage III finals in spring, then the team selection for IOI. The 2026/27 Stage I school round is already done (registered by 12 Nov 2026; results out 4 Dec 2026)."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": true,
+        "notes": "Olympiad is free; national team trip is organised and funded by the Polish organisers (not verified on page)."
+      },
+      "cycle": {
+        "opensMonth": 10,
+        "deadline": "2026-11-12",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "registration mid-November",
+        "programDates": "IOI 2027 in Germany (dates not found)"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://www.oi.edu.pl/",
+          "quote": "Registration deadline for schools and students Nov 12, 2026"
+        }
+      ],
+      "notes": "Stage II/III dates and IOI selection rules were not on pages read. IOI 2027 host from IOI committee notes; dates unknown.",
+      "kind": "route"
+    },
+    {
+      "id": "ipho-via-olimpiada-fizyczna",
+      "name": "International Physics Olympiad (IPhO) via Polish Olimpiada Fizyczna",
+      "host": "Olimpiada Fizyczna (Polish Physics Olympiad) / IPhO",
+      "url": "https://www.fizyka.org.pl/",
+      "applyUrl": "https://www.fizyka.org.pl/",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Leading international physics contest for school students; Polish olympiad winners get university admission advantages and represent Poland.",
+      "fields": [
+        "physics",
+        "math"
+      ],
+      "format": "in-person",
+      "location": "Varies by year (host not found for 2027)",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": 20,
+        "ageOn": null,
+        "gradeRule": "Secondary school students (voluntary three-stage contest)",
+        "classOfOffset": null,
+        "citizenship": "PL",
+        "residence": "PL",
+        "notes": "Route: Stage I (autumn, problems solved at home), Stage II (winter, regional), Stage III final in spring in Poland, then training camps and team selection for IPhO in July. 2026/27 is the 76th edition."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": true,
+        "notes": "No entry fee; team travel organised by organisers (not verified on a page)."
+      },
+      "cycle": {
+        "opensMonth": 9,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "Stage I autumn (Sept-Nov)",
+        "programDates": "IPhO July 2027 (host not confirmed)"
+      },
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "url": "https://www.ptf.net.pl/sites/default/files/PF/PF_3-4_2025_6.pdf",
+          "quote": "trzyetapowy konkurs dla uczniow szkol srednich"
+        }
+      ],
+      "notes": "fizyka.org.pl returned 403; stage dates for 2026/27 not found. Stage timings above are the general pattern, so confirm with the official site.",
+      "kind": "route"
+    },
+    {
+      "id": "fundusz-zdolni-program",
+      "name": "Program ZDOLNI (Krajowy Fundusz na rzecz Dzieci / Polish Children's Fund)",
+      "host": "Fundusz ZDOLNI (formerly Krajowy Fundusz na rzecz Dzieci)",
+      "url": "https://fundusz.org/fundusz-zdolni-rekrutacja/",
+      "applyUrl": "https://fundusz.org/rekrutacja/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Poland's main scholarship programme for gifted pupils: ~500 chosen from ~1,200 applicants; research workshops at PAN institutes and universities.",
+      "fields": [
+        "research",
+        "math",
+        "physics",
+        "cs",
+        "biology",
+        "humanities"
+      ],
+      "format": "in-person",
+      "location": "Poland (Warsaw and other cities)",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "From end of primary school (after grade 5) through secondary school final year",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "PL",
+        "notes": "Selection focuses on independent work and need for challenge; top grades not required. Classes include research workshops, science camps and internships. Scientists apply 15 May - 30 June; scholarship lasts a year."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": true,
+        "notes": "Page says the Fund fully covers participation including travel and accommodation."
+      },
+      "cycle": {
+        "opensMonth": 5,
+        "deadline": "2027-06-30",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "15 May - 30 June for scientists",
+        "programDates": "Classes from November; camps through the year"
+      },
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "url": "https://fundusz.org/rekrutacja/",
+          "quote": "Nie jestesmy klubem prymusow"
+        },
+        {
+          "url": "https://fundusz.org/fundusz-zdolni-rekrutacja/",
+          "quote": "over 50 types of classes each year"
+        }
+      ],
+      "notes": "The 30 June deadline is from the current cycle page; next year's date is inferred. Summer camps (obozy) are mentioned in testimonials but specific camp dates and eligibility were not listed. Same fund offers Polish seats at European Space Camp and runs the Odkrycia (EUCYS) route."
+    },
+    {
+      "id": "european-youth-event-2027",
+      "name": "European Youth Event (EYE2027)",
+      "host": "European Parliament",
+      "url": "https://european-youth-event.europarl.europa.eu/en",
+      "applyUrl": "https://european-youth-event.europarl.europa.eu/en/take-part/",
+      "status": "active",
+      "tier": 3,
+      "tierWhy": "Large open civic festival of workshops and debates in Strasbourg; not selective and not a credential admissions officers weigh heavily.",
+      "fields": [
+        "policy",
+        "leadership"
+      ],
+      "format": "in-person",
+      "location": "Strasbourg, France",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": 30,
+        "ageOn": null,
+        "gradeRule": "Age-based",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "EU, candidate countries and UK for the funding call",
+        "notes": "Two-day event, 18-19 June 2027. Funding call is for groups, not individuals, and its deadline of 13 Nov 2026 has passed."
+      },
+      "cost": {
+        "model": "free-no-travel",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Entry free; travel and accommodation covered only for selected groups through the funding call (closed)."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": "2026-11-13",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "autumn before event (funding call)",
+        "programDates": "18-19 June 2027"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://youth.europa.eu/news/financial-support-available-join-eye2027-strasbourg_en",
+          "quote": "Deadline: 13 November 2026"
+        }
+      ],
+      "notes": "Individual registration terms were not read on the official page."
+    },
+    {
+      "id": "european-youth-parliament-international-sessions",
+      "name": "European Youth Parliament (EYP) International Sessions",
+      "host": "European Youth Parliament (EYP) International Office; EYP Poland",
+      "url": "https://eyp.org/",
+      "applyUrl": "https://eyp.org/get-involved/",
+      "status": "active",
+      "tier": 3,
+      "tierWhy": "Debate/policy simulation network; popular and well regarded for leadership and debate, but largely open rather than selective.",
+      "fields": [
+        "policy",
+        "leadership",
+        "humanities"
+      ],
+      "format": "in-person",
+      "location": "Different European city each session",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Mostly high-school and university students",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "Via national committee",
+        "notes": "Delegates for International Sessions come through national selection (EYP Poland runs an annual National Selection Session) or via schools."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "EYP says most events have a small symbolic fee covering accommodation, food, events and local transport; travel is usually separate; Mobility Fund and fee discussion available."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "Multiple sessions per year"
+      },
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "url": "https://eyp.org/frequently-asked-questions/",
+          "quote": "small, symbolic participation fee"
+        }
+      ],
+      "notes": "No fee amounts or scholarship scheme found; contact info@eyp.org or EYP Poland."
+    },
+    {
+      "id": "erasmus-plus-youth-exchanges",
+      "name": "Erasmus+ Youth Exchanges",
+      "host": "European Commission; Polish National Agency FRSE",
+      "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/youth-exchanges-and-activities",
+      "applyUrl": null,
+      "status": "active",
+      "tier": 3,
+      "tierWhy": "Group exchanges run by youth organisations; open and non-selective, with quality varying by host organisation.",
+      "fields": [
+        "leadership",
+        "interdisciplinary"
+      ],
+      "format": "in-person",
+      "location": "Various EU countries",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 30,
+        "ageOn": null,
+        "gradeRule": "Age-based; group leaders 18+",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "EU / programme countries",
+        "notes": "Participants join via a youth organisation, school or informal group that wins an Erasmus+ grant; individuals join existing projects."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": true,
+        "notes": "EU grant to the organisers covers travel plus practical and activity costs; participants usually pay little or nothing."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "rolling per project; organisers apply to FRSE in set rounds",
+        "programDates": "Varies"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/youth-exchanges-and-activities",
+          "quote": "between the ages of 13 and 30"
+        }
+      ],
+      "notes": "Detailed funding rules (Programme Guide) not read. Find projects via the SALTO youth portal or Polish youth NGOs."
+    },
+    {
+      "id": "cern-solvay-student-camp",
+      "name": "CERN-Solvay Student Camps",
+      "host": "CERN / Solvay Education Programme",
+      "url": "https://solvay-education-programme.web.cern.ch/student-camps",
+      "applyUrl": null,
+      "status": "paused",
+      "tier": 2,
+      "tierWhy": "Small (30-student) residential particle-physics camp at CERN; selective but little-known credential.",
+      "fields": [
+        "physics",
+        "research"
+      ],
+      "format": "in-person",
+      "location": "Geneva, Switzerland",
+      "durationWeeks": 1,
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "High school students aged 16 and above curious about science",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Page says there are no definite plans for future camps and no applications are accepted."
+      },
+      "cost": {
+        "model": "free-no-travel",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Earlier editions free with accommodation and meals covered; travel not covered (from search snippet)."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": "Past camps: Oct 2023, May 2024, Oct 2024, Oct 2025, Apr 2026"
+      },
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "url": "https://solvay-education-programme.web.cern.ch/student-camps",
+          "quote": "no definite plans for any future camps"
+        }
+      ],
+      "notes": "Cost terms come from a search snippet rather than the page read."
+    },
+    {
+      "id": "thiel-fellowship",
+      "name": "Thiel Fellowship",
+      "host": "Thiel Foundation",
+      "url": "https://thielfellowship.org/faq/",
+      "applyUrl": "https://thielfellowship.org/",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Flagship, extremely selective (low single-digit % acceptance) $250k fellowship, famous in tech.",
+      "fields": [
+        "entrepreneurship",
+        "cs",
+        "research"
+      ],
+      "format": "hybrid",
+      "location": "Global (San Francisco community events)",
+      "durationWeeks": 104,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": 22,
+        "ageOn": "application",
+        "gradeRule": "Anyone 22 or younger without a university degree",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Fellows are based worldwide; requires skipping/deferring university to build; no stated nationality limit."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "$250,000 over two years, no equity. Money plus community, not a summer program."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": true,
+        "typicalDeadline": "rolling, year round",
+        "programDates": "2-year fellowship"
+      },
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "url": "https://thielfellowship.org/faq/",
+          "quote": "Anyone aged 22 or younger (and without a university degree) is eligible"
+        }
+      ],
+      "notes": "Official page does not list country restrictions; 'based all over the world'. Listed as hybrid because it is grant plus events.",
+      "aliases": [
+        "Thiel Fellowship"
+      ]
+    },
+    {
+      "id": "1517-medici-project",
+      "name": "1517 Fund Medici Project",
+      "host": "1517 Fund",
+      "url": "https://www.1517fund.com/medici",
+      "applyUrl": "https://www.1517fund.com/medici",
+      "status": "unknown",
+      "tier": 2,
+      "tierWhy": "Well known among young builders; small no-strings grants, modest selectivity.",
+      "fields": [
+        "entrepreneurship",
+        "cs",
+        "interdisciplinary"
+      ],
+      "format": "hybrid",
+      "location": "Remote (grant); occasional events in US",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": 18,
+        "ageOn": null,
+        "gradeRule": "Young people without a university degree (age cap not verified)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Official page not read; eligibility from memory of earlier cycles, not verified for 2027."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "Small grant (historically about $1,000-$10,000 range); no equity. Not verified."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "rolling",
+        "programDates": null
+      },
+      "confidence": 0.3,
+      "evidence": [],
+      "notes": "UNVERIFIED: could not read official page. Check 1517fund.com for current Medici terms."
+    },
+    {
+      "id": "pioneer-app",
+      "name": "Pioneer (pioneer.app)",
+      "host": "Pioneer",
+      "url": "https://pioneer.app",
+      "applyUrl": "https://pioneer.app",
+      "status": "unknown",
+      "tier": 2,
+      "tierWhy": "Online founder tournament with prizes/investment; widely known to young founders.",
+      "fields": [
+        "entrepreneurship"
+      ],
+      "format": "online",
+      "location": "Online",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Not verified",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Online tournament; no funded trip found."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "No funded in-person trip found."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": null
+      },
+      "confidence": 0.3,
+      "evidence": [],
+      "notes": "Search for pioneer.app returned nothing relevant and the site was not read. Status unverified."
+    },
+    {
+      "id": "diamond-challenge",
+      "name": "Diamond Challenge (Horn Entrepreneurship)",
+      "host": "University of Delaware, Horn Entrepreneurship",
+      "url": "https://diamondchallenge.org/",
+      "applyUrl": "https://diamondchallenge.org/competition/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Established global high-school entrepreneurship competition; in-person finals at a flagship university.",
+      "fields": [
+        "entrepreneurship",
+        "leadership"
+      ],
+      "format": "hybrid",
+      "location": "Newark, Delaware, USA (finals); regional pitch events worldwide",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 14,
+        "maxAge": 18,
+        "ageOn": null,
+        "gradeRule": "High school students worldwide, teams of 2-4 (from memory)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Site says open to 'high school students worldwide'; team entry; ages and finals format not on the page read."
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Entry believed free; finals travel/lodging likely self-funded (not verified; some finalists historically supported)."
+      },
+      "cycle": {
+        "opensMonth": 10,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "January (submission), judging late Jan-Feb",
+        "programDates": "Finals April 2027 (not confirmed)"
+      },
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "url": "https://diamondchallenge.org/",
+          "quote": "high school students worldwide"
+        }
+      ],
+      "notes": "Site lists judging Jan 22-Feb 3 and pitching Feb 19-Mar 3, 2027. Finals location/cost not read; contact info@diamondchallenge.org.",
+      "aliases": [
+        "Diamond Challenge"
+      ]
+    },
+    {
+      "id": "conrad-challenge",
+      "name": "Conrad Challenge",
+      "host": "Conrad Foundation / Space Center Houston",
+      "url": "https://conrad.spacecenter.org/",
+      "applyUrl": "https://conrad.spacecenter.org/",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Well-regarded innovation and entrepreneurship competition; in-person Summit for finalists.",
+      "fields": [
+        "entrepreneurship",
+        "interdisciplinary"
+      ],
+      "format": "hybrid",
+      "location": "Space Center Houston, Texas, USA (Innovation Summit)",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 18,
+        "ageOn": null,
+        "gradeRule": "High school (13-18 per third party), teams of 2-5",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Age rule from third-party site; confirm in official terms. Summit by invitation to finalists only."
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": {
+          "amount": 499,
+          "currency": "USD"
+        },
+        "applicationFee": {
+          "amount": 499,
+          "currency": "USD",
+          "waivable": true
+        },
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "$499 per team for Innovation Stage (due Jan 7, 2027); Summit $499 per attendee excl. travel; financial aid exists but covering travel not confirmed."
+      },
+      "cycle": {
+        "opensMonth": 8,
+        "deadline": "2027-01-07",
+        "deadlineConfirmed": true,
+        "typicalDeadline": "early January (payment)",
+        "programDates": "Innovation Summit April 21-24, 2027; finalists announced Feb 26, 2027"
+      },
+      "confidence": 0.65,
+      "evidence": [
+        {
+          "url": "https://conrad.spacecenter.org/events-calendar/category/live-event/",
+          "quote": "Innovation Summit April 21-24, 2027"
+        }
+      ],
+      "notes": "Official main site had an SSL error; dates from conrad.spacecenter.org calendar. Turkish site says Innovation Stage aid closed Dec 3, 2026 (unverified).",
+      "aliases": [
+        "Conrad Challenge"
+      ]
+    },
+    {
+      "id": "mit-think-scholars",
+      "name": "MIT THINK Scholars Program",
+      "host": "MIT",
+      "url": "https://think.mit.edu/",
+      "applyUrl": "https://think.mit.edu/",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "MIT-run research proposal program; highly selective, funded projects plus MIT summit.",
+      "fields": [
+        "research",
+        "cs",
+        "physics"
+      ],
+      "format": "hybrid",
+      "location": "Cambridge, Massachusetts, USA (summit/mentoring)",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "High school students in the US (per third-party sources)",
+        "classOfOffset": null,
+        "citizenship": [
+          "US"
+        ],
+        "residence": [
+          "US"
+        ],
+        "notes": "Third-party sources say a US address/residency is required; official site content could not be read."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": false,
+        "travelCovered": null,
+        "notes": "Funds project costs up to a cap; free to apply."
+      },
+      "cycle": {
+        "opensMonth": 9,
+        "deadline": "2027-01-01",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "January 1",
+        "programDates": null
+      },
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "url": "https://think.mit.edu/",
+          "quote": "MIT THINK SCHOLARS PROGRAM"
+        }
+      ],
+      "notes": "Official page unreadable via fetch; eligibility from secondary sources.",
+      "aliases": [
+        "THINK Scholars"
+      ]
+    },
+    {
+      "id": "hack-club-flagship-events",
+      "name": "Hack Club flagship in-person hackathons and programs",
+      "host": "Hack Club",
+      "url": "https://hackclub.com/programs",
+      "applyUrl": "https://hackclub.com/programs",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Large teen coding nonprofit; free flagship events (e.g. Hack Club 2026 Undercity, Macondo, Campfire) well known in teen tech.",
+      "fields": [
+        "cs",
+        "entrepreneurship"
+      ],
+      "format": "in-person",
+      "location": "Varies (2026 events: Los Angeles, Bogota; earlier Singapore)",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 18,
+        "ageOn": "event",
+        "gradeRule": "Teens 18 and under, open to any teen worldwide",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Typically earned by shipping projects through a Hack Club program; limited travel stipends, visa costs not covered."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": true,
+        "travelCovered": null,
+        "notes": "Events free; travel stipends available (needs-based, about $500 US/Canada, $750 other per one neighbourhood page; unconfirmed for flagships). Visas not paid."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "varies by event",
+        "programDates": "2027 flagship not announced as of search"
+      },
+      "confidence": 0.55,
+      "evidence": [
+        {
+          "url": "https://hackclub.com/programs",
+          "quote": "free and open to any teen, over the world"
+        }
+      ],
+      "notes": "No 2027 flagship found in search. Stipend sizes may not cover Poland to US flights fully."
+    },
+    {
+      "id": "technovation-girls",
+      "name": "Technovation Girls",
+      "host": "Technovation",
+      "url": "https://technovationchallenge.org/program-overview/",
+      "applyUrl": "https://technovationchallenge.org/get-involved/students",
+      "status": "active",
+      "tier": 2,
+      "tierWhy": "Global tech entrepreneurship competition with in-person World Summit for finalists; well regarded.",
+      "fields": [
+        "cs",
+        "entrepreneurship"
+      ],
+      "format": "hybrid",
+      "location": "Online with World Summit in California, USA",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 8,
+        "maxAge": 18,
+        "ageOn": "August 1, 2027",
+        "gradeRule": "Girls and nonbinary/gender-fluid/trans participants, ages 8-18",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Gender-restricted (a coed stream is being piloted for 2027 per one chapter page, unverified). Senior division 16-18.",
+        "gender": "girls-nonbinary"
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": true,
+        "travelCovered": null,
+        "notes": "Free to participate; Summit travel for finalists typically supported (not verified)."
+      },
+      "cycle": {
+        "opensMonth": 10,
+        "deadline": "2027-03-11",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "March",
+        "programDates": "Season Oct 2026 - mid 2027"
+      },
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "url": "https://technovationchallenge.org/program-overview/",
+          "quote": "Senior Division: 16 - 18 as of August 1, 2027"
+        }
+      ],
+      "notes": "Registration timing sources conflict."
+    },
+    {
+      "id": "coolest-projects",
+      "name": "Coolest Projects (Ireland / International)",
+      "host": "CoderDojo Foundation / Raspberry Pi Foundation",
+      "url": "https://coolestprojects.org/",
+      "applyUrl": "https://coolestprojects.org/",
+      "status": "unknown",
+      "tier": 3,
+      "tierWhy": "Friendly showcase, wide participation, not selective for admissions.",
+      "fields": [
+        "cs"
+      ],
+      "format": "hybrid",
+      "location": "Dublin, Ireland (in-person showcase) / online global",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": 18,
+        "ageOn": null,
+        "gradeRule": "Young people up to 18 (from memory)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Not verified; in-person showcases have been regional (Ireland, UK) and the global edition online."
+      },
+      "cost": {
+        "model": "free",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Free; travel self-funded."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": null
+      },
+      "confidence": 0.2,
+      "evidence": [],
+      "notes": "UNVERIFIED: search returned nothing for 2027."
+    },
+    {
+      "id": "infomatrix",
+      "name": "Infomatrix International",
+      "host": "Infomatrix (Romania)",
+      "url": "https://infomatrix.ro/",
+      "applyUrl": null,
+      "status": "unknown",
+      "tier": 3,
+      "tierWhy": "Regional ICT project competition; modest reputation.",
+      "fields": [
+        "cs"
+      ],
+      "format": "in-person",
+      "location": "Bucharest, Romania",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": 19,
+        "ageOn": null,
+        "gradeRule": "High school students; entry typically via national/regional partners",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Not verified; participation usually through national partner or school."
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "none",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Participation fees and travel unknown."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": null
+      },
+      "confidence": 0.2,
+      "evidence": [],
+      "notes": "UNVERIFIED: search did not return Infomatrix pages."
+    },
+    {
+      "id": "emergent-ventures",
+      "name": "Emergent Ventures",
+      "host": "Mercatus Center, George Mason University",
+      "url": "https://www.mercatus.org/emergent-ventures",
+      "applyUrl": "https://www.mercatus.org/emergent-ventures",
+      "status": "active",
+      "tier": 1,
+      "tierWhy": "Prestigious grant (Tyler Cowen), widely known in tech/policy circles.",
+      "fields": [
+        "entrepreneurship",
+        "policy",
+        "interdisciplinary"
+      ],
+      "format": "hybrid",
+      "location": "Remote; in-person gatherings occasional",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Any age; international applicants welcome",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Applicant already holds this."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "Grant only."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": "rolling",
+        "programDates": null
+      },
+      "confidence": 0.7,
+      "evidence": [],
+      "notes": "Included for completeness; page not re-read."
+    },
+    {
+      "id": "z-fellows",
+      "name": "Z Fellows",
+      "host": "Z Fellows (Zeno/Zach Perret network)",
+      "url": "https://zfellows.com/",
+      "applyUrl": "https://zfellows.com/",
+      "status": "unknown",
+      "tier": 2,
+      "tierWhy": "Small fast-grant fellowship for young founders; known in startup circles.",
+      "fields": [
+        "entrepreneurship"
+      ],
+      "format": "hybrid",
+      "location": "Remote",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": null,
+        "maxAge": null,
+        "ageOn": null,
+        "gradeRule": "Young founders",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Applicant already holds this; details not verified."
+      },
+      "cost": {
+        "model": "fully-funded",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "full-for-all",
+        "aidForInternational": true,
+        "travelCovered": false,
+        "notes": "Grant only."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": null
+      },
+      "confidence": 0.3,
+      "evidence": [],
+      "notes": "Included for completeness; not verified."
+    },
+    {
+      "id": "tks-knowledge-society",
+      "name": "The Knowledge Society (TKS)",
+      "host": "The Knowledge Society",
+      "url": "https://www.tks.world/",
+      "applyUrl": "https://www.tks.world/",
+      "status": "active",
+      "tier": 0,
+      "tierWhy": "Paid, largely online program with broad admission; not selective.",
+      "fields": [
+        "entrepreneurship",
+        "interdisciplinary"
+      ],
+      "format": "online",
+      "location": "Toronto, Canada / online",
+      "durationWeeks": null,
+      "eligibility": {
+        "minAge": 13,
+        "maxAge": 17,
+        "ageOn": null,
+        "gradeRule": "Teens (not verified)",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "Program is mostly online; financial aid is need-based, application need-blind."
+      },
+      "cost": {
+        "model": "paid-no-aid",
+        "tuition": null,
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Tuition not found; aid exists but fully-covered status not shown."
+      },
+      "cycle": {
+        "opensMonth": null,
+        "deadline": null,
+        "deadlineConfirmed": false,
+        "typicalDeadline": null,
+        "programDates": null
+      },
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "url": "https://tksworld.notion.site/TKS-Financial-Aid-8df962af96e8424f8f3322c0d61ada6d",
+          "quote": "application process is need-blind"
+        }
+      ],
+      "notes": "Official tuition page not read."
+    },
+    {
+      "id": "launchx",
+      "name": "LaunchX Summer Entrepreneurship Program (in-person)",
+      "host": "LaunchX",
+      "url": "https://www.launchx.com/",
+      "applyUrl": "https://www.launchx.com/",
+      "status": "active",
+      "tier": 0,
+      "tierWhy": "Paid ($13,495) with acceptance reported 10-30%; no longer MIT-affiliated; weak prestige for the price.",
+      "fields": [
+        "entrepreneurship",
+        "leadership"
+      ],
+      "format": "in-person",
+      "location": "Ann Arbor, Michigan, USA",
+      "durationWeeks": 4,
+      "eligibility": {
+        "minAge": 14,
+        "maxAge": 18,
+        "ageOn": null,
+        "gradeRule": "High school students",
+        "classOfOffset": null,
+        "citizenship": "any",
+        "residence": "any",
+        "notes": "International fee reportedly $250 extra for in-person."
+      },
+      "cost": {
+        "model": "tuition-with-aid",
+        "tuition": {
+          "amount": 13495,
+          "currency": "USD"
+        },
+        "applicationFee": null,
+        "aid": "partial",
+        "aidForInternational": null,
+        "travelCovered": false,
+        "notes": "Includes housing and food; travel extra; aid application by Mar 4, 2027 (secondary sources)."
+      },
+      "cycle": {
+        "opensMonth": 9,
+        "deadline": "2027-03-31",
+        "deadlineConfirmed": false,
+        "typicalDeadline": "March",
+        "programDates": "June 27 - July 24, 2027 (secondary source)"
+      },
+      "confidence": 0.5,
+      "evidence": [],
+      "notes": "Official LaunchX pages not read; figures from secondary guides."
+    }
+  ]
+}

@@ -1,9 +1,13 @@
-import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { createInterface } from 'node:readline';
 import { stdin, stdout } from 'node:process';
 import { paths, loadConfig } from './config.js';
 import { sendTestEmail, describeMailConfig } from './mailer.js';
 import { installSchedule, parseScheduleTime, scheduleStatus } from './schedule.js';
+import { evaluateCatalog, loadCatalog, loadCatalogState } from './catalog.js';
+import { normalizePlaces, placeName } from './geo.js';
+import { ageOn, loadProfile, normalizeProfile, PROFILE_FILE } from './profile.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -18,6 +22,7 @@ const MANAGED_KEYS = new Set([
   'RESEND_API_KEY',
   'SCHEDULE_TIME',
   'SEND_EMPTY',
+  'SAVE_WITHOUT_EMAIL',
   'MAX_AGE_DAYS',
   'ENRICH_LIMIT',
   'USE_LLM',
@@ -111,13 +116,168 @@ async function askEmail(rl, question, fallback) {
   throw new Error('No valid email address provided.');
 }
 
+/* ------------------------------------------------------------------------ */
+/* Profile                                                                  */
+/* ------------------------------------------------------------------------ */
+
+const DEFAULT_INTERESTS = 'computer science, ai, physics, mathematics, entrepreneurship, leadership';
+
+function countryCodes(answer) {
+  const codes = normalizePlaces(String(answer ?? '').split(/[,;/]|\band\b/i)) ?? [];
+  return codes.filter((code) => /^[A-Z]{2}$/.test(code));
+}
+
+function readProfileFile() {
+  if (!existsSync(PROFILE_FILE)) return null;
+  try {
+    return loadProfile();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Typical secondary-school leaving year, only used as the default answer.
+ * Poland and most of Central Europe group by calendar year and finish at 19;
+ * US-style systems finish at 18 with a 1 September cutoff.
+ */
+const LEAVE_AT_19 = new Set(['PL', 'CZ', 'SK', 'HU', 'DE', 'AT', 'CH', 'LT', 'LV', 'EE', 'FI', 'SE', 'DK', 'NO']);
+function guessClassOf(birthDate, residence) {
+  const [year, month] = birthDate.split('-').map(Number);
+  if (LEAVE_AT_19.has(residence)) return year + 19;
+  return year + (month >= 9 ? 19 : 18);
+}
+
+/**
+ * Ask who the digest is for and write config/profile.json (gitignored, mode 600).
+ * Returns the saved profile.
+ */
+export async function runProfileSetup(rl, { intro = true } = {}) {
+  const current = readProfileFile();
+  if (intro) {
+    stdout.write('\nWho is this for?\n');
+    stdout.write('Your answers stay on this computer (config/profile.json, gitignored).\n');
+    stdout.write('They decide which programs you actually qualify for: age on the start day,\n');
+    stdout.write('nationality, school year, in person or online, and cost.\n\n');
+  }
+
+  let birthDate = null;
+  for (let attempt = 0; attempt < 3 && !birthDate; attempt += 1) {
+    const answer = await ask(rl, 'Birth date (DD.MM.YYYY)', current?.birthDate ?? '');
+    try {
+      birthDate = normalizeProfile({ birthDate: answer, citizenship: ['XX'] }).birthDate;
+    } catch {
+      stdout.write('Use DD.MM.YYYY, for example 15.09.2009.\n');
+    }
+  }
+  if (!birthDate) throw new Error('No valid birth date provided.');
+
+  let citizenship = [];
+  for (let attempt = 0; attempt < 3 && !citizenship.length; attempt += 1) {
+    citizenship = countryCodes(await ask(rl, 'Citizenship (country or code, comma-separated)', (current?.citizenship ?? []).join(', ')));
+    if (!citizenship.length) stdout.write('Name a country (Poland) or a two-letter code (PL).\n');
+  }
+  if (!citizenship.length) throw new Error('No citizenship provided.');
+
+  const residenceAnswer = await ask(rl, 'Country you live in', current?.residence ?? citizenship[0]);
+  const residence = countryCodes(residenceAnswer)[0] ?? citizenship[0];
+
+  const classGuess = current?.classOf ?? guessClassOf(birthDate, residence);
+  const classOf = Number(await ask(rl, 'Year you finish secondary school', String(classGuess))) || classGuess;
+
+  const interests = (await ask(rl, 'Interests (comma-separated)', (current?.interests ?? []).join(', ') || DEFAULT_INTERESTS))
+    .split(',')
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean);
+
+  const inPersonOnly = await confirm(rl, 'In-person programs only (skip online ones)?', !(current?.formats ?? []).includes('online'));
+
+  stdout.write('\nWhat can a program cost?\n');
+  stdout.write('  1) Fully funded only\n');
+  stdout.write('  2) Free, or a renowned program where need-based aid can cover everything (recommended)\n');
+  stdout.write('  3) Anything renowned, even if I pay\n');
+  const feeDefault = { 'fully-funded': '1', 'aid-covers-full': '2', any: '3' }[current?.fees] ?? '2';
+  let feeChoice = await ask(rl, 'Choose 1-3', feeDefault);
+  while (!['1', '2', '3'].includes(feeChoice)) feeChoice = await ask(rl, 'Pick 1, 2 or 3', feeDefault);
+  const fees = { 1: 'fully-funded', 2: 'aid-covers-full', 3: 'any' }[feeChoice];
+
+  const profile = normalizeProfile({
+    ...(current ?? {}),
+    birthDate,
+    citizenship,
+    residence,
+    classOf,
+    educationLevel: current?.educationLevel ?? 'high-school',
+    interests,
+    formats: inPersonOnly ? ['in-person', 'hybrid'] : ['in-person', 'hybrid', 'online'],
+    fees,
+  });
+
+  const { maxUnclear, paidMinTier, skip } = profile;
+  const saved = {
+    birthDate: profile.birthDate,
+    citizenship: profile.citizenship,
+    residence: profile.residence,
+    classOf: profile.classOf,
+    educationLevel: profile.educationLevel,
+    interests: profile.interests,
+    formats: profile.formats,
+    fees: profile.fees,
+    paidMinTier,
+    skip: skip ?? [],
+    maxUnclear,
+  };
+  mkdirSync(dirname(PROFILE_FILE), { recursive: true });
+  writeFileSync(PROFILE_FILE, `${JSON.stringify(saved, null, 2)}\n`, { mode: 0o600 });
+  chmodSync(PROFILE_FILE, 0o600);
+
+  const now = new Date();
+  stdout.write(
+    `\nSaved ${PROFILE_FILE}: age ${ageOn(profile, now)}, ${profile.citizenship.map(placeName).join('/')}` +
+      `${profile.residence !== profile.citizenship[0] ? `, living in ${placeName(profile.residence)}` : ''}, class of ${profile.classOf}.\n`,
+  );
+
+  // Show what that unlocks right away, from the renowned-program catalog.
+  try {
+    const results = evaluateCatalog(loadCatalog(), profile, { now, state: loadCatalogState() });
+    const count = (verdict) => results.filter((result) => result.verdict === verdict).length;
+    const top = results
+      .filter((result) => result.verdict === 'eligible')
+      .sort((a, b) => ((a.entry.tier || 9) - (b.entry.tier || 9)) || ((b.score ?? 0) - (a.score ?? 0)))
+      .slice(0, 5)
+      .map((result) => result.entry.name);
+    stdout.write(`Renowned programs you qualify for now: ${count('eligible')} · later years: ${count('later')} · need a closer look: ${count('unclear')}\n`);
+    if (top.length) stdout.write(`  e.g. ${top.join(', ')}\n`);
+  } catch (error) {
+    stdout.write(`(Could not evaluate the catalog: ${error.message})\n`);
+  }
+  return profile;
+}
+
+/** `npm run profile`: just the profile questions. */
+export async function runProfileOnly() {
+  const rl = createInterface({ input: stdin, output: stdout });
+  try {
+    await runProfileSetup(rl);
+    stdout.write('\nNext: npm run preview   (or npm run dashboard for the For-you page)\n');
+  } finally {
+    rl.close();
+  }
+}
+
 export async function runSetup() {
   const config = loadConfig();
   const rl = createInterface({ input: stdin, output: stdout });
 
   try {
     stdout.write('\nScholarship Watcher — setup\n');
-    stdout.write('Fully funded only. No application fees. One email per day.\n\n');
+    stdout.write('Finds programs you actually qualify for, and keeps a daily list you can act on.\n');
+
+    const existingProfile = readProfileFile();
+    if (!existingProfile || (await confirm(rl, `\nUpdate your profile (age ${ageOn(existingProfile, new Date())}, ${existingProfile.citizenship.join('/')})?`, false))) {
+      await runProfileSetup(rl, { intro: true });
+    }
+    stdout.write('\nEmail\n');
 
     const to = await askEmail(rl, 'Send the daily digest to', config.mail.to);
 
@@ -167,7 +327,7 @@ export async function runSetup() {
       mail.from = await ask(rl, 'From address', config.mail.from || mail.smtpUser);
     } else if (provider === '3') {
       stdout.write('\nResend: create a key at https://resend.com/api-keys\n');
-      mail.resendKey = askHidden('Resend API key (input hidden): ');
+      mail.resendKey = await askHidden(rl, 'Resend API key (input hidden): ');
       mail.from = await ask(
         rl,
         'From address (must be a verified domain, or onboarding@resend.dev)',
@@ -250,6 +410,8 @@ export async function runSetup() {
     const status = scheduleStatus();
     stdout.write('\nDone.\n');
     stdout.write(`  Preview now: npm run preview\n`);
+    stdout.write(`  For you:     npm run dashboard  → http://127.0.0.1:8787\n`);
+    stdout.write(`  Profile:     npm run profile\n`);
     stdout.write(`  Real run:    npm run run\n`);
     stdout.write(`  Instagram:   npm run instagram:login (once, optional)\n`);
     stdout.write(`  Schedule:    ${status.installed ? 'installed' : 'not installed'}\n`);
