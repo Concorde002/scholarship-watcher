@@ -11,6 +11,10 @@ import { describeMailConfig } from './mailer.js';
 import { hasInstagramSession, instagramSessionInfo } from './instagram.js';
 import { ageProfile, describeAge, isConference } from './eligibility.js';
 import { dateKey, daysUntil, formatDate } from './util.js';
+import { loadProfile } from './profile.js';
+import { evaluateCatalog, loadCatalog, loadCatalogState } from './catalog.js';
+import { decide, loadDecisions, saveDecisions } from './decisions.js';
+import { preparePersonalDigest } from './personal-digest.js';
 
 const PUBLIC_DIR = join(ROOT, 'public');
 const portArgIndex = process.argv.indexOf('--port');
@@ -242,6 +246,10 @@ function latestDigestFile() {
   }
 }
 
+// Same-origin only, plus the Satoshi webfont from Fontshare (the font's official free CDN).
+const PAGE_CSP =
+  "default-src 'self'; img-src 'self' data:; style-src 'self' https://api.fontshare.com; font-src 'self' https://cdn.fontshare.com; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'no-referrer',
@@ -272,6 +280,68 @@ function sendJson(res, value, status = 200) {
   res.end(JSON.stringify(value));
 }
 
+function safeProfile() {
+  try {
+    return loadProfile();
+  } catch {
+    return null;
+  }
+}
+
+/** The same model the email uses, without action links (the page has buttons). */
+function buildForYou() {
+  const profile = safeProfile();
+  if (!profile) return { profile: false };
+  const now = new Date();
+  const store = loadStore();
+  const catalog = evaluateCatalog(loadCatalog(), profile, { now, state: loadCatalogState() });
+  const status = loadStatus();
+  const digest = preparePersonalDigest({
+    now,
+    profile,
+    accepted: Object.values(store.items),
+    catalog,
+    decisions: loadDecisions(),
+    links: false,
+    stats: { scanned: status?.counts?.unique, sourceCount: status?.sources?.filter((source) => source.state === 'live').length },
+  });
+  return { profile: true, digest, lastRun: status?.finishedAt ?? null };
+}
+
+function readBody(req, limit = 4096) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > limit) {
+        reject(new Error('Body too large'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => resolve(body));
+    req.on('error', reject);
+  });
+}
+
+async function handleDecide(req, res) {
+  // Localhost-only, JSON-only, same-origin-only: another site cannot click these for you.
+  const origin = req.headers.origin;
+  const allowedOrigins = [`http://${HOST}:${PORT}`, `http://localhost:${PORT}`];
+  if ((origin && !allowedOrigins.includes(origin)) || !String(req.headers['content-type'] ?? '').startsWith('application/json')) {
+    sendJson(res, { error: 'Forbidden' }, 403);
+    return;
+  }
+  try {
+    const body = JSON.parse(await readBody(req));
+    const decisions = loadDecisions();
+    decide(decisions, String(body.key ?? ''), String(body.action ?? ''), { title: body.title, source: 'dashboard' });
+    saveDecisions(decisions);
+    sendJson(res, buildForYou());
+  } catch (error) {
+    sendJson(res, { error: error.message }, 400);
+  }
+}
+
 const server = createServer(async (req, res) => {
   let url;
   let pathname;
@@ -284,8 +354,22 @@ const server = createServer(async (req, res) => {
     return;
   }
 
+  if (req.method === 'POST' && pathname === '/api/decide') {
+    await handleDecide(req, res);
+    return;
+  }
+
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     sendJson(res, { error: 'Method not allowed' }, 405);
+    return;
+  }
+
+  if (pathname === '/api/foryou') {
+    try {
+      sendJson(res, buildForYou());
+    } catch (error) {
+      sendJson(res, { error: error.message }, 500);
+    }
     return;
   }
 
@@ -329,11 +413,22 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  if (pathname === '/') {
-    await sendFile(res, join(PUBLIC_DIR, 'index.html'), 'text/html; charset=utf-8', {
-      'content-security-policy':
-        "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'",
-    });
+  const pageCsp = { 'content-security-policy': PAGE_CSP };
+  if (pathname === '/' && safeProfile()) {
+    await sendFile(res, join(PUBLIC_DIR, 'foryou.html'), 'text/html; charset=utf-8', pageCsp);
+    return;
+  }
+  if (pathname === '/foryou.css') {
+    await sendFile(res, join(PUBLIC_DIR, 'foryou.css'), 'text/css; charset=utf-8');
+    return;
+  }
+  if (pathname === '/foryou.js') {
+    await sendFile(res, join(PUBLIC_DIR, 'foryou.js'), 'text/javascript; charset=utf-8');
+    return;
+  }
+
+  if (pathname === '/' || pathname === '/status') {
+    await sendFile(res, join(PUBLIC_DIR, 'index.html'), 'text/html; charset=utf-8', pageCsp);
     return;
   }
 

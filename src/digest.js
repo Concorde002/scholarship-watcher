@@ -419,4 +419,4 @@ export function renderHtml(digest) {
 </html>`;
 }
 
-export { WATCHLIST };
+export { WATCHLIST, deadlineBadge, hostOf, toneColors };

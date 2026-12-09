@@ -49,6 +49,9 @@ export function loadConfig() {
     llmBin: process.env.OPENCODE_BIN?.trim() || 'opencode',
     llmLimit: int(process.env.LLM_LIMIT, 24),
     llmTimeoutMs: int(process.env.LLM_TIMEOUT_MS, 240_000),
+    catalogCheckDays: int(process.env.CATALOG_CHECK_DAYS, 3),
+    verifyLimit: int(process.env.VERIFY_LIMIT, 25),
+    mailSubscribersPersonal: bool(process.env.MAIL_SUBSCRIBERS_PERSONAL, false),
     mail: {
       to: process.env.DIGEST_TO?.trim() || '',
       from: process.env.MAIL_FROM?.trim() || process.env.SMTP_USER?.trim() || '',

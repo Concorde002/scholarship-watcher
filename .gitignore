@@ -7,3 +7,6 @@ data/
 .wrangler/
 cloud/.wrangler/
 .dev.vars
+
+# Personal profile: birth date and nationality. Never commit.
+config/profile.json

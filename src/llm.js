@@ -11,11 +11,18 @@ const SYSTEM_INSTRUCTIONS = `You are a strict scholarship eligibility filter. Do
 6. category: one of Scholarship, Fellowship, Conference, Summit, Exchange, Grant, Internship, Other.
 7. under18: true ONLY if the text explicitly says under-18s are eligible (an age range that includes 17 or below, high-school/teenage students, or "minors"). false ONLY if it explicitly restricts applicants to 18+ / adults. Use null when no age policy is stated, and never guess.
 8. ageRange: the explicit age eligibility as a short string (e.g. "15–17", "18–40", "high-school students"), or null.
-9. confidence: 0 to 1.
-10. reason: max 15 words, why accepted or rejected.
+9. minAge / maxAge: integers from the stated age rule, or null. "Under 30" → maxAge 29. Never derive ages from dates.
+10. programStart: first day of the programme/event as YYYY-MM-DD, or null.
+11. format: "in-person", "online" or "hybrid" (has an in-person stage), or null if not stated. A virtual event with "no travel needed" is "online".
+12. eligibleCountries: who may apply, as an array of country names or regions ("Nigeria", "Africa", "EU", "developing countries"), or ["any"] for all nationalities, or null if not stated. "Students from Nigeria", "Nigerian students", "must live in Canada" are restrictions. The host country is NOT a restriction.
+13. excludedCountries: array of countries explicitly excluded, or null.
+14. educationLevels: array from "high-school", "undergraduate", "graduate", "phd", "professional" for who may apply, or null if not stated. A degree scholarship for a bachelor's programme is "undergraduate".
+15. renown: 0–3. 3 = globally renowned and highly selective (e.g. RSI, YYGS, Rise, CERN Beamline for Schools); 2 = well known and selective; 1 = minor/regional; 0 = unknown or commercial.
+16. confidence: 0 to 1.
+17. reason: max 15 words, why accepted or rejected.
 
 Return ONLY a JSON array. No markdown, no prose:
-[{"id":"...","fullyFunded":true,"applicationFee":false,"deadline":"2026-01-15","eventDates":"10–12 March 2027","location":"Germany","category":"Conference","under18":null,"ageRange":null,"confidence":0.9,"reason":"..."}]
+[{"id":"...","fullyFunded":true,"applicationFee":false,"deadline":"2026-01-15","eventDates":"10–12 March 2027","location":"Germany","category":"Conference","under18":null,"ageRange":null,"minAge":null,"maxAge":null,"programStart":"2027-03-10","format":"in-person","eligibleCountries":["any"],"excludedCountries":null,"educationLevels":["undergraduate"],"renown":1,"confidence":0.9,"reason":"..."}]
 
 Items:`;
 

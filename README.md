@@ -2,13 +2,91 @@
 
 i built this so i stop refreshing twenty tabs every morning. it watches the usual scholarship portals, drops anything that wants a fee, and emails me a short list with deadlines and event dates. it runs locally; the only account it touches is a burner instagram.
 
-a local daily watcher for **fully funded** scholarships, fellowships, conferences and youth summits. It reads the portals that feed the big Instagram accounts, rejects paid/self-funded programs and anything that mentions an application or registration fee, extracts deadlines and event dates, and emails you one short digest per day.
+A local daily watcher for **fully funded** scholarships, fellowships, summer programs and youth summits, matched to **you**. It reads the portals that feed the big Instagram accounts, tracks a curated list of renowned pre-college programs (YYGS, RSI, PROMYS, CERN Beamline…), checks each one against your age, nationality, school year, in-person rule and budget, and emails you one list per day that you can act on: save, mark applied, hide for a week, or remove.
 
-The scraper runs on your own machine. The optional hosted watchlist is a Cloudflare Pages site. No dashboard subscription, no analytics.
+The scraper runs on your own machine. The optional hosted site is a Cloudflare Pages app. No subscription, no analytics.
 
 ```text
-Scholarship Watcher · 4 new fully funded · 2 closing soon · 9 Nov
+Scholarship Watcher · YYGS closes in 29 days · 3 new for you · 7 on your list · 8 Dec
 ```
+
+## For you: profile-based matching
+
+Tell it who you are once:
+
+```bash
+npm run profile     # or: npm run setup (asks this first)
+```
+
+That writes `config/profile.json` (gitignored, mode `600`). See [`config/profile.example.json`](config/profile.example.json):
+
+```json
+{
+  "birthDate": "2009-09-15",
+  "citizenship": ["DE"],
+  "residence": "DE",
+  "classOf": 2028,
+  "interests": ["computer science", "ai", "physics", "debate"],
+  "formats": ["in-person", "hybrid"],
+  "fees": "aid-covers-full",
+  "paidMinTier": 2,
+  "skip": ["emergent-ventures"]
+}
+```
+
+Every opportunity then gets five checks, each **pass / fail / unknown** with a plain reason:
+
+| Check | How |
+| --- | --- |
+| Age | Your age **on the program's start date**, not today. "14–20 August" is a date, not an age range. "Under 30" is ignored for school programs. |
+| Nationality / residence | "for young Nigerian students", "must live in Canada", "EU/EEA citizens", "developing countries", "all countries except…". Feed boilerplate ("Opportunities for Africans") is stripped first. |
+| School level | High school vs undergraduate / graduate / PhD. "High school graduates" means university entrants. |
+| Format | Online-only programs are dropped when `formats` excludes `online`. |
+| Cost | `fully-funded`: free only. `aid-covers-full`: also renowned paid programs (tier ≤ `paidMinTier`) whose need-based aid can cover the whole cost. `any`: anything renowned. Application fees on renowned programs are shown, not hidden. |
+
+A failed check drops the item (the email counts what was filtered and why). Unknowns go to **Maybe** (max 5). Before an aggregator post is shown, the watcher re-reads its **full page** (`VERIFY_LIMIT`, default 25) so a fee or restriction below the fold still counts.
+
+Without a profile the watcher keeps the original generic fully-funded digest.
+
+## Renowned programs catalog
+
+[`config/programs.json`](config/programs.json) lists ~70 selective, in-person pre-college programs, olympiad routes and fellowships, researched from official pages. Each entry has a tier (1 = flagship), cost and aid model, age/grade rules, typical cycle and the official URL.
+
+- Every `CATALOG_CHECK_DAYS` (default 3) the watcher re-reads each official page for the current deadline and an open/closed signal. Offer-acceptance, tuition and decision dates are ignored.
+- **Too young this year?** It works out the first year you qualify and puts the program under **Plan ahead** (RSI, SSP…).
+- Aggregator posts about a catalog program are merged into the catalog card.
+- Add a program by appending an entry; `npm test` checks the file loads and ids are unique.
+
+`npm run run -- --refresh-catalog` forces a re-check; `--no-catalog` skips it.
+
+## The daily email is a tracker
+
+The email is a running list, not a feed. Items stay until the deadline passes or you act on them.
+
+| Section | What is in it |
+| --- | --- |
+| Due soon | Deadlines in the next 14 days, saved items first |
+| New for you | First time you are seeing it, and you qualify |
+| Your list | Still open, still yours |
+| Coming up | You qualify; the next deadline is not out yet |
+| Plan ahead | Too young this cycle, or the cycle just closed |
+| Maybe | Nothing rules you out, but the page does not say enough |
+| Applied | What you applied to |
+
+Every card has four buttons:
+
+- **Save** pins it to the top with deadline reminders
+- **Applied** moves it to Applied
+- **Later** hides it for 7 days
+- **Not for me** removes it for good
+
+They work in three places:
+
+- **Email**: signed links to the hosted site. They open a confirm page, and nothing changes until you press the button, so link scanners can't trigger anything. The next run pulls the decision down.
+- **Dashboard**: `npm run dashboard` opens the For-you page, with undo.
+- **Terminal**: `npm run decide -- save yygs`, `npm run decide -- dismiss "Rick Hansen"`.
+
+Decisions live in `data/decisions.json`; the newest decision wins.
 
 ## What it actually does
 
@@ -17,14 +95,11 @@ Scholarship Watcher · 4 new fully funded · 2 closing soon · 9 Nov
 3. **Applies two strict questions**: is it explicitly fully funded? is there any fee?
 4. **Drops** self-funded, partially funded, unfunded, expired, and fee-charging programs.
 5. **Deduplicates** the same program arriving from several aggregators.
-6. **Extracts the application deadline and the event/program dates** (not the other way around) and groups the digest:
-   - Apply today or tomorrow
-   - Closing this week
-   - New today
-   - Still open from the last 10 days
-7. **Emails you** via SMTP or Resend, including on days with no matches. If email is not configured yet, it writes the digest to `data/digests/` and prints it.
-8. **Runs daily** through macOS `launchd` or Linux `cron`.
-9. **Shows everything in a local dashboard** at `http://127.0.0.1:8787`: live source health, email status, next-run countdown, deadline countdowns and filters.
+6. **Extracts the application deadline and the event/program dates** (not the other way around).
+7. **Matches** everything against your profile and the renowned-program catalog (above), then builds the tracker. Without a profile, the digest groups items as apply today, closing this week, new today and still open.
+8. **Emails you** via SMTP or Resend, including on days with no matches. If email is not configured yet, it writes the digest to `data/digests/` and prints it.
+9. **Runs daily** through macOS `launchd` or Linux `cron`.
+10. **Shows your list in a local dashboard** at `http://127.0.0.1:8787`, with Save / Applied / Later / Not for me buttons. Source health, email status and run countdown are on `/status`.
 
 ## The filter is deliberately strict
 
@@ -94,6 +169,7 @@ npm run setup
 
 It asks for:
 
+- your profile (birth date, citizenship, country, school-leaving year, interests, in-person only, what a program may cost), then shows how many renowned programs you qualify for,
 - the email address that should receive the digest,
 - Gmail SMTP (recommended), another SMTP server, Resend, or local-only mode,
 - the daily run time,
@@ -146,7 +222,9 @@ npm run dashboard
 
 Then open <http://127.0.0.1:8787>. It binds to `127.0.0.1` only.
 
-What is on it:
+With a profile, `/` is the **For you** page: the same sections as the email, a search box, jump chips, and Save / Applied / Later / Not for me on every card, with an undo toast. It refreshes every minute. Button presses only accept same-origin JSON requests.
+
+`/status` is the full store and watcher health:
 
 - every open opportunity with a live deadline countdown
 - event/program dates (`When:`), separate from the application deadline
@@ -200,7 +278,13 @@ npm run mail:list -- --dry-run
 npm run mail:list
 ```
 
-Set `MAIL_SUBSCRIBERS=true` in `.env` to send that digest to hosted subscribers automatically after each successful run. The owner address is skipped.
+Set `MAIL_SUBSCRIBERS=true` in `.env` to send that digest to hosted subscribers automatically after each successful run. The owner address is skipped. A **personal** digest (one built from your profile) is never sent to subscribers unless you also set `MAIL_SUBSCRIBERS_PERSONAL=true`: it is matched to your age and nationality, and it carries your action links.
+
+### Email action links
+
+The buttons in the email point at `CLOUD_URL/a?t=…`. Each token is HMAC-signed with a key derived from `CLOUD_ADMIN_SECRET`, names one item and one action, and expires after 120 days. Opening it shows a confirm page; only the POST from that page records the decision (rate-limited to 60 per hour per IP). The local watcher pulls decisions from `/api/admin/decisions` at the start of each run.
+
+If `CLOUD_URL` or `CLOUD_ADMIN_SECRET` is not set, the email simply has no buttons; use the dashboard or `npm run decide`.
 
 ### Architecture and limits
 
@@ -221,11 +305,15 @@ cd cloud
 npx wrangler pages deploy public --project-name scholarship
 ```
 
-Apply D1 migrations with:
+Apply D1 migrations (in order, once each) with:
 
 ```bash
 npx wrangler d1 execute scholarship-watchlist --remote --file cloud/migrations/0001_init.sql
+npx wrangler d1 execute scholarship-watchlist --remote --file cloud/migrations/0002_audience.sql
+npx wrangler d1 execute scholarship-watchlist --remote --file cloud/migrations/0003_decisions.sql
 ```
+
+`0003_decisions.sql` adds the table behind the email action links.
 
 Export the mailing list (admin secret comes from `.env` or Cloudflare):
 
@@ -265,16 +353,18 @@ launchctl kickstart -k gui/$(id -u)/com.scholarshipwatcher.daily
 | --- | --- |
 | `npm run run` | Real run: fetch, filter, email, save state |
 | `npm run preview` | Dry run, no email, no state, prints digest |
-| `npm run setup` | Interactive email + schedule wizard |
+| `npm run setup` | Guided setup: profile, email, schedule |
+| `npm run profile` | Update your profile and see what it unlocks |
+| `npm run decide -- save yygs` | Save / applied / snooze / dismiss / undo an item by id or title |
 | `npm run instagram:login` | One-time Instagram login (burner recommended) |
 | `npm run instagram:status` | Verify the saved Instagram session |
-| `npm run dashboard` | Local dashboard on `http://127.0.0.1:8787` |
+| `npm run dashboard` | For-you page on `http://127.0.0.1:8787` (`/status` for watcher health) |
 | `npm run publish:cloud` | Push the current store to the hosted watchlist |
 | `npm run mail:list -- --dry-run` | Preview sending the latest digest to subscribers |
 | `npm run check-sources` | Test every enabled source and show item counts |
 | `npm run test-email` | Send a delivery test |
 | `npm run schedule -- --time 07:30` | Install or update the daily job |
-| `npm test` | Unit tests for the filter, deadlines, feeds and digest |
+| `npm test` | Unit tests for the filter, matching, catalog, tracker, feeds and digest |
 
 Useful flags:
 
@@ -284,6 +374,8 @@ node src/index.js run --no-save          # send, but do not mark items as seen
 node src/index.js run --limit 20         # only process the 20 newest unseen posts
 node src/index.js run --llm              # enable AI verification for this run
 node src/index.js run --verbose          # per-source and per-item detail
+node src/index.js run --refresh-catalog  # re-read every catalog program's official page
+node src/index.js run --no-catalog       # skip the catalog page checks
 ```
 
 ## Sources
@@ -370,7 +462,7 @@ Set `"enabled": false` to keep a source documented without fetching it. `npm run
 | `UNDER18_ONLY` | `false` | Drop items explicitly restricted to 18+ |
 | `UNDER18_STRICT` | `false` | With the above, also drop items with no stated age limit |
 | `USE_LLM` | `false` | Optional opencode AI verification |
-| `OPENCODE_MODEL` | CLI default | e.g. `provider/model` |
+| `OPENCODE_MODEL` | CLI default | e.g. `opencode/deepseek-v4.1-flash-free` (free). List models with `opencode models` |
 | `OPENCODE_BIN` | `opencode` | Path to the CLI |
 | `LLM_LIMIT` | `24` | Max candidates sent to the model |
 | `IG_HEADED` | unset | Set to `1` to watch the Instagram browser during a run |
@@ -379,6 +471,10 @@ Set `"enabled": false` to keep a source documented without fetching it. `npm run
 | `CLOUD_ADMIN_SECRET` | — | Admin secret for `publish:cloud` and subscriber export |
 | `PUBLISH_CLOUD` | `false` | Publish after each successful run |
 | `MAIL_SUBSCRIBERS` | `false` | Send the latest digest to hosted subscribers after each run (owner skipped) |
+| `MAIL_SUBSCRIBERS_PERSONAL` | `false` | Also send a profile-based digest to subscribers (normally withheld) |
+| `PROFILE_FILE` | `config/profile.json` | Where your profile lives |
+| `CATALOG_CHECK_DAYS` | `3` | How often each catalog program's official page is re-read |
+| `VERIFY_LIMIT` | `25` | Full pages re-read per run before an aggregator item is shown |
 
 If email sending fails, the run exits non-zero and **does not advance state**, so yesterday's opportunities are retried on the next run instead of being silently lost.
 
@@ -388,7 +484,7 @@ The keyword filter is the default because it is fast, free and offline. If you a
 
 ```bash
 USE_LLM=true
-OPENCODE_MODEL=your-provider/your-model
+OPENCODE_MODEL=opencode/deepseek-v4.1-flash-free   # free on opencode; any provider/model works
 ```
 
 ```bash
@@ -398,7 +494,8 @@ node src/index.js run --llm --verbose
 How it behaves:
 
 - Sends at most `LLM_LIMIT` candidates in batches of six.
-- The prompt requires a JSON verdict: fully funded (boolean), application fee (boolean), deadline, event dates, location, category, under-18 eligibility, age range, confidence, reason.
+- The prompt requires a JSON verdict: fully funded (boolean), application fee (boolean), deadline, event dates, location, category, under-18 eligibility, min/max age, program start date, format (online / in-person / hybrid), eligible and excluded countries, education levels, renown, confidence, reason.
+- In profile mode only items that could plausibly fit you are sent to the model.
 - A valid verdict overrides the keyword verdict.
 - If the CLI is missing, unauthenticated, times out, or returns junk, the watcher logs a warning and keeps the keyword results. A model failure never breaks the daily email.
 - This uses your model credits and can add a few minutes per run.
@@ -409,24 +506,40 @@ How it behaves:
 npm test
 ```
 
-Covers the fee/negation rules, mixed-funding bait-and-switch, deadline formats, rolling deadlines, past deadlines, event vs deadline extraction, RSS/Atom/Telegram parsing, Instagram caption/title/link extraction, cross-source deduplication, title cleanup, HTML escaping and digest sections.
+Covers the fee/negation rules, mixed-funding bait-and-switch, deadline formats, rolling deadlines, past deadlines, event vs deadline extraction, RSS/Atom/Telegram parsing, Instagram caption/title/link extraction, cross-source deduplication, title cleanup, HTML escaping and digest sections, plus:
+
+- nationality/residence detection (demonyms, "must live in", EU/EEA, developing countries, boilerplate)
+- age bounds vs event dates, online/in-person detection, school-level detection
+- the real false positives this replaced (a Canada-only summit, a PhD fellowship, a Nigeria-only scholarship, an online contest)
+- catalog verdicts (eligible / later / ineligible), deadline extraction that skips tuition dates
+- tracker sections across days, save/applied/snooze/dismiss/undo
+- signed links verified by both the Node signer and the Cloudflare verifier, including forged and expired tokens
 
 ## Project layout
 
 ```text
 config/sources.json     the watched portals
+config/programs.json    curated renowned programs (tier, cost, aid, age/grade rules)
+config/profile.json     your profile (gitignored; see profile.example.json)
 src/index.js            CLI + pipeline
 src/dashboard.js        local HTTP dashboard + JSON API
 src/status.js           run/source health written to data/status.json
 src/fetch-sources.js    RSS / Atom / Telegram / HTML / Instagram fetching
 src/instagram.js        authenticated Instagram profile-grid scraper + login
 src/analyze.js          fully-funded + no-fee + deadline rules
+src/eligibility.js      age, format and school-level extraction
+src/geo.js              countries, regions, nationality/residence rules
+src/profile.js          profile loading, age on a date, class year
+src/match.js            per-item checks and verdicts
+src/catalog.js          catalog evaluation + official-page deadline checks
+src/decisions.js        save/applied/snooze/dismiss store + signed links
+src/personal-digest.js  the tracker email (text + HTML)
 src/llm.js              optional opencode CLI verification
 src/store.js            seen/store state in data/
 src/digest.js           Markdown + responsive HTML email
 src/mailer.js           SMTP + Resend delivery
 src/schedule.js         launchd / cron installer
-src/setup.js            interactive wizard
+src/setup.js            interactive wizard (profile, email, schedule)
 public/                 local dashboard HTML/CSS/JS (no build step)
 cloud/                  Cloudflare Pages frontend, Functions API, D1 migration
 scripts/                cloud publish + mailing-list helpers
@@ -456,12 +569,18 @@ The Instagram browser profile is at `data/instagram/profile/`. It contains sessi
 
 **Too many items.** Tighten `MAX_AGE_DAYS`, or disable Telegram/Instagram sources in `config/sources.json`. The digest only shows 20 new items per day.
 
+**A program I qualify for was filtered out.** The email says how many items were filtered out and why (nationality, age, level, online, cost). Run `npm run preview -- --verbose`, or open the dashboard's `/status` page and search for it. If the page states the rule in an unusual way, open an issue with the text. For a catalog program, check `programs.json` (age range, grade offsets, countries).
+
+**Something I don't want keeps showing up.** Press **Not for me** (email, dashboard) or `npm run decide -- dismiss "<part of the title>"`. For a catalog program you never want, add its id to `skip` in your profile.
+
+**Email buttons lead to a 404 or an error page.** Apply `cloud/migrations/0003_decisions.sql` and deploy the site (see Hosted watchlist).
+
 **The digest is empty.** That is a valid result, especially with `UNDER18_STRICT=true`. With `SEND_EMPTY=true` you still get a short email confirming the watcher ran.
 
 ## Privacy
 
 - Everything runs locally.
-- `.env` is gitignored and written with mode `600`.
+- `.env` and `config/profile.json` are gitignored and written with mode `600`. Your birth date and nationality never leave your machine: matching happens locally, and only item ids, actions and titles go into email links.
 - The Instagram browser session lives in `data/instagram/` (mode `700`, gitignored). The password is never stored; only the session cookies are. Use a burner account.
 - No analytics, no telemetry, no third-party database.
 - Emails go through the SMTP/Resend account you configure.

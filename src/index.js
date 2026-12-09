@@ -15,7 +15,12 @@ import { prepareDigest, renderHtml, renderText, subjectFor } from './digest.js';
 import { describeMailConfig, sendDigest, sendTestEmail } from './mailer.js';
 import { installSchedule, nextRunAt, removeSchedule, scheduleStatus } from './schedule.js';
 import { buildSourceStatuses, loadStatus, saveStatus } from './status.js';
-import { runSetup, ask, askHidden } from './setup.js';
+import { loadProfile } from './profile.js';
+import { checkCatalogPages, evaluateCatalog, findProgram, loadCatalog } from './catalog.js';
+import { matchItem } from './match.js';
+import { personalHtml, personalSubject, personalText, preparePersonalDigest, programKey } from './personal-digest.js';
+import { ACTIONS, decide, loadDecisions, markShown, saveDecisions, syncCloudDecisions } from './decisions.js';
+import { runSetup, runProfileOnly, ask, askHidden } from './setup.js';
 import {
   closeInstagram,
   hasInstagramSession,
@@ -33,11 +38,15 @@ scholarship-watcher ${pkg.version}
 Usage:
   npm run run                 Fetch sources and send the daily digest
   npm run preview             Dry run: print the digest, change nothing
-  npm run setup               Interactive email + schedule setup
+  npm run setup               Guided setup: your profile, email, schedule
+  npm run profile             Update who the digest is for (age, country, costs)
+  npm run dashboard           Local For-you page with Save / Applied / Later / Not for me
   npm run instagram:login     One-time Instagram login (burner recommended)
   npm run instagram:status    Verify the saved Instagram session
   npm run check-sources       Check every enabled source
   npm run test-email          Send a test email
+  npm run decide -- <action> <id|title>
+                              save | applied | snooze | dismiss | undo
   npm run schedule            Install the daily schedule
   npm test                    Run the test suite
 
@@ -48,6 +57,8 @@ Options for "run":
   --llm                       Enable opencode AI verification for this run
   --no-llm                    Disable AI verification
   --verbose                   Log each source and classification count
+  --refresh-catalog           Re-read every renowned program's official page now
+  --no-catalog                Skip the renowned-program page checks
 
 Options for "schedule":
   --time HH:MM                Daily run time (24-hour), default 08:00
@@ -58,7 +69,9 @@ Options for "instagram-login":
   --no-wait                   Fail instead of waiting for manual 2FA/challenge
 
 The watcher only keeps opportunities that state full funding and show no
-application/registration fee. Everything else is counted and discarded.
+application/registration fee. With config/profile.json it also checks age,
+nationality, education level and format against you, and adds the renowned
+programs in config/programs.json whose aid can cover the full cost.
 `;
 
 function log(...args) {
@@ -86,7 +99,10 @@ async function enrich(items, config) {
   await mapLimit(targets, 4, async (item) => {
     try {
       item.pageText = await fetchPageText(item.url);
-      if (item.pageText) enriched += 1;
+      if (item.pageText) {
+        enriched += 1;
+        item.pageCheckedAt = new Date().toISOString().slice(0, 10);
+      }
     } catch {
       item.pageText = '';
       failed += 1;
@@ -94,6 +110,88 @@ async function enrich(items, config) {
   });
 
   return { targets: targets.length, enriched, failed };
+}
+
+const FACT_FIELDS = ['minAge', 'maxAge', 'format', 'geo', 'levels', 'factsVersion', 'under18', 'ageLabel', 'programStart', 'renown'];
+
+function copyFacts(target, source) {
+  for (const field of FACT_FIELDS) {
+    if (source[field] !== undefined) target[field] = source[field];
+  }
+}
+
+function loadProfileOrWarn() {
+  try {
+    return loadProfile();
+  } catch (error) {
+    logWarn(`config/profile.json is invalid (${error.message}). Falling back to the generic digest.`);
+    return null;
+  }
+}
+
+/**
+ * Before an item can reach the email, read its full page once: the store only
+ * keeps 500 characters, and "you must live in Canada" is rarely in the first 500.
+ */
+async function verifyCandidates(store, profile, config, { now, useLlm }) {
+  const open = Object.values(store.items).filter(
+    (item) => !item.dropped && !item.catalogId && (!item.deadline || (daysUntil(item.deadline, now) ?? 0) >= 0),
+  );
+  const candidates = open
+    .filter((item) => !item.pageCheckedAt && matchItem(item, profile, { now }).verdict !== 'ineligible')
+    .sort((a, b) => String(b.firstSeen ?? '').localeCompare(String(a.firstSeen ?? '')))
+    .slice(0, config.verifyLimit);
+  if (!candidates.length) return { checked: 0, dropped: 0 };
+
+  let dropped = 0;
+  const pages = new Map();
+  await mapLimit(candidates, 4, async (item) => {
+    const social = item.sourceType === 'instagram' || item.sourceType === 'telegram';
+    const url = social ? item.applyUrl : item.url;
+    let pageText = '';
+    if (url) {
+      try {
+        pageText = await fetchPageText(url);
+      } catch {
+        pageText = '';
+      }
+    }
+    const again = classify({ title: item.title, summary: item.summary, pageText }, { now });
+    copyFacts(item, again);
+    if (!item.deadline && again.deadline) item.deadline = again.deadline;
+    if (!item.eventDate && again.eventDate) item.eventDate = again.eventDate;
+    if (pageText && (again.status === 'rejected' || again.status === 'expired')) {
+      item.dropped = again.reason;
+      dropped += 1;
+    }
+    item.pageCheckedAt = dateKey(now);
+    if (pageText) pages.set(item.id, pageText);
+  });
+
+  if (useLlm) {
+    const pool = candidates.filter((item) => !item.dropped && pages.has(item.id));
+    if (pool.length) {
+      const verdicts = await reviewWithLlm(
+        pool.map((item) => ({ ...item, pageText: pages.get(item.id) })),
+        { bin: config.llmBin, model: config.llmModel, timeoutMs: config.llmTimeoutMs, limit: config.llmLimit },
+        { log, warn: logWarn },
+      );
+      for (const item of pool) {
+        const verdict = verdicts.get(item.id);
+        if (!verdict) continue;
+        const merged = mergeVerdict(item, verdict);
+        copyFacts(item, merged);
+        if (merged.deadline) item.deadline = merged.deadline;
+        if (merged.eventDate) item.eventDate = merged.eventDate;
+        item.verifiedBy = 'opencode';
+        if (merged.status === 'rejected') {
+          item.dropped = merged.reason;
+          dropped += 1;
+        }
+      }
+    }
+  }
+  return { checked: candidates.length, dropped };
 }
 
 async function commandRun(options) {
@@ -107,6 +205,9 @@ async function commandRun(options) {
   const allSources = loadSources();
   let instagramSkipped = false;
   let sources = allSources.filter((source) => source.enabled);
+  const profile = loadProfileOrWarn();
+  const catalog = profile ? loadCatalog() : [];
+  if (profile) log(`Profile loaded: matching against your age, nationality, school year and format. ${catalog.length} renowned programs in the catalog.`);
 
   if (sources.some((source) => source.type === 'instagram') && !hasInstagramSession()) {
     logWarn('Instagram sources skipped: no saved session. Run `npm run instagram:login` once.');
@@ -196,10 +297,18 @@ async function commandRun(options) {
   }
 
   let classified = fresh.map((item) => classify(item, { now }));
+  if (catalog.length) {
+    for (const item of classified) {
+      const program = findProgram(item.title, catalog);
+      if (program) item.catalogId = program.id;
+    }
+  }
 
   if (useLlm) {
+    // With a profile, spend the model budget on items that could still fit you.
+    const plausible = (item) => !profile || matchItem({ ...item, status: 'accepted' }, profile, { now }).verdict !== 'ineligible';
     const pool = classified
-      .filter((item) => item.status === 'accepted' || item.status === 'review')
+      .filter((item) => (item.status === 'accepted' || item.status === 'review') && !item.catalogId && plausible(item))
       .slice(0, config.llmLimit);
     if (pool.length) {
       const verdicts = await reviewWithLlm(
@@ -287,22 +396,71 @@ async function commandRun(options) {
     strict: config.under18Strict,
   };
 
-  const digest = prepareDigest({
-    now,
-    accepted: Object.values(storeCopy.items),
-    newIds: new Set(acceptedToday.map((item) => item.id)),
-    filters: audienceFilters,
-    stats: {
-      sourceCount: sources.length,
-      sourceErrors: errors.length,
-      scanned: unique.length,
-      rejected: rejectedCount,
-      review: reviewCount,
-      acceptedToday: acceptedToday.length,
-    },
-  });
+  const stats = {
+    sourceCount: sources.length,
+    sourceErrors: errors.length,
+    scanned: unique.length,
+    rejected: rejectedCount,
+    review: reviewCount,
+    acceptedToday: acceptedToday.length,
+  };
+  let digest;
+  let decisions = null;
+  if (profile) {
+    decisions = loadDecisions();
+    const synced = await syncCloudDecisions(decisions, { logger: { warn: logWarn } });
+    if (synced.pulled) log(`Pulled ${synced.pulled} decision(s) you made from the email.`);
+    const verified = await verifyCandidates(storeCopy, profile, config, { now, useLlm });
+    if (verified.checked) {
+      log(`Re-read ${verified.checked} candidate page(s) against your profile; ${verified.dropped} dropped (fee or not fully funded on the full page).`);
+    }
+    let catalogState = {};
+    let catalogChanges = [];
+    let catalogChecked = 0;
+    if (!options.noCatalog && catalog.length) {
+      const checked = await checkCatalogPages(catalog, {
+        fetchPageText,
+        now,
+        maxAgeDays: config.catalogCheckDays,
+        force: options.refreshCatalog,
+        save: !options.dryRun,
+        logger: { log: (...args) => log(...args) },
+      });
+      catalogState = checked.state;
+      catalogChanges = checked.changes;
+      catalogChecked = checked.checked;
+    } else if (catalog.length) {
+      const { loadCatalogState } = await import('./catalog.js');
+      catalogState = loadCatalogState();
+    }
+    const evaluated = evaluateCatalog(catalog, profile, { now, state: catalogState });
+    digest = preparePersonalDigest({
+      now,
+      profile,
+      accepted: Object.values(storeCopy.items),
+      newIds: new Set(acceptedToday.map((item) => item.id)),
+      catalog: evaluated,
+      decisions,
+      changes: catalogChanges.map(
+        (change) =>
+          `${change.name}: official page now says ${change.to ?? 'something new'}${change.deadline ? ` · deadline ${change.deadline}` : ''}`,
+      ),
+      stats: { ...stats, catalogChecked },
+    });
+    log(
+      `For you: ${digest.counts.dueSoon} due soon · ${digest.counts.new} new · ${digest.counts.list} on your list · ${digest.counts.upcoming} coming up · ${digest.counts.hidden} hidden by you · ${Object.values(digest.counts.dropped).reduce((a, b) => a + b, 0)} fully funded filtered out.`,
+    );
+  } else {
+    digest = prepareDigest({
+      now,
+      accepted: Object.values(storeCopy.items),
+      newIds: new Set(acceptedToday.map((item) => item.id)),
+      filters: audienceFilters,
+      stats,
+    });
+  }
 
-  if (digest.audience.active) {
+  if (digest.audience?.active) {
     log(
       `Audience filter: ${digest.audience.label} · ${digest.counts.filteredOut} of ${digest.counts.available} stored item(s) hidden.`,
     );
@@ -337,13 +495,14 @@ async function commandRun(options) {
     emailStatus.error = 'No matches and SEND_EMPTY is off';
     emailStatus.sent = null;
     writeRunStatus();
-    log('No new fully funded matches today and SEND_EMPTY is off. Nothing sent.');
+    log('No matches today and SEND_EMPTY is off. Nothing sent.');
     return;
   }
 
-  const subject = subjectFor(digest);
-  const text = renderText(digest);
-  const html = renderHtml(digest);
+  const personal = digest.mode === 'personal';
+  const subject = personal ? personalSubject(digest) : subjectFor(digest);
+  const text = personal ? personalText(digest) : renderText(digest);
+  const html = personal ? personalHtml(digest) : renderHtml(digest);
   const files = writeDigestFiles(digest.day, text, html, { preview: options.dryRun });
   log(`Digest written to ${files.html}`);
 
@@ -386,6 +545,10 @@ async function commandRun(options) {
   }
 
   writeRunStatus();
+  if (decisions) {
+    markShown(decisions, digest.shownKeys ?? [], now);
+    saveDecisions(decisions);
+  }
   markSeen(seen, acceptedToday, now);
   pruneSeen(seen, now);
   saveSeen(seen);
@@ -408,7 +571,9 @@ async function commandRun(options) {
     }
   }
 
-  if (/^(1|true|yes)$/i.test(process.env.MAIL_SUBSCRIBERS || '') && process.env.CLOUD_URL) {
+  if (/^(1|true|yes)$/i.test(process.env.MAIL_SUBSCRIBERS || '') && digest.mode === 'personal' && !config.mailSubscribersPersonal) {
+    logWarn('MAIL_SUBSCRIBERS is on, but this digest is tailored to your profile. Not sending it to subscribers (set MAIL_SUBSCRIBERS_PERSONAL=true to override).');
+  } else if (/^(1|true|yes)$/i.test(process.env.MAIL_SUBSCRIBERS || '') && process.env.CLOUD_URL) {
     try {
       execFileSync(process.execPath, [join(paths.root, 'scripts', 'mail-subscribers.mjs')], {
         stdio: 'inherit',
@@ -483,6 +648,32 @@ async function commandCheckSources(options) {
   if (enabledResults.length && enabledResults.every((result) => result.error)) {
     process.exitCode = 1;
   }
+}
+
+async function commandDecide(positionals) {
+  const [action, ...rest] = positionals;
+  const query = rest.join(' ').trim();
+  if (!ACTIONS.includes(action) || !query) {
+    throw new Error(`Usage: npm run decide -- <${ACTIONS.join('|')}> <id or part of the title>`);
+  }
+  const store = loadStore();
+  const candidates = [
+    ...Object.values(store.items).map((item) => ({ key: item.id, title: item.title })),
+    ...loadCatalog().map((entry) => ({ key: programKey(entry.id), title: entry.name })),
+  ];
+  const exact = candidates.find((candidate) => candidate.key === query || candidate.key === `p:${query}`);
+  const matches = exact ? [exact] : candidates.filter((candidate) => candidate.title.toLowerCase().includes(query.toLowerCase()));
+  if (!matches.length) throw new Error(`Nothing matches "${query}".`);
+  if (matches.length > 1) {
+    console.log(`"${query}" matches ${matches.length} items. Use the id:`);
+    for (const match of matches.slice(0, 15)) console.log(`  ${match.key.padEnd(40)} ${match.title.slice(0, 80)}`);
+    process.exitCode = 1;
+    return;
+  }
+  const decisions = loadDecisions();
+  const record = decide(decisions, matches[0].key, action, { title: matches[0].title, source: 'cli' });
+  saveDecisions(decisions);
+  log(record ? `${matches[0].title}: ${action}${record.until ? ` until ${record.until}` : ''}.` : `${matches[0].title}: back on your list.`);
 }
 
 async function commandTestEmail() {
@@ -568,6 +759,8 @@ async function main() {
       'no-save': { type: 'boolean', default: false },
       'no-llm': { type: 'boolean', default: false },
       'no-wait': { type: 'boolean', default: false },
+      'refresh-catalog': { type: 'boolean', default: false },
+      'no-catalog': { type: 'boolean', default: false },
       llm: { type: 'boolean', default: false },
       limit: { type: 'string' },
       verbose: { type: 'boolean', short: 'v', default: false },
@@ -596,6 +789,8 @@ async function main() {
     noSave: values['no-save'],
     noLlm: values['no-llm'],
     noWait: values['no-wait'],
+    refreshCatalog: values['refresh-catalog'],
+    noCatalog: values['no-catalog'],
     llm: values.llm,
     limit: values.limit,
     verbose: values.verbose,
@@ -613,6 +808,9 @@ async function main() {
       case 'setup':
         await runSetup();
         break;
+      case 'profile':
+        await runProfileOnly();
+        break;
       case 'instagram-login':
         await commandInstagramLogin(options);
         break;
@@ -625,6 +823,9 @@ async function main() {
         break;
       case 'test-email':
         await commandTestEmail();
+        break;
+      case 'decide':
+        await commandDecide(positionals.slice(1));
         break;
       case 'schedule':
         await commandSchedule(options);

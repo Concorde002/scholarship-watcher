@@ -1,0 +1,24 @@
+{
+  "_comment": "Copy to config/profile.json (gitignored) and edit. birthDate is YYYY-MM-DD; countries are ISO codes.",
+  "birthDate": "2009-09-15",
+  "citizenship": [
+    "DE"
+  ],
+  "residence": "DE",
+  "classOf": 2028,
+  "educationLevel": "high-school",
+  "interests": [
+    "computer science",
+    "physics",
+    "entrepreneurship",
+    "debate"
+  ],
+  "formats": [
+    "in-person",
+    "hybrid"
+  ],
+  "fees": "aid-covers-full",
+  "paidMinTier": 2,
+  "skip": [],
+  "maxUnclear": 5
+}

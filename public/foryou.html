@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Scholarship Watcher · For you</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="stylesheet" href="/foryou.css">
+  <script src="/foryou.js" defer></script>
+</head>
+<body>
+  <header class="band">
+    <div class="wrap">
+      <nav class="bar" aria-label="Main">
+        <a class="logo" href="/">Scholarship Watcher</a>
+        <div class="bar-links">
+          <a href="/status">Sources</a>
+          <a href="/digest/latest" target="_blank" rel="noopener">Latest email</a>
+        </div>
+      </nav>
+      <div class="hero">
+        <p class="hero-date" id="fy-date">&nbsp;</p>
+        <h1 id="fy-headline">Your list</h1>
+        <p class="hero-sub" id="fy-funnel">Loading…</p>
+        <p class="hero-profile" id="fy-profile"></p>
+      </div>
+      <dl class="stats" id="fy-stats"></dl>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap toolbar-inner">
+      <nav class="tabs" id="fy-nav" aria-label="Sections"></nav>
+      <input class="search" id="fy-search" type="search" placeholder="Filter by name, place or field" aria-label="Filter">
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div id="fy-sections" aria-live="polite"></div>
+    <p class="empty" id="fy-empty" hidden>Nothing you qualify for right now. The watcher checks again every day.</p>
+  </main>
+
+  <div class="toast" id="fy-toast" role="status" hidden>
+    <span id="fy-toast-text"></span>
+    <button type="button" id="fy-toast-undo">Undo</button>
+  </div>
+</body>
+</html>
