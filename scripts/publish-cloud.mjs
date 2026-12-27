@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { loadStore } from '../src/store.js';
+import { hostedItems, loadStore } from '../src/store.js';
 import { ageProfile, isConference } from '../src/eligibility.js';
 
 const base = (process.env.CLOUD_URL || '').replace(/\/+$/, '');
@@ -11,7 +11,7 @@ if (!base || !secret) {
 }
 
 const store = loadStore();
-const items = Object.values(store.items).map((item) => {
+const items = hostedItems(store).map((item) => {
   const age = ageProfile(item);
   return {
     id: item.id,

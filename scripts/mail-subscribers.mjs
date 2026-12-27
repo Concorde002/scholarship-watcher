@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadConfig, paths } from '../src/config.js';
 import { describeMailConfig, sendDigest } from '../src/mailer.js';
+import { loadProfile } from '../src/profile.js';
 import { sleep } from '../src/util.js';
 
 const base = (process.env.CLOUD_URL || '').replace(/\/+$/, '');
@@ -12,19 +13,6 @@ const dryRun = process.argv.includes('--dry-run');
 if (!base || !secret) {
   console.error('Set CLOUD_URL and CLOUD_ADMIN_SECRET first.');
   process.exit(1);
-}
-
-const response = await fetch(`${base}/api/admin/subscribers`, {
-  headers: { 'x-admin-secret': secret },
-});
-if (!response.ok) {
-  console.error(`Could not load subscribers (${response.status}): ${(await response.text()).slice(0, 300)}`);
-  process.exit(1);
-}
-const { subscribers = [] } = await response.json();
-if (!subscribers.length) {
-  console.log('No subscribers yet.');
-  process.exit(0);
 }
 
 let digestHtml = null;
@@ -52,6 +40,33 @@ if (!digestHtml || !digestText) {
 }
 
 const config = loadConfig();
+
+// A digest built from a profile carries your history and your action links. An
+// unreadable profile counts as one; the page text catches a digest left from an earlier one.
+let hasProfile = true;
+try {
+  hasProfile = loadProfile() !== null;
+} catch {
+  // stays true
+}
+if (!config.mailSubscribersPersonal && (hasProfile || digestHtml.includes('How this list works'))) {
+  console.error('Not sending: this digest is personal (built from your profile). Set MAIL_SUBSCRIBERS_PERSONAL=true to send it to subscribers anyway.');
+  process.exit(1);
+}
+
+const response = await fetch(`${base}/api/admin/subscribers`, {
+  headers: { 'x-admin-secret': secret },
+});
+if (!response.ok) {
+  console.error(`Could not load subscribers (${response.status}): ${(await response.text()).slice(0, 300)}`);
+  process.exit(1);
+}
+const { subscribers = [] } = await response.json();
+if (!subscribers.length) {
+  console.log('No subscribers yet.');
+  process.exit(0);
+}
+
 const status = describeMailConfig(config.mail);
 if (!status.configured) {
   console.error(`Email is not configured: ${status.reason}`);

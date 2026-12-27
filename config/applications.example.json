@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "about": "Copy to config/applications.json (gitignored). status: todo | waiting | won | no | missed. programId is the id in config/programs.json, if it is there.",
+  "applications": [
+    {
+      "id": "example-camp-2027",
+      "programId": "espr",
+      "name": "ESPR 2027",
+      "kind": "camp",
+      "status": "todo",
+      "nextDate": "2027-01-18",
+      "nextStep": "Send the form"
+    },
+    {
+      "id": "example-olympiad",
+      "name": "National Physics Olympiad",
+      "kind": "olympiad",
+      "status": "waiting",
+      "nextDate": "2027-01-10",
+      "nextStep": "Stage II"
+    },
+    {
+      "id": "example-contest-2026",
+      "name": "Some contest you missed",
+      "kind": "competition",
+      "url": "https://example.org",
+      "status": "missed",
+      "when": "2026",
+      "result": "found it two days after the deadline",
+      "again": true,
+      "opensOn": "2027-10-01"
+    }
+  ]
+}

@@ -101,7 +101,7 @@ export function prepareDigest({
   filters = {},
 }) {
   const byId = new Map();
-  for (const item of accepted) if (item?.id) byId.set(item.id, item);
+  for (const item of accepted) if (item?.id && item.lane !== 'open') byId.set(item.id, item);
   const available = [...byId.values()];
   const open = available.filter(
     (item) => !item.deadline || (daysUntil(item.deadline, now) ?? 0) >= 0,

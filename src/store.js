@@ -48,6 +48,15 @@ export function updateStore(store, accepted, now = new Date()) {
   for (const item of accepted) {
     if (!item.id) continue;
     const existing = store.items[item.id];
+    // A list row that reopens is a new edition: nothing dated from the old one may survive.
+    const reopened = Boolean(existing && item.edition && existing.edition !== item.edition && (existing.edition || existing.deadline !== item.deadline));
+    // A keyword stand-in for the AI knows less than what is stored: it must not bring back
+    // a row the full page ruled out, or blank a date found there.
+    if (item.provisional && existing && !reopened) {
+      existing.lastSeen = today;
+      continue;
+    }
+    const dated = (field) => (reopened ? item[field] ?? null : item[field] ?? existing?.[field] ?? null);
     store.items[item.id] = {
       id: item.id,
       title: item.title,
@@ -60,27 +69,42 @@ export function updateStore(store, accepted, now = new Date()) {
       category: item.category ?? existing?.category ?? '',
       deadline: item.deadline ?? null,
       deadlineLabel: item.deadlineLabel ?? null,
-      eventDate: item.eventDate ?? existing?.eventDate ?? null,
+      eventDate: dated('eventDate'),
+      edition: item.edition ?? existing?.edition ?? null,
       under18: item.under18 ?? existing?.under18 ?? 'unknown',
       ageLabel: item.ageLabel ?? existing?.ageLabel ?? null,
       minAge: item.minAge ?? existing?.minAge ?? null,
       maxAge: item.maxAge ?? existing?.maxAge ?? null,
-      programStart: item.programStart ?? existing?.programStart ?? null,
+      programStart: dated('programStart'),
       format: item.format ?? existing?.format ?? null,
       geo: item.geo ?? existing?.geo ?? null,
       levels: item.levels ?? existing?.levels ?? null,
       renown: item.renown ?? existing?.renown ?? 0,
+      lane: item.lane ?? existing?.lane ?? 'funded',
+      kind: item.kind ?? existing?.kind ?? null,
+      freeToEnter: item.freeToEnter ?? existing?.freeToEnter ?? null,
+      prize: item.prize ?? existing?.prize ?? null,
+      tldr: item.tldr ?? existing?.tldr ?? null,
+      opensOn: dated('opensOn'),
+      // Closed, open or not known (null): what the latest reading says, never an older one.
+      callState: item.callState !== undefined ? item.callState : reopened ? null : existing?.callState ?? null,
+      nextOpens: item.callState !== undefined ? item.nextOpens ?? null : reopened ? null : existing?.nextOpens ?? null,
+      lastDeadline: item.callState !== undefined ? item.lastDeadline ?? null : reopened ? null : existing?.lastDeadline ?? null,
       catalogId: item.catalogId ?? existing?.catalogId ?? null,
       factsVersion: item.factsVersion ?? existing?.factsVersion ?? null,
       applicationFee: item.applicationFee ?? existing?.applicationFee ?? null,
       fullyFunded: item.fullyFunded ?? existing?.fullyFunded ?? null,
-      pageCheckedAt: item.pageCheckedAt ?? existing?.pageCheckedAt ?? null,
-      dropped: item.dropped ?? existing?.dropped ?? null,
+      pageCheckedAt: dated('pageCheckedAt'),
+      aiReadAt: dated('aiReadAt'),
+      // Accepted again means the earlier reason to hide it no longer holds.
+      dropped: item.dropped ?? null,
       reason: item.reason,
       confidence: item.confidence,
       verifiedBy: item.verifiedBy ?? existing?.verifiedBy ?? 'heuristic',
       firstSeen: existing?.firstSeen ?? today,
       lastSeen: today,
+      // false: found, but not in an email yet
+      announced: item.announced ?? existing?.announced ?? true,
     };
   }
 
@@ -88,6 +112,20 @@ export function updateStore(store, accepted, now = new Date()) {
   dedupeStore(store);
   pruneStore(store, now);
   return store;
+}
+
+/** The AI has now read what the keywords let through, and says no: take it off the list. */
+export function dropRejected(store, classified) {
+  let dropped = 0;
+  for (const item of classified) {
+    const stored = store.items[item.id];
+    if (!stored || stored.dropped || item.status !== 'rejected' || item.verifiedBy !== 'opencode') continue;
+    // An earlier reading found that it is free and for school students: a page that leaves it out does not undo that.
+    if (item.unstated && stored.lane === 'open' && stored.verifiedBy === 'opencode') continue;
+    stored.dropped = item.reason ?? 'Rejected by AI review.';
+    dropped += 1;
+  }
+  return dropped;
 }
 
 /**
@@ -132,7 +170,8 @@ function pruneStore(store, now) {
     const deadlineAge = item.deadline ? daysUntil(item.deadline, now) : null;
     const lastSeenAge = (Date.now() - Date.parse(`${item.lastSeen}T00:00:00`)) / 86_400_000;
     const expired = deadlineAge !== null && deadlineAge < -21;
-    const abandoned = Number.isFinite(lastSeenAge) && lastSeenAge > 120;
+    // One that comes back next year must still be here when it does.
+    const abandoned = Number.isFinite(lastSeenAge) && lastSeenAge > (item.callState === 'closed' && item.levels?.includes('high-school') ? 400 : 120);
     if (expired || abandoned) delete store.items[id];
   }
 }
@@ -159,4 +198,19 @@ export function writeDigestFiles(day, markdown, html, { preview = false } = {}) 
   writeFileSync(`${base}.md`, markdown);
   writeFileSync(`${base}.html`, html);
   return { markdown: `${base}.md`, html: `${base}.html` };
+}
+
+/** The hosted import refuses more than this in one go. */
+export const HOSTED_MAX = 1000;
+
+/**
+ * What the hosted list gets: fully funded finds that are still open and that no
+ * second reading threw out, newest first. Free contests stay in the personal digest.
+ */
+export function hostedItems(store, now = new Date()) {
+  const today = dateKey(now);
+  return Object.values(store.items)
+    .filter((item) => item.lane !== 'open' && !item.dropped && item.callState !== 'closed' && !(item.deadline && item.deadline < today))
+    .sort((a, b) => String(b.firstSeen ?? '').localeCompare(String(a.firstSeen ?? '')))
+    .slice(0, HOSTED_MAX);
 }

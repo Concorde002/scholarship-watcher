@@ -50,7 +50,9 @@ function addDays(date, days) {
 export function decide(decisions, key, action, { title = null, at = new Date(), source = 'cli' } = {}) {
   if (!key || !ACTIONS.includes(action)) throw new Error(`Unknown action "${action}". Use one of: ${ACTIONS.join(', ')}`);
   if (action === 'undo') {
-    delete decisions.items[key];
+    // Kept as a dated record: the hosted site still holds the older press, and the
+    // next sync must see that this is newer. stateOf() reads it as no decision.
+    decisions.items[key] = { action, title: title ? String(title).slice(0, 160) : decisions.items[key]?.title ?? null, at: at.toISOString(), source };
     return null;
   }
   const record = {
@@ -151,13 +153,6 @@ export async function syncCloudDecisions(decisions, { baseUrl = process.env.CLOU
       if (!key) continue;
       const local = decisions.items[key];
       if (local && Date.parse(local.at) >= Date.parse(row.created_at)) continue;
-      if (row.action === 'undo') {
-        if (local) {
-          delete decisions.items[key];
-          pulled += 1;
-        }
-        continue;
-      }
       if (!ACTIONS.includes(row.action)) continue;
       decisions.items[key] = {
         action: row.action,

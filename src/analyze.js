@@ -1,4 +1,4 @@
-import { collapseWhitespace, dateKey, daysUntil, truncate } from './util.js';
+import { collapseWhitespace, dateKey, daysUntil, fold, truncate } from './util.js';
 import { FACTS_VERSION, detectDelivery, detectLevels, extractAgePolicy } from './eligibility.js';
 import { extractGeo, normalizePlaces } from './geo.js';
 
@@ -15,12 +15,18 @@ const MONTHS = {
   october: 10, oct: 10,
   november: 11, nov: 11,
   december: 12, dec: 12,
+  // Polish (genitive as in "9 stycznia", plus nominative) and German, ASCII-folded.
+  stycznia: 1, styczen: 1, lutego: 2, luty: 2, marca: 3, marzec: 3, kwietnia: 4, kwiecien: 4,
+  maja: 5, czerwca: 6, czerwiec: 6, lipca: 7, lipiec: 7, sierpnia: 8, sierpien: 8,
+  wrzesnia: 9, wrzesien: 9, pazdziernika: 10, pazdziernik: 10, listopada: 11, listopad: 11,
+  grudnia: 12, grudzien: 12,
+  januar: 1, februar: 2, marz: 3, mai: 5, juni: 6, juli: 7, oktober: 10, dezember: 12,
 };
 
 const MONTH_PATTERN = Object.keys(MONTHS).sort((a, b) => b.length - a.length).join('|');
 
 const DEADLINE_CONTEXT =
-  /(application\s+deadline|deadline|apply\s+by|applications?\s+(?:close|closes|due|accepted|must\s+be\s+(?:sent|submitted))|closing\s+date|last\s+date|due\s+date|submission\s+deadline|apply\s+before|no\s+later\s+than|submit(?:ted)?\s+by)/gi;
+  /(application\s+deadline|deadline|apply\s+by|applications?\s+(?:close|closes|due|accepted|must\s+be\s+(?:sent|submitted))|closing\s+date|last\s+date|due\s+date|submission\s+deadline|apply\s+before|no\s+later\s+than|submit(?:ted)?\s+by|termin\s+(?:zgloszen|nadsylania|skladania|rejestracji|aplikowania|przyjmowania)|(?:zgloszenia|wnioski|aplikacje|prace|rejestracja|rekrutacja|nabor|zapisy)\s+(?:[a-z]+\s+){0,4}do\b|do\s+dnia\b)/gi;
 
 const ROLLING =
   /\b(rolling\s+deadline|rolling\s+basis|applications?\s+(?:are\s+)?(?:reviewed|accepted)\s+on\s+a\s+rolling|ongoing\s+(?:basis|deadline)|open\s+until\s+filled|no\s+(?:fixed\s+)?deadline|deadline\s*:\s*(?:rolling|ongoing|open))\b/i;
@@ -130,6 +136,19 @@ function buildIsoDate(year, month, day) {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
+/** "02/03/2027" is 2 March in Europe and 3 February in the US: nothing in the date says which. */
+export function isAmbiguousDate(text, iso) {
+  return [...String(text ?? '').matchAll(/\b(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/g)].some(([, a, b, year]) => {
+    const [low, high] = [Number(a), Number(b)].sort((x, y) => x - y);
+    return low !== high && high <= 12 && buildIsoDate(Number(year), low, high) === iso;
+  });
+}
+
+/** True when the date in this text names no year, so parseDateIn had to guess one. */
+export function isYearless(text) {
+  return Boolean(parseDateIn(text, new Date(1990, 0, 1))?.startsWith('1990'));
+}
+
 function inferYear(month, day, now) {
   const year = now.getFullYear();
   const candidate = new Date(year, month - 1, day);
@@ -138,8 +157,9 @@ function inferYear(month, day, now) {
 }
 
 /** Parse the first plausible calendar date inside a short snippet. */
-export function parseDateIn(text, now = new Date()) {
-  if (!text) return null;
+export function parseDateIn(input, now = new Date()) {
+  if (!input) return null;
+  const text = fold(input);
 
   let match = text.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
   if (match) {
@@ -148,7 +168,7 @@ export function parseDateIn(text, now = new Date()) {
   }
 
   match = text.match(
-    new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_PATTERN})[a-z]*\\.?,?\\s*(20\\d{2})?\\b`, 'i'),
+    new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\.?\\s+(?:of\\s+)?(${MONTH_PATTERN})[a-z]*\\.?,?\\s*(20\\d{2}(?!\\d))?`, 'i'),
   );
   if (match) {
     const day = Number(match[1]);
@@ -159,7 +179,7 @@ export function parseDateIn(text, now = new Date()) {
   }
 
   match = text.match(
-    new RegExp(`\\b(${MONTH_PATTERN})[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s*(20\\d{2})?\\b`, 'i'),
+    new RegExp(`\\b(${MONTH_PATTERN})[a-z]*\\.?\\s+(\\d{1,2})(?!\\d)(?:st|nd|rd|th)?,?\\s*(20\\d{2}(?!\\d))?`, 'i'),
   );
   if (match) {
     const month = MONTHS[match[1].toLowerCase()];
@@ -169,11 +189,11 @@ export function parseDateIn(text, now = new Date()) {
     if (iso) return iso;
   }
 
-  match = text.match(/\b(\d{1,2})[\/.](\d{1,2})[\/.](20\d{2})\b/);
+  match = text.match(/\b(\d{1,2})([\/.])(\d{1,2})[\/.](20\d{2})(?!\d)/);
   if (match) {
     const a = Number(match[1]);
-    const b = Number(match[2]);
-    const year = Number(match[3]);
+    const b = Number(match[3]);
+    const year = Number(match[4]);
     let day = a;
     let month = b;
     if (a > 12 && b <= 12) {
@@ -182,6 +202,10 @@ export function parseDateIn(text, now = new Date()) {
     } else if (b > 12 && a <= 12) {
       day = b;
       month = a;
+    } else if (match[2] === '/') {
+      // Either could be the month: take the earlier date, so nobody is told they have longer than they do.
+      month = Math.min(a, b);
+      day = Math.max(a, b);
     }
     const iso = buildIsoDate(year, month, day);
     if (iso) return iso;
@@ -194,9 +218,16 @@ export function parseDateIn(text, now = new Date()) {
  * Extract the application deadline, preferring dates that appear next to a
  * deadline keyword. Event dates elsewhere in the page are intentionally ignored.
  */
+const ESTIMATED = /\b(?:deadline|due|closes?|closing\s+date|apply\s+by)\b[^.;\n]{0,25}?\b(?:est\.|approx\.|(?:estimated|expected|tentative(?:ly)?|approximately|around|about|circa|usually|typically|normally)\b)/i;
+
+/** The listing itself says its deadline is a guess ("Deadline: Est. Nov 3, 2027"). */
+export function isEstimatedDeadline(item) {
+  return Boolean(item.deadline) && ESTIMATED.test(item.summary ?? '');
+}
+
 export function extractDeadline(text, now = new Date()) {
   if (!text) return { date: null, label: null };
-  const clean = collapseWhitespace(text);
+  const clean = fold(collapseWhitespace(text));
 
   if (ROLLING.test(clean)) return { date: null, label: 'Rolling' };
 
@@ -210,7 +241,7 @@ export function extractDeadline(text, now = new Date()) {
 
   for (const window of windows) {
     const iso = parseDateIn(window, now);
-    if (iso) return { date: iso, label: null };
+    if (iso) return { date: iso, label: null, inferred: isYearless(window), ambiguous: isAmbiguousDate(window, iso) };
   }
   return { date: null, label: null };
 }
@@ -419,12 +450,16 @@ export function classify(item, { now = new Date() } = {}) {
     `${item.title ?? ''}\n${item.summary ?? ''}\n${item.pageText ?? ''}`,
   );
 
-  const deadlineInfo = extractDeadline(text, now);
+  // A yearless "15 December" means the one after the post was written, not after tonight.
+  // An empty or unreadable post date falls through to the day it was first seen.
+  const written = [item.publishedAt, item.firstSeen].map((value) => new Date(value || NaN)).find((date) => date < now);
+  const deadlineInfo = extractDeadline(text, written ?? now);
   const eventDate = extractEventDate(text);
   const age = extractAgePolicy(text);
   const delivery = detectDelivery(text);
   const geo = extractGeo(text);
-  const level = detectLevels({ title: item.title, text });
+  // "/undergraduate/" in a link says nothing about who may apply.
+  const level = detectLevels({ title: item.title, text: text.replace(/https?:\/\/\S+/g, ' ') });
   const fee = analyzeFees(text);
   const fullHits = activeHits(FULLY_FUNDED, text, { checkAfter: false });
   const negativeHits = activeHits(NOT_FULLY_FUNDED, text, { checkAfter: false });
@@ -476,6 +511,8 @@ export function classify(item, { now = new Date() } = {}) {
     applicationFee: fee.charged ? 'charged' : fee.explicitFree ? 'none-stated' : 'not-mentioned',
     deadline: deadlineInfo.date,
     deadlineLabel: deadlineInfo.label,
+    deadlineInferred: Boolean(deadlineInfo.inferred),
+    deadlineUnconfirmed: Boolean(deadlineInfo.ambiguous),
     eventDate,
     under18: age.under18,
     ageLabel: age.label,
@@ -497,6 +534,49 @@ export function classify(item, { now = new Date() } = {}) {
   };
 }
 
+/** Entered with your work rather than attended: the value is the prize or the title, so remote rounds are fine. */
+export const CONTEST_KINDS = ['competition', 'olympiad', 'essay', 'content-challenge', 'hackathon'];
+/** Kinds that can be worth it without the words "fully funded", as long as they cost nothing. */
+const FREE_KINDS = [...CONTEST_KINDS, 'camp', 'summer-program', 'exchange', 'school-abroad', 'scholarship', 'fellowship', 'grant', 'conference', 'volunteering'];
+const NOT_AN_OPENING = ['news', 'list', 'job', 'course'];
+
+/**
+ * The second way in: a free competition, olympiad, camp or grant that school
+ * students can enter. It never says "fully funded" because there is nothing to
+ * fund, so the first rule alone used to throw all of these away.
+ */
+export function isOpenLane(verdict) {
+  // An olympiad is for school students by its nature; its page rarely spells that out.
+  const olympiad = verdict.kind === 'olympiad' && verdict.highSchool == null && !(verdict.educationLevels ?? []).some((level) => level !== 'high-school' && level !== 'primary-school');
+  return (
+    FREE_KINDS.includes(verdict.kind) &&
+    (verdict.highSchool === true || olympiad) &&
+    verdict.applicationFee === false &&
+    (verdict.freeToEnter === true || (verdict.freeToEnter == null && CONTEST_KINDS.includes(verdict.kind)))
+  );
+}
+
+/**
+ * Can people enter now? A yearly contest found in December is often between two rounds:
+ * it is worth knowing when it comes back, and wrong to call it open.
+ */
+function roundState(verdict, deadline, item) {
+  const today = dateKey();
+  const ahead = deadline && deadline >= today;
+  const closed = verdict.callState === 'closed' && !ahead;
+  const month = /^20\d\d-(?:0[1-9]|1[0-2])$/.test(String(verdict.nextOpens ?? '')) ? verdict.nextOpens : null;
+  const usable = month && month > today.slice(0, 7) && Number(month.slice(0, 4)) <= Number(today.slice(0, 4)) + 2;
+  return {
+    callState: closed ? 'closed' : verdict.callState === 'open' || ahead ? 'open' : null,
+    nextOpens: closed && usable ? month : null,
+    lastDeadline: closed ? deadline ?? item.lastDeadline ?? null : null,
+  };
+}
+
+/** Not accepted only because something is not stated: nothing in the answer speaks against it. */
+const onlyUnstated = (verdict) =>
+  FREE_KINDS.includes(verdict.kind) && verdict.highSchool !== false && verdict.applicationFee === false && verdict.freeToEnter !== false;
+
 /** Merge an LLM verdict into a heuristic classification. */
 export function mergeVerdict(item, verdict) {
   if (!verdict || typeof verdict !== 'object') return item;
@@ -504,10 +584,18 @@ export function mergeVerdict(item, verdict) {
     return item;
   }
 
-  const accepted = verdict.fullyFunded === true && verdict.applicationFee === false;
-  const deadline = /^\d{4}-\d{2}-\d{2}$/.test(String(verdict.deadline ?? ''))
-    ? verdict.deadline
-    : item.deadline;
+  const funded = verdict.fullyFunded === true && verdict.applicationFee === false && !NOT_AN_OPENING.includes(verdict.kind);
+  const lane = funded ? 'funded' : isOpenLane(verdict) ? 'open' : null;
+  const accepted = lane !== null;
+  const line = (value, max) => (typeof value === 'string' && value.trim() && value.trim().toLowerCase() !== 'null' ? truncate(value.trim(), max) : null);
+  // The AI saw the text and found no deadline: do not bring back a year the keyword reader guessed.
+  // A guess already in the past stays: the AI also answers null for a call that has closed.
+  const denied = verdict.deadline === null || verdict.deadline === 'null';
+  const stated = /^\d{4}-\d{2}-\d{2}$/.test(String(verdict.deadline ?? ''));
+  const given = stated ? verdict.deadline : denied && item.deadlineInferred && !(item.daysLeft < 0) ? null : item.deadline;
+  const round = roundState(verdict, given, item);
+  // A round that is over has no deadline to meet; its date says when the next one is due.
+  const deadline = round.callState === 'closed' ? null : given;
   const eventDate =
     typeof verdict.eventDates === 'string' && verdict.eventDates.trim() && verdict.eventDates !== 'null'
       ? truncate(verdict.eventDates.trim(), 90)
@@ -527,26 +615,35 @@ export function mergeVerdict(item, verdict) {
   const minAge = verdict.minAge === undefined ? item.minAge ?? null : intOrNull(verdict.minAge);
   const maxAge = verdict.maxAge === undefined ? item.maxAge ?? null : intOrNull(verdict.maxAge);
   const format = ['in-person', 'online', 'hybrid'].includes(verdict.format) ? verdict.format : item.format ?? 'unknown';
-  const allowed = normalizePlaces(verdict.eligibleCountries);
+  const named = normalizePlaces(verdict.eligibleCountries);
+  // A list of places we cannot place ("Lower Silesia") is a limit we do not understand, not "everyone".
+  const allowed = named?.length === 0 ? null : named;
   const excluded = normalizePlaces(verdict.excludedCountries) ?? [];
   const geo =
     allowed === null
       ? item.geo ?? { restricted: null, allowed: [], except: [], evidence: null }
       : {
-          restricted: allowed.length > 0 && !allowed.includes('ANY'),
-          allowed: allowed.length ? allowed : ['ANY'],
+          restricted: !allowed.includes('ANY'),
+          allowed,
           except: excluded,
           evidence: `AI: ${(Array.isArray(verdict.eligibleCountries) ? verdict.eligibleCountries : [verdict.eligibleCountries]).join(', ')}`.slice(0, 120),
         };
-  const knownLevels = ['high-school', 'undergraduate', 'graduate', 'phd', 'professional'];
+  const knownLevels = ['high-school', 'undergraduate', 'graduate', 'phd', 'professional', 'primary-school'];
   const levels = Array.isArray(verdict.educationLevels)
     ? verdict.educationLevels.filter((level) => knownLevels.includes(level))
     : item.levels ?? [];
+  if (verdict.highSchool === true && !levels.includes('high-school')) levels.unshift('high-school');
   const programStart = /^\d{4}-\d{2}-\d{2}$/.test(String(verdict.programStart ?? '')) ? verdict.programStart : item.programStart ?? null;
   const renown = Number.isInteger(verdict.renown) ? Math.min(3, Math.max(0, verdict.renown)) : item.renown ?? 0;
 
+  // Headlines of posts are teasers, often in another language; the AI gives the real name.
+  const name = line(verdict.name, 110);
+  const title = name && name.length >= 5 && /[a-z]{3}/i.test(name) ? name : item.title;
+
   return {
     ...item,
+    title,
+    originalTitle: title === item.title ? item.originalTitle ?? null : item.title,
     minAge,
     maxAge,
     format,
@@ -554,11 +651,22 @@ export function mergeVerdict(item, verdict) {
     levels,
     programStart,
     renown,
+    lane: lane ?? item.lane ?? 'funded',
+    kind: line(verdict.kind, 24) ?? item.kind ?? null,
+    prize: line(verdict.prize, 90),
+    freeToEnter: typeof verdict.freeToEnter === 'boolean' ? verdict.freeToEnter : null,
+    tldr: line(verdict.tldr, 140) ?? item.tldr ?? null,
+    opensOn: /^\d{4}-\d{2}-\d{2}$/.test(String(verdict.opensOn ?? '')) ? verdict.opensOn : null,
+    ...round,
+    unstated: !accepted && onlyUnstated(verdict),
     factsVersion: FACTS_VERSION,
     status: accepted ? 'accepted' : 'rejected',
     fullyFunded: verdict.fullyFunded,
     applicationFee: verdict.applicationFee ? 'charged' : 'none-stated',
     deadline,
+    deadlineInferred: !stated && Boolean(deadline && item.deadlineInferred),
+    // The AI read the same words and saw no firm date in them: show it as one to confirm.
+    deadlineUnconfirmed: !stated && Boolean(deadline && (denied || item.deadlineUnconfirmed)),
     eventDate,
     under18,
     ageLabel,

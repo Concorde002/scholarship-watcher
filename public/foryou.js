@@ -29,20 +29,31 @@ function toneClass(tone) {
 
 function row(item, section) {
   const tags = [];
-  if (item.isNew && section.key !== 'applied') tags.push(el('span', { class: 'tag tag-new', text: 'New' }));
+  if (item.started) tags.push(el('span', { class: item.flag ? 'tag tag-check' : 'tag tag-urgent', text: item.flag ? 'Check it was sent' : 'Not sent yet' }));
+  if (item.isNew && !item.started && section.key !== 'applied') tags.push(el('span', { class: 'tag tag-new', text: 'New' }));
   if (item.saved) tags.push(el('span', { class: 'tag tag-saved', text: 'Saved' }));
   if (item.tierLabel) tags.push(el('span', { class: 'tier', text: item.tierLabel }));
 
   const facts = [
+    item.step && ['Next step', item.step],
+    item.past && ['Last time', item.past, 'check'],
+    item.reward && ['You get', item.reward],
     item.when && ['When', item.when],
     item.cost && ['Cost', item.cost],
     item.why && ['You qualify', item.why, 'why'],
     item.questions && ['Check', item.questions, 'check'],
-    item.note && !section.compact && ['Note', item.note],
+    item.cycleNote && ['Past dates', item.cycleNote],
+    item.note && ['Note', item.note],
+    item.bonus && ['Polish uni', item.bonus],
   ].filter(Boolean);
+  const factList = facts.length
+    ? el('dl', { class: 'facts' }, facts.flatMap(([label, value, cls]) => [el('dt', { text: label }), el('dd', { class: cls ?? null, text: value })]))
+    : null;
 
   const controls =
-    section.key === 'applied'
+    item.fromHistory
+      ? []
+      : section.key === 'applied'
       ? [el('button', { type: 'button', class: 'quiet', text: 'Not applied', onclick: () => act(item, 'undo') })]
       : [
           el(
@@ -62,28 +73,55 @@ function row(item, section) {
           el('button', { type: 'button', class: 'quiet', text: 'Not for me', onclick: () => act(item, 'dismiss') }),
         ];
 
-  const search = `${item.title} ${item.meta ?? ''} ${item.when ?? ''}`.toLowerCase();
-  return el('article', { class: `row${item.saved ? ' is-saved' : ''}`, 'data-search': search }, [
+  const search = `${item.title} ${item.tldr ?? ''} ${item.meta ?? ''} ${item.when ?? ''} ${item.month ?? ''}`.toLowerCase();
+  return el('article', { class: `row${item.saved ? ' is-saved' : ''}`, 'data-search': search, 'data-kind': groupOf(item) }, [
     el('div', { class: 'main' }, [
       tags.length ? el('div', { class: 'tags' }, tags) : null,
-      el('a', { class: 'title', href: item.url, target: '_blank', rel: 'noopener noreferrer', text: item.title }),
+      item.url ? el('a', { class: 'title', href: item.url, target: '_blank', rel: 'noopener noreferrer', text: item.title }) : el('span', { class: 'title', text: item.title }),
+      item.tldr ? el('p', { class: 'tldr', text: item.tldr }) : null,
       item.meta ? el('p', { class: 'meta', text: item.meta }) : null,
-      facts.length
-        ? el('dl', { class: 'facts' }, facts.flatMap(([label, value, cls]) => [el('dt', { text: label }), el('dd', { class: cls ?? null, text: value })]))
-        : null,
+      factList && section.compact ? el('details', { class: 'more' }, [el('summary', { text: 'Details' }), factList]) : factList,
     ]),
     el('div', { class: 'side' }, [
       item.badge?.text ? el('div', { class: `deadline ${toneClass(item.badge.tone)}`, text: item.badge.text }) : null,
-      el('a', {
+      (item.actionUrl ?? item.url) && el('a', {
         class: 'btn btn-primary',
         href: item.actionUrl ?? item.url,
         target: '_blank',
         rel: 'noopener noreferrer',
-        text: (item.actionLabel ?? 'Open').replace(/\s*→\s*$/, ''),
+        text: item.started ? (item.flag ? 'Check it' : 'Finish it') : (item.actionLabel ?? 'Open').replace(/\s*→\s*$/, ''),
       }),
       ...controls,
     ]),
   ]);
+}
+
+/** The filter chips: what kind of thing a row is. */
+const GROUPS = [
+  ['all', 'Everything'],
+  ['program', 'Programs and camps'],
+  ['contest', 'Competitions'],
+  ['abroad', 'School abroad'],
+  ['money', 'Scholarships and grants'],
+];
+let group = 'all';
+
+function groupOf(item) {
+  const kind = item.kindLabel ?? '';
+  if (['Competition', 'Olympiad', 'Essay prize', 'Content challenge', 'Hackathon'].includes(kind)) return 'contest';
+  if (['School abroad', 'Exchange'].includes(kind)) return 'abroad';
+  if (['Scholarship', 'Grant', 'Fellowship'].includes(kind)) return 'money';
+  return 'program';
+}
+
+/** Rows in date order, with a heading whenever the month changes. */
+function rows(section) {
+  let month = null;
+  return section.items.flatMap((item) => {
+    const head = section.timeline && item.month !== month ? el('h3', { class: 'month', text: item.month }) : null;
+    month = item.month;
+    return [head, row(item, section)].filter(Boolean);
+  });
 }
 
 function render() {
@@ -91,22 +129,26 @@ function render() {
   const { counts } = digest;
   $('fy-profile').textContent = digest.profileLine;
   $('fy-date').textContent = digest.dateLabel;
-  $('fy-headline').textContent = counts.dueSoon
-    ? `${counts.dueSoon} deadline${counts.dueSoon === 1 ? '' : 's'} in the next two weeks`
-    : counts.new
+  $('fy-headline').textContent = counts.deadlines
+    ? `${counts.deadlines} deadline${counts.deadlines === 1 ? '' : 's'} in the next two weeks`
+    : counts.toFinish
+      ? `${counts.toFinish} application${counts.toFinish === 1 ? '' : 's'} to finish`
+      : counts.opened
+      ? `${counts.opened} just opened`
+      : counts.new
       ? `${counts.new} new for you`
       : 'Your list';
   const dropped = Object.values(counts.dropped ?? {}).reduce((sum, value) => sum + value, 0);
   const lastRun = state.lastRun ? ` · Last run ${new Date(state.lastRun).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : '';
-  $('fy-funnel').textContent = `${counts.fullyFundedOpen} fully funded and open · ${dropped} filtered out for you · ${counts.hidden} hidden by you${lastRun}`;
+  $('fy-funnel').textContent = `${counts.list} open for you · ${dropped} filtered out · ${counts.hidden} hidden by you${lastRun}`;
 
   $('fy-stats').replaceChildren(
     ...[
-      [counts.dueSoon, 'Due soon', counts.dueSoon > 0],
-      [counts.new, 'New', counts.new > 0],
-      [counts.list, 'On your list'],
-      [counts.upcoming, 'Coming up'],
-      [counts.applied, 'Applied'],
+      [counts.deadlines, 'Due soon', counts.deadlines > 0],
+      [counts.opened + counts.new, 'New or just opened', counts.opened + counts.new > 0],
+      [counts.list, 'Open for you'],
+      [counts.upcoming, 'Opening next'],
+      [counts.applied, 'Sent'],
     ].map(([value, label, hot]) => el('div', { class: `stat${hot ? ' is-hot' : ''}` }, [el('dt', { text: label }), el('dd', { text: String(value) })])),
   );
 
@@ -118,7 +160,10 @@ function render() {
     ...digest.sections.map((section) =>
       el('section', { class: `section${section.compact ? ' is-compact' : ''}`, id: `s-${section.key}` }, [
         el('header', { class: 'section-head' }, [el('h2', { text: section.title }), el('p', { text: section.note })]),
-        el('div', { class: 'rows' }, section.items.map((item) => row(item, section))),
+        // The long tail stays folded until you open it or search.
+        section.dashboardOnly
+          ? el('details', { class: 'fold' }, [el('summary', { text: `Show ${section.items.length}` }), el('div', { class: 'rows' }, rows(section))])
+          : el('div', { class: 'rows' }, rows(section)),
       ]),
     ),
   );
@@ -129,8 +174,49 @@ function render() {
 function applyFilter() {
   const query = $('fy-search').value.trim().toLowerCase();
   for (const node of document.querySelectorAll('.row')) {
-    node.hidden = Boolean(query) && !node.dataset.search.includes(query);
+    node.hidden = (Boolean(query) && !node.dataset.search.includes(query)) || (group !== 'all' && node.dataset.kind !== group);
   }
+  for (const fold of document.querySelectorAll('.fold')) {
+    if (query) fold.open = true;
+  }
+  // Month headings and sections without a visible row would be noise.
+  for (const box of document.querySelectorAll('.rows')) {
+    let visible = 0;
+    let head = null;
+    let under = 0;
+    for (const node of box.children) {
+      if (node.classList.contains('month')) {
+        if (head) head.hidden = under === 0;
+        head = node;
+        under = 0;
+      } else if (!node.hidden) {
+        visible += 1;
+        under += 1;
+      }
+    }
+    if (head) head.hidden = under === 0;
+    box.closest('.section').hidden = visible === 0;
+  }
+  const any = [...document.querySelectorAll('.section')].some((section) => !section.hidden);
+  $('fy-none').hidden = any || state.digest.empty;
+}
+
+function renderChips() {
+  $('fy-chips').replaceChildren(
+    ...GROUPS.map(([key, label]) =>
+      el('button', {
+        type: 'button',
+        class: `chip${key === group ? ' is-on' : ''}`,
+        'aria-pressed': String(key === group),
+        text: label,
+        onclick: () => {
+          group = key;
+          renderChips();
+          applyFilter();
+        },
+      }),
+    ),
+  );
 }
 
 const DONE = {
@@ -198,6 +284,7 @@ $('fy-toast-undo').addEventListener('click', async () => {
   }
 });
 $('fy-search').addEventListener('input', applyFilter);
+renderChips();
 
 async function load() {
   try {

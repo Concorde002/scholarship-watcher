@@ -110,7 +110,7 @@ export function extractAgeBounds(text) {
   const evidence = [];
 
   const maxPatterns = [
-    [/\b(?:under|below|younger\s+than)\s+(?:the\s+age\s+of\s+)?(\d{2})\b(?!\s*(?:%|percent|countries|participants|days|months|hours))/i, -1],
+    [/\b(?:under|below|younger\s+than)\s+(?:(?:the\s+)?age\s+(?:of\s+)?)?(\d{2})\b(?!\s*(?:%|percent|countries|participants|days|months|hours))/i, -1],
     [/\b(?:up\s+to|not\s+(?:be\s+)?(?:older|more)\s+than|no\s+older\s+than|maximum\s+age(?:\s+of)?|age\s+limit(?:\s+of)?|not\s+exceed(?:ing)?)\s*:?\s*(\d{2})\s*(?:years?)?(?:\s+old)?\b/i, 0],
     [/\b(\d{2})\s*(?:years?\s*(?:old\s*)?)?(?:or|and)\s*(?:under|younger|below)\b/i, 0],
   ];
@@ -132,8 +132,12 @@ export function extractAgeBounds(text) {
     /\b(?:at\s+least|minimum\s+age(?:\s+of)?|must\s+be(?:\s+at\s+least)?|aged?|over|above|older\s+than)\s+(\d{2})\s*(?:years?)?(?:\s+old)?\s*(?:\+|or\s+(?:older|above|over)|and\s+(?:older|above|over))?\b/i,
     /\b(\d{2})\s*(?:years?\s*(?:old\s*)?)?(?:\+|(?:or|and)\s*(?:older|above|over|more))(?=\s|$|[.,;)])/i,
   ];
+  // "under age 20", "aged 19 or younger", "age 18 or under" name the oldest age, not the youngest.
+  const upperOnly = (match) =>
+    /\b(?:under|below|younger\s+than|up\s+to|maximum|no\s+older\s+than)\s+(?:the\s+)?$/i.test(clean.slice(0, match.index)) ||
+    /^\s*(?:years?\s*(?:old\s*)?)?(?:or|and)\s+(?:under|younger|below)\b/i.test(clean.slice(match.index + match[0].trimEnd().length));
   for (const re of minPatterns) {
-    const match = re.exec(clean);
+    const match = [...clean.matchAll(new RegExp(re.source, 'gi'))].find((candidate) => !upperOnly(candidate));
     if (!match) continue;
     const value = Number(match[1]);
     const after = clean.slice(match.index + match[0].length, match.index + match[0].length + 20);

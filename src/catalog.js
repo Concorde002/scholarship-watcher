@@ -14,7 +14,10 @@ import { parseDateIn } from './analyze.js';
 import { checkGeo, normalizePlaces, placeName } from './geo.js';
 import { checkAge, checkCatalogCost, checkFormat, costLine } from './match.js';
 import { classOffset, describeOffset, interestMatches, profileCodes } from './profile.js';
-import { collapseWhitespace, daysUntil, dateKey, fingerprint, mapLimit } from './util.js';
+import { futureDeadlines, printsDate, readOfficialPage, saysExtended } from './page-reader.js';
+import { daysUntil, dateKey, fingerprint, mapLimit, sha1 } from './util.js';
+
+export { futureDeadlines, readOfficialPage };
 
 export const CATALOG_FILE = join(paths.root, 'config', 'programs.json');
 export const CATALOG_STATE_FILE = join(paths.data, 'catalog-state.json');
@@ -37,6 +40,14 @@ function offsetRange(value) {
   return [Math.min(...numbers), Math.max(...numbers)];
 }
 
+/** {from, to, year}: born between two dates, for the edition of `year`. Either end may be open. */
+function bornWindow(value) {
+  if (!value || !Number.isInteger(value.year)) return null;
+  const from = isoDate(value.from);
+  const to = isoDate(value.to);
+  return from || to ? { from, to, year: value.year } : null;
+}
+
 export function normalizeEntry(raw) {
   const eligibility = raw.eligibility ?? {};
   return {
@@ -48,6 +59,7 @@ export function normalizeEntry(raw) {
       ...eligibility,
       minAge: Number.isInteger(eligibility.minAge) ? eligibility.minAge : null,
       maxAge: Number.isInteger(eligibility.maxAge) ? eligibility.maxAge : null,
+      born: bornWindow(eligibility.born),
       classOfOffset: offsetRange(eligibility.classOfOffset),
       citizenship: places(eligibility.citizenship),
       residence: places(eligibility.residence),
@@ -87,10 +99,8 @@ function isoDate(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(String(value ?? '')) ? value : null;
 }
 
-/** First date in "11 July – 21 August 2027", forced into `year` when it has none. */
-export function programStartFor(entry, year, now = new Date()) {
-  const text = String(entry.cycle?.programDates ?? '');
-  // The start is the *first* month mentioned ("Starts August 2027; closes 31 Mar" → August).
+/** The first month named in a text, as {month: 0-11, position}. */
+function firstMonth(text) {
   let month = -1;
   let position = Infinity;
   MONTH_NAMES.forEach((name, index) => {
@@ -100,7 +110,28 @@ export function programStartFor(entry, year, now = new Date()) {
       month = index;
     }
   });
+  return { month, position };
+}
+
+/** Program dates without the asides: "(Early Action deadline was 2026-10-15)" is not when it starts. */
+function datesText(entry) {
+  return String(entry.cycle?.programDates ?? '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\b(?:deadline|apply by|applications? (?:close|due))[^.;\d]{0,30}20\d{2}-\d{2}-\d{2}/gi, ' ');
+}
+
+/** First date in "11 July – 21 August 2027", forced into `year` when it has none. */
+export function programStartFor(entry, year, now = new Date()) {
+  const text = datesText(entry);
+  // The start is the *first* month mentioned ("Starts August 2027; closes 31 Mar" → August).
+  const { month, position } = firstMonth(text);
+  // "2026: 28 June - 2 Aug; 2027: 27 June - 1 Aug": read the part about the latest year.
+  const iso = /\b20\d{2}-(\d{2})-(\d{2})\b/.exec(text);
+  if (iso && iso.index < position) return `${year}-${iso[1]}-${iso[2]}`;
   if (month < 0) return `${year}-07-01`;
+  // "10 to 20 August": the start is the 10th, not the day next to the month.
+  const range = /\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|—|to|until|do)\s*\d{1,2}(?:st|nd|rd|th)?\s*(?:of\s+)?$/i.exec(text.slice(0, position));
+  if (range && Number(range[1]) >= 1 && Number(range[1]) <= 31) return `${year}-${String(month + 1).padStart(2, '0')}-${range[1].padStart(2, '0')}`;
   const around = text.slice(Math.max(0, position - 6), position + 24);
   const parsed = parseDateIn(around, new Date(year, 0, 1));
   if (parsed && Number(parsed.slice(5, 7)) === month + 1) return `${year}${parsed.slice(4)}`;
@@ -109,13 +140,16 @@ export function programStartFor(entry, year, now = new Date()) {
   return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-/** Program year a deadline belongs to: autumn deadlines feed next year's summer. */
+/** Program year a deadline belongs to: the first edition that starts after it. */
 function programYearFor(entry, deadline) {
-  const explicit = String(entry.cycle?.programDates ?? '').match(/\b(20\d{2})\b/)?.[1];
+  const stated = [...String(entry.cycle?.programDates ?? '').matchAll(/\b(20\d{2})\b/g)].map((match) => Number(match[1]));
   const [y, m] = deadline.split('-').map(Number);
-  const guess = m >= 9 ? y + 1 : y;
-  if (explicit && Math.abs(Number(explicit) - guess) <= 1) return Number(explicit);
-  return guess;
+  // Without a month to go by, take autumn deadlines as feeding next summer.
+  const dated = firstMonth(datesText(entry)).month >= 0;
+  const guess = dated ? (programStartFor(entry, y) >= deadline ? y : y + 1) : m >= 9 ? y + 1 : y;
+  // Program dates that name the year win, unless they only describe an older edition.
+  if (!stated.length || stated.includes(guess)) return guess;
+  return stated.find((year) => year >= y && Math.abs(year - guess) <= 1) ?? guess;
 }
 
 function shiftYear(iso, years) {
@@ -135,76 +169,217 @@ function openDateBefore(opensMonth, deadline) {
   return `${year}-${String(opensMonth).padStart(2, '0')}-01`;
 }
 
+function monthStart(year, month) {
+  return `${year}-${String(month).padStart(2, '0')}-01`;
+}
+
+/** Last day of a month: "usually closes in March" means the end of March at the latest. */
+function monthEnd(year, month) {
+  return dateKey(new Date(year, month, 0));
+}
+
+/** First date with this month (1-12) that is not before `from`. */
+function nextMonthFrom(month, from, end = false) {
+  const year = Number(from.slice(0, 4));
+  for (const candidate of [year - 1, year, year + 1, year + 2]) {
+    const date = end ? monthEnd(candidate, month) : monthStart(candidate, month);
+    if (date >= from) return date;
+  }
+  return null;
+}
+
+/** Some pages carry another program's dates, or last year's, until the new round is near: `cycle.readFrom` says from when to believe them. */
+function pageCounts(entry, today) {
+  const from = isoDate(entry.cycle?.readFrom);
+  return !from || from <= today;
+}
+
 /**
  * Where the program is in its cycle today.
- * @returns {{status: 'open'|'opening'|'tbd'|'closed', deadline: string|null, confirmed: boolean, year: number, opensOn: string|null, label: string}}
+ *
+ * What the official page says today beats the catalog; the catalog's stated
+ * dates beat estimates from past cycles. `next` is the date to sort by: the
+ * deadline while it is open, otherwise the (expected) opening day.
+ *
+ * @returns {{status: 'open'|'opening'|'tbd'|'closed', deadline: string|null, estimate?: string|null, confirmed: boolean, year: number, opensOn: string|null, opensApprox: boolean, openedOn: string|null, label: string, next: {date: string, kind: 'deadline'|'opens', approx: boolean}|null}}
  */
 export function cycleStatus(entry, live = null, now = new Date()) {
+  if (live && !pageCounts(entry, dateKey(now))) live = null;
+  const result = baseCycle(entry, live, now);
   const today = dateKey(now);
+  const deadline = result.deadline ?? null;
+  const opens = result.status !== 'open' ? result.opensOn : null;
+  // "Around December" still holds on 27 December; a month that is over is not something to wait for.
+  const ahead = opens && (opens >= today || (result.opensApprox !== false && opens.slice(0, 7) === today.slice(0, 7)));
+  let next = null;
+  if (result.status === 'open' && deadline) next = { date: deadline, kind: 'deadline', approx: !result.confirmed };
+  else if (ahead) next = { date: opens, kind: 'opens', approx: result.opensApprox !== false };
+  else if (deadline) next = { date: deadline, kind: 'deadline', approx: !result.confirmed };
+  else if (result.estimate) next = { date: result.estimate, kind: 'deadline', approx: true };
+  const cycle = { opensApprox: true, openedOn: null, estimate: null, ...result, next };
+  if (!next && opens && opens < today && result.status !== 'closed') {
+    const text = result.status === 'opening' ? 'Opens soon' : 'Should be open by now, check the page';
+    Object.assign(cycle, { badge: text, label: text, checkNow: true });
+  }
+  return cycle;
+}
+
+/** A page that stopped loading keeps its old words; after a while they no longer count. */
+const STALE_DAYS = 10;
+
+function stillReadable(live, now) {
+  if (live?.ok !== false) return true;
+  return Boolean(live.lastReadAt) && now.getTime() - Date.parse(live.lastReadAt) <= STALE_DAYS * DAY_MS;
+}
+
+function baseCycle(entry, live, now) {
+  const today = dateKey(now);
+  const cycle = entry.cycle ?? {};
   const liveDeadline = isoDate(live?.deadline);
-  const catalogDeadline = isoDate(entry.cycle?.deadline);
+  const catalogDeadline = isoDate(cycle.deadline);
   let deadline = liveDeadline ?? catalogDeadline;
-  let confirmed = Boolean(liveDeadline || entry.cycle?.deadlineConfirmed);
-  const typical = entry.cycle?.typicalDeadline ? ` (usually ${entry.cycle.typicalDeadline})` : '';
+  // A deadline the page showed and has since passed still ends that cycle.
+  const last = isoDate(live?.lastDeadline);
+  if (last && last < today && (!deadline || (deadline < today && last > deadline))) deadline = last;
+  const approxLive = Boolean(liveDeadline && live.deadlineApprox);
+  const confirmed = Boolean((liveDeadline && !approxLive) || (!liveDeadline && cycle.deadlineConfirmed));
+  const typical = cycle.typicalDeadline ? ` (usually ${cycle.typicalDeadline})` : '';
+  let signal = live?.signal === 'weak-open' ? null : live?.signal ?? null;
+  if (signal === 'open' && !stillReadable(live, now)) signal = null;
+
+  // An opening date stated for the coming cycle, by the page or in the catalog.
+  const liveOpens = isoDate(live?.opensOn);
+  const statedOpens = liveOpens ?? isoDate(cycle.opensOn);
+  const statedApprox = liveOpens ? Boolean(live.opensApprox) : !cycle.opensConfirmed;
+  // Nothing opens after it closes: such a date belongs to another cycle.
+  const upcomingOpen = statedOpens && statedOpens > today && !(deadline && deadline >= today && statedOpens > deadline) ? statedOpens : null;
+  const openedOn = statedOpens && statedOpens <= today && !statedApprox ? statedOpens : isoDate(live?.openedAt?.slice?.(0, 10));
+  // A confirmed opening day that has arrived means open, until it is old enough to be last year's.
+  const openedByDate = !signal && statedOpens && !statedApprox && statedOpens <= today && daysUntil(statedOpens, now) >= -150;
 
   if (deadline && daysUntil(deadline, now) < 0) {
     // This cycle is over. Estimate the next one a year on.
-    const next = shiftYear(deadline, 1);
+    let next = shiftYear(deadline, 1);
+    while (next < today) next = shiftYear(next, 1);
+    const opensOn = upcomingOpen ?? openDateBefore(cycle.opensMonth, next);
+    // Many pages keep saying "applications are open" for weeks after the deadline.
+    // Believe "open" when it turned open after that deadline, or the next window's usual month is here.
+    const turned = live?.openedAt && dateKey(new Date(live.openedAt)) > deadline;
+    const due = openDateBefore(cycle.opensMonth, next);
+    const reopened = (signal === 'open' && stillReadable(live, now) && (turned || (due && due <= today))) || Boolean(openedByDate && statedOpens > deadline);
+    const soon = !reopened && signal === 'opening' && opensOn && opensOn <= today;
     return {
-      status: 'closed',
+      status: reopened ? 'open' : soon ? 'opening' : 'closed',
       deadline: null,
-      estimate: next,
+      // Open now with a "deadline" most of a year away is last year's date, not a deadline.
+      estimate: reopened && daysUntil(next, now) > 200 ? null : next,
       confirmed: false,
       year: programYearFor(entry, deadline) + 1,
-      opensOn: openDateBefore(entry.cycle?.opensMonth, next),
-      label: `Closed for this cycle · next deadline around ${monthLabel(next)}`,
+      opensOn: reopened ? null : opensOn,
+      opensApprox: upcomingOpen ? statedApprox : true,
+      openedOn: reopened ? openedOn : null,
+      label: reopened
+        ? 'Applications open again · deadline not published'
+        : soon
+          ? 'Opens soon'
+          : opensOn && opensOn > today
+            ? `Closed · reopens around ${monthLabel(opensOn)}`
+            : `Closed for this cycle · next deadline around ${monthLabel(next)}`,
     };
   }
 
   if (deadline) {
     const year = programYearFor(entry, deadline);
-    const opensOn = openDateBefore(entry.cycle?.opensMonth, deadline);
-    const signal = live?.signal;
+    const estimated = openDateBefore(cycle.opensMonth, deadline);
+    const opensOn = upcomingOpen ?? estimated;
     let status = 'open';
     if (signal === 'closed') status = 'closed';
-    else if (signal === 'opening' || (signal !== 'open' && opensOn && opensOn > today)) status = 'opening';
+    else if (signal === 'opening' && (upcomingOpen || !openedOn)) status = 'opening';
+    else if (signal !== 'open' && (upcomingOpen || (estimated && estimated > today && !openedOn))) status = 'opening';
+    const shown = status === 'opening' ? opensOn : null;
     return {
       status,
       deadline,
       confirmed,
       year,
-      opensOn: status === 'opening' ? opensOn : null,
+      opensOn: shown,
+      opensApprox: upcomingOpen ? statedApprox : true,
+      openedOn: status === 'open' ? openedOn : null,
       label:
         status === 'opening'
-          ? `Opens ${opensOn ? monthLabel(opensOn) : 'soon'}`
+          ? shown && shown > today
+            ? `Opens ${upcomingOpen && !statedApprox ? shortDay(shown) : `around ${monthLabel(shown)}`}`
+            : 'Opens soon'
           : status === 'closed'
             ? 'Applications closed'
             : confirmed
               ? 'Applications open'
-              : 'Deadline from last cycle — confirm',
+              : approxLive
+                ? 'Deadline could be read two ways, check the page'
+                : 'Deadline from last cycle, confirm',
     };
   }
 
-  // No deadline known: work from the usual opening month and program dates.
+  // No deadline known: work from the usual months and the program dates.
   const thisYear = now.getFullYear();
   const startThisYear = programStartFor(entry, thisYear, now);
   const year = today < startThisYear ? thisYear : thisYear + 1;
-  let opensOn = null;
-  if (Number.isInteger(entry.cycle?.opensMonth)) {
-    const month = entry.cycle.opensMonth;
-    const candidate = `${month >= 8 ? year - 1 : year}-${String(month).padStart(2, '0')}-01`;
-    opensOn = candidate;
+  const deadlineMonth = Number.isInteger(cycle.deadlineMonth) && cycle.deadlineMonth >= 1 ? cycle.deadlineMonth : null;
+  const estimate = deadlineMonth ? nextMonthFrom(deadlineMonth, today, true) : null;
+  let programYear = estimate ? Math.max(year, programYearFor(entry, estimate)) : year;
+  let opensOn = upcomingOpen;
+  let opensApprox = upcomingOpen ? statedApprox : true;
+  if (!opensOn && Number.isInteger(cycle.opensMonth) && cycle.opensMonth >= 1) {
+    if (estimate) opensOn = openDateBefore(cycle.opensMonth, estimate);
+    else opensOn = monthStart(cycle.opensMonth >= 8 ? year - 1 : year, cycle.opensMonth);
+    opensApprox = true;
+    // Months with no word from the page: that window is gone, watch for the next one.
+    if (!estimate && !signal && daysUntil(opensOn, now) < -150) {
+      opensOn = shiftYear(opensOn, 1);
+      programYear += 1;
+    }
   }
-  if (live?.signal === 'open') {
-    return { status: 'open', deadline: null, confirmed: false, year, opensOn: null, label: `Applications open · deadline not published${typical}` };
+
+  if (signal === 'open' || openedByDate) {
+    return { status: 'open', deadline: null, estimate, confirmed: false, year: programYear, opensOn: null, openedOn, label: `Applications open · deadline not published${typical}` };
   }
-  if (live?.signal === 'closed') {
-    return { status: 'closed', deadline: null, confirmed: false, year: year + 1, opensOn, label: 'Applications closed' };
+  if (signal === 'closed') {
+    // Closed with this cycle's usual window still ahead of us means "not open yet".
+    const ahead = opensOn && opensOn > today;
+    const nextOpen = ahead ? opensOn : opensOn ? shiftYear(opensOn, 1) : null;
+    return {
+      status: 'closed',
+      deadline: null,
+      estimate: ahead || !estimate ? estimate : shiftYear(estimate, 1),
+      confirmed: false,
+      year: ahead ? programYear : programYear + (estimate || opensOn ? 1 : 0),
+      opensOn: nextOpen,
+      opensApprox,
+      label: nextOpen ? `Closed · ${opensApprox ? 'usually ' : ''}reopens ${opensApprox ? monthLabel(nextOpen) : shortDay(nextOpen)}` : 'Applications closed',
+    };
   }
   if (opensOn && opensOn > today) {
-    return { status: 'opening', deadline: null, confirmed: false, year, opensOn, label: `Usually opens ${monthLabel(opensOn)}${typical}` };
+    return {
+      status: 'opening',
+      deadline: null,
+      estimate,
+      confirmed: false,
+      year: programYear,
+      opensOn,
+      opensApprox,
+      label: `${opensApprox ? `Usually opens ${monthLabel(opensOn)}` : `Opens ${shortDay(opensOn)}`}${typical}`,
+    };
   }
-  return { status: 'tbd', deadline: null, confirmed: false, year, opensOn, label: `Deadline not published yet${typical}` };
+  // "Not yet open" after the usual month has started: any day now, for this same cycle.
+  if (signal === 'opening') {
+    return { status: 'opening', deadline: null, estimate, confirmed: false, year: programYear, opensOn, opensApprox: true, label: 'Opens soon' };
+  }
+  return { status: 'tbd', deadline: null, estimate, confirmed: false, year: programYear, opensOn, opensApprox: true, label: `Deadline not published yet${typical}` };
+}
+
+function shortDay(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTH_NAMES[m - 1].slice(0, 3)} ${y}`;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -214,6 +389,10 @@ export function cycleStatus(entry, live = null, now = new Date()) {
 function checkClass(profile, entry, year) {
   const range = entry.eligibility.classOfOffset;
   if (!range) {
+    // "Any high-school student" is a rule you can pass without a number in it.
+    const offset = classOffset(profile, year);
+    const anySchool = /\b(high|secondary)[- ]?(?:\/high )?school|\bsecondary (?:pupils|students)|\b(?:pupils|students) of (?:the polish school system|(?:upper-)?secondary)|^school pupils|not (?:yet a university student|started an undergraduate)|\bgrades 9(?:-| to )12|pre-?university|pre-?college|\bliceum|szk[oó]ł/i.test(entry.eligibility.gradeRule ?? '');
+    if (anySchool && offset !== null && offset >= 0) return { result: 'pass', text: 'Open to high-school students' };
     return entry.eligibility.gradeRule
       ? { result: 'unknown', text: entry.eligibility.gradeRule }
       : { result: 'unknown', text: 'School year rule not stated' };
@@ -268,18 +447,35 @@ function checkGender(profile, entry) {
     : { result: 'fail', text: `Only for ${label}` };
 }
 
+/**
+ * A birth-date window is exact where an age is not: "must not turn 17 before
+ * the last day" or "turns 17 during the year". It moves along a year per edition.
+ */
+function checkBorn(profile, entry, year) {
+  const window = entry.eligibility.born;
+  const from = window.from ? shiftYear(window.from, year - window.year) : null;
+  const to = window.to ? shiftYear(window.to, year - window.year) : null;
+  const rule = from && to ? `born ${shortDay(from)} to ${shortDay(to)}` : from ? `born on or after ${shortDay(from)}` : `born on or before ${shortDay(to)}`;
+  const expected = year === window.year ? '' : ', if the rule stays the same';
+  if (from && profile.birthDate < from) return { result: 'fail', text: `Too old for the ${year} edition: must be ${rule}${expected}`, tooYoung: false };
+  if (to && profile.birthDate > to) return { result: 'fail', text: `Too young for the ${year} edition: must be ${rule}${expected}`, tooYoung: true };
+  return { result: 'pass', text: `Your birth date fits (${rule}${expected})` };
+}
+
 function evaluateYear(entry, profile, year, now) {
   const start = programStartFor(entry, year, now);
-  const age = checkAge(
-    profile,
-    { minAge: entry.eligibility.minAge, maxAge: entry.eligibility.maxAge },
-    { start, now, levels: ['high-school'] },
-  );
+  const age = entry.eligibility.born
+    ? checkBorn(profile, entry, year)
+    : checkAge(
+        profile,
+        { minAge: entry.eligibility.minAge, maxAge: entry.eligibility.maxAge },
+        { start, now, levels: ['high-school'] },
+      );
   const checks = {
     age,
     school: checkClass(profile, entry, year),
     country: checkPlaces(profile, entry),
-    format: checkFormat(profile, entry.format === 'unknown' ? null : entry.format),
+    format: checkFormat(profile, entry.format === 'unknown' ? null : entry.format, { kind: entry.kind, worthwhile: entry.tier <= 2 || Boolean(entry.reward) }),
     funding: checkCatalogCost(profile, entry),
   };
   const gender = checkGender(profile, entry);
@@ -293,6 +489,27 @@ function tooYoungOnly(checks) {
     fails.length > 0 &&
     fails.every(([key, check]) => (key === 'school' || key === 'age') && check.tooYoung)
   );
+}
+
+/** The cycle to watch when you only qualify `years` later: same calendar, moved on. */
+function laterCycle(entry, cycle, laterYear) {
+  const years = laterYear - cycle.year;
+  const close = cycle.deadline ?? cycle.estimate ?? null;
+  const opens = cycle.opensOn ?? isoDate(entry.cycle?.opensOn) ?? (close ? openDateBefore(entry.cycle?.opensMonth, close) : null);
+  const base = opens ? { date: opens, kind: 'opens' } : close ? { date: close, kind: 'deadline' } : null;
+  return {
+    ...cycle,
+    status: 'closed',
+    deadline: null,
+    estimate: close ? shiftYear(close, years) : null,
+    openedOn: null,
+    badge: undefined,
+    checkNow: false,
+    opensOn: opens ? shiftYear(opens, years) : null,
+    opensApprox: true,
+    next: base ? { ...base, date: shiftYear(base.date, years), approx: true } : null,
+    label: `Eligible from ${laterYear}`,
+  };
 }
 
 const TIER_SCORE = { 1: 70, 2: 50, 3: 30, 0: 0 };
@@ -352,7 +569,7 @@ export function evaluateProgram(entry, profile, { now = new Date(), live = null 
     start: attempt.start,
     checks: attempt.checks,
     blockers: fails.map(([key, check]) => ({ key, text: check.text })),
-    cycle: laterYear ? { ...cycleStatus(entry, null, now), label: `Eligible from ${laterYear}` } : cycle,
+    cycle: laterYear ? laterCycle(entry, cycle, laterYear) : cycle,
     cost: costLine(entry.cost) || 'Cost not published',
     interests,
     score,
@@ -370,150 +587,291 @@ export function evaluateCatalog(programs, profile, { now = new Date(), state = {
 /* Linking aggregator posts to catalog programs                             */
 /* ------------------------------------------------------------------------ */
 
-/** Find the catalog program an aggregator headline is about, if any. */
+/** After these acronyms, these words name a different program of the same family. */
+const OTHER_PROGRAM = {
+  PROMYS: '\\s+(?:Europe|India)\\b',
+  UWC: '\\s+(?:ISAK|Atlantic|Adriatic|Dilijan|Mostar|Mahindra|Pearson|Robert Bosch|Red Cross|Changshu|Maastricht|Thailand|East Africa|Costa Rica|USA|Waterford|(?:Summer|Short)\\b)',
+};
+
+const NAMES = new WeakMap();
+/** The searchable names of a program, worked out once: every post is compared with every program. */
+function searchNames(entry) {
+  let names = NAMES.get(entry);
+  if (!names) {
+    names = [entry.name, ...(entry.aliases ?? [])].filter(Boolean).map((name) => {
+      const needle = fingerprint(name);
+      // Acronyms ("RSI", "SUMaC", "JAX SSP") are whole words in this exact case.
+      const acronym = /^[A-Z0-9]{3,6}$/.test(name) || (needle.length < 8 && /[A-Z].*[A-Z]/.test(name));
+      if (!acronym) return needle.length >= 8 ? { needle, size: needle.length } : null;
+      const literal = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const other = OTHER_PROGRAM[name] ? `(?!${OTHER_PROGRAM[name]})` : '';
+      return { short: new RegExp(`(?<![\\p{L}\\p{N}])${literal}(?![\\p{L}\\p{N}])${other}`, 'u'), size: needle.length };
+    });
+    names = names.filter(Boolean);
+    NAMES.set(entry, names);
+  }
+  return names;
+}
+
+/**
+ * Find the catalog program an aggregator headline is about, if any. The longest
+ * matching name wins, so "PROMYS Europe" is not filed under "PROMYS".
+ */
 export function findProgram(title, programs) {
   const fp = ` ${fingerprint(title)} `;
   const raw = String(title ?? '');
+  let best = null;
+  let size = 0;
   for (const entry of programs) {
-    for (const name of [entry.name, ...(entry.aliases ?? [])]) {
-      if (!name) continue;
-      if (/^[A-Z0-9]{3,6}$/.test(name)) {
-        if (new RegExp(`\\b${name}\\b`).test(raw)) return entry;
-        continue;
+    for (const name of searchNames(entry)) {
+      if (name.size > size && (name.short ? name.short.test(raw) : fp.includes(` ${name.needle} `))) {
+        best = entry;
+        size = name.size;
       }
-      const needle = fingerprint(name);
-      if (needle.length >= 8 && fp.includes(` ${needle} `)) return entry;
     }
   }
-  return null;
+  return best;
 }
 
 /* ------------------------------------------------------------------------ */
 /* Official page check                                                      */
 /* ------------------------------------------------------------------------ */
 
-const OPEN_RE =
-  /\b(?:applications?|the\s+application|registration)\s+(?:for\s+[^.]{0,40}?\s+)?(?:is|are|has|have)?\s*(?:now\s+)?(?:officially\s+)?(?:open|live|being\s+accepted)\b|\bapply\s+now\b|\bnow\s+accepting\s+applications\b/i;
-const CLOSED_RE =
-  /\b(?:applications?|the\s+application|registration)\s+(?:for\s+[^.]{0,40}?\s+)?(?:is|are|has|have)\s+(?:now\s+)?(?:closed|ended)\b|\bno\s+longer\s+accepting\s+applications\b|\bapplication\s+(?:period|window)\s+(?:is|has)\s+(?:now\s+)?closed\b/i;
-const OPENING_RE =
-  /\b(?:applications?|the\s+application|registration)\s+(?:for\s+[^.]{0,40}?\s+)?(?:will\s+)?(?:open|opens|re-?open|launch(?:es)?)\s+(?:on|in|at\s+the\s+(?:start|beginning)\s+of|by|this)\s+([^.;]{3,40})/i;
-
-const DEADLINE_WORDS =
-  /(deadline|apply\s+by|applications?\s+(?:close|closes|due|must\s+be\s+(?:received|submitted))|due\s+(?:date|by)|closing\s+date|submit(?:ted)?\s+by|no\s+later\s+than|regular\s+decision|early\s+(?:decision|action))/gi;
-
-/** Deadlines that are not the application deadline: offers, payments, decisions. */
-const NOT_APPLICATION =
-  /\b(?:accept|decline|commit|confirm(?:ation)?|enrol(?:l)?(?:ment)?|deposit|pay(?:ment)?|tuition|withdraw(?:al)?|refund|notified|notification|decision\s+release|decisions?\s+(?:are\s+)?(?:released|sent)|financial\s+aid\s+by|results?|housing|visa|travel|arrival|check[\s-]?in|move[\s-]?in|registration\s+for\s+classes)\b/i;
+const DAY_MS = 86_400_000;
 
 /**
- * Future application deadlines on a page, best first: dates labelled as an
- * application deadline beat a bare "deadline", and offer/payment/decision
- * dates are ignored ("Deadline to accept offer / pay tuition: Dec 16").
+ * How often a program's page deserves a look: every day when its window is
+ * about to open, should be open already, is closing soon, or is one you care
+ * about; every few days otherwise; weekly when it is years away.
  */
-export function futureDeadlines(text, now = new Date()) {
-  const clean = collapseWhitespace(text);
-  const strong = new Set();
-  const weak = new Set();
-  DEADLINE_WORDS.lastIndex = 0;
-  let match;
-  let guard = 0;
-  while ((match = DEADLINE_WORDS.exec(clean)) !== null && guard < 40) {
-    guard += 1;
-    const after = clean.slice(match.index, match.index + 110);
-    const before = clean.slice(Math.max(0, match.index - 45), match.index);
-    // Only the words between the keyword and its date describe what the date is for.
-    const dateAt = after.search(/\b(?:20\d{2}-\d{2}-\d{2}|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}|[A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?),?\s*20\d{2}/);
-    const label = dateAt > 0 ? after.slice(0, dateAt) : after.slice(0, 60);
-    if (NOT_APPLICATION.test(label) || NOT_APPLICATION.test(before.split(/[.;:]/).pop() ?? '')) continue;
-    // Only explicit-year dates: a yearless date on an official page is usually last year's.
-    const date = /\b20\d{2}\b/.test(after) ? parseDateIn(after, now) : null;
-    if (!date) continue;
-    const days = daysUntil(date, now);
-    if (days === null || days < 0 || days > 420) continue;
-    const isApplication = /\bapplication|\bapply|\bregular\s+decision|\bearly\s+(?:decision|action)|\bsubmi/i.test(`${before.slice(-30)} ${label}`);
-    (isApplication ? strong : weak).add(date);
-  }
-  const pick = strong.size ? strong : weak;
-  return [...pick].sort();
+export function checkIntervalDays(entry, live, now = new Date(), { hot = new Set(), maxAgeDays = 3 } = {}) {
+  if (hot.has(entry.id)) return 0.5;
+  const cycle = cycleStatus(entry, live, now);
+  const opens = cycle.opensOn ? daysUntil(cycle.opensOn, now) : null;
+  if (cycle.status !== 'open' && opens !== null && opens <= 45 && opens >= -150) return 0.5;
+  if (cycle.deadline && (daysUntil(cycle.deadline, now) ?? 99) <= 21) return 0.5;
+  if (cycle.status === 'tbd') return Math.min(2, maxAgeDays);
+  if (opens !== null && opens > 200) return Math.max(7, maxAgeDays);
+  return maxAgeDays;
 }
 
-/** Signals on one official page. */
-export function readOfficialPage(text, now = new Date()) {
-  const clean = collapseWhitespace(text);
-  const deadlines = futureDeadlines(clean, now);
-  let signal = null;
-  let snippet = null;
-  const closed = CLOSED_RE.exec(clean);
-  const open = OPEN_RE.exec(clean);
-  const opening = OPENING_RE.exec(clean);
-  // "Applications for 2027 are now open" beats a stale "2026 applications closed" further down.
-  const first = [open && { kind: 'open', m: open }, closed && { kind: 'closed', m: closed }, opening && { kind: 'opening', m: opening }]
-    .filter(Boolean)
-    .sort((a, b) => a.m.index - b.m.index)[0];
-  if (first) {
-    signal = first.kind;
-    snippet = clean.slice(Math.max(0, first.m.index - 30), first.m.index + first.m[0].length + 40).trim();
+/** Bump when the page reader changes enough that old readings cannot be compared with new ones. */
+const READER_VERSION = 3;
+
+/** Did this reading move the window? Only real transitions count, never the first reading. */
+export function pageChange(previous, reading, now = new Date()) {
+  if (!previous?.checkedAt) return null;
+  const today = dateKey(now);
+  const wasOpen = previous.signal === 'open';
+  // A blank reading is not a closing: go by the last thing the page clearly said.
+  const before = previous.lastSignal ?? previous.signal;
+  // Long silence after a deadline, then "open" again, is a new window.
+  const silentSinceDeadline = before === 'open' && !previous.signal && previous.lastDeadline;
+  if (reading.signal === 'open' && (before === 'closed' || before === 'opening' || silentSinceDeadline)) return 'opened';
+  if (reading.deadline && reading.deadline !== previous.deadline && reading.deadline >= today) {
+    return previous.deadline && previous.deadline >= today ? 'deadline-moved' : 'deadline-out';
   }
-  if (deadlines.length && signal === 'closed') signal = null; // a future deadline overrides boilerplate
-  return { signal, deadline: deadlines[0] ?? null, deadlines, snippet };
+  if (reading.signal === 'opening' && reading.opensOn && reading.opensOn !== previous.opensOn) return 'opening-date-out';
+  if (reading.signal === 'closed' && (wasOpen || before === 'open')) return 'closed';
+  if (previous.year && reading.year && reading.year > previous.year && reading.year > now.getFullYear()) return 'new-year';
+  return null;
 }
+
+export const CHANGE_TEXT = {
+  opened: 'applications are open',
+  'deadline-out': 'deadline published',
+  'deadline-moved': 'deadline changed',
+  'opening-date-out': 'opening date published',
+  closed: 'applications closed',
+  'new-year': 'page updated for the next edition',
+};
 
 /**
- * Refresh the official-page state for catalog programs. Pages are checked at
- * most every `maxAgeDays`; failures keep the previous reading.
+ * Refresh the official-page state for catalog programs. Failures keep the
+ * previous reading. `readPages` (optional) is the AI second reader for pages
+ * the patterns could not settle: it gets [{id, name, url, text}] and returns a
+ * Map of id -> {signal, opensOn, opensApprox, deadline, snippet}. `state` is
+ * the saved reading of each page.
  */
-export async function checkCatalogPages(programs, { fetchPageText, now = new Date(), maxAgeDays = 3, force = false, save = true, logger = console } = {}) {
-  const state = loadCatalogState();
+export async function checkCatalogPages(
+  programs,
+  { fetchPageText, now = new Date(), maxAgeDays = 3, force = false, save = true, hot = new Set(), mentions = new Map(), readPages = null, logger = console, state = loadCatalogState() } = {},
+) {
+  const today = dateKey(now);
   const due = programs.filter((entry) => {
-    if (entry.status === 'discontinued' || (entry.tier ?? 0) < 1) return false;
+    if (entry.status === 'discontinued' || (entry.tier ?? 0) < 1 || !pageCounts(entry, today)) return false;
     const previous = state[entry.id];
-    if (force || !previous?.checkedAt) return true;
-    return (now.getTime() - Date.parse(previous.checkedAt)) / 86_400_000 >= maxAgeDays;
+    if (force || !previous?.checkedAt || (previous.ok && previous.reader !== READER_VERSION)) return true;
+    return (now.getTime() - Date.parse(previous.checkedAt)) / DAY_MS >= checkIntervalDays(entry, previous, now, { hot, maxAgeDays });
   });
   let ok = 0;
   let failed = 0;
   const changes = [];
+  const fresh = new Map();
 
-  await mapLimit(due, 4, async (entry) => {
-    const previous = state[entry.id] ?? {};
+  await mapLimit(due, 8, async (entry) => {
     const urls = [...new Set([entry.applyUrl, entry.url].filter((url) => /^https?:\/\//.test(url ?? '')))];
     const readings = [];
+    const texts = [];
     let lastError = null;
     for (const url of urls) {
       try {
         const text = await fetchPageText(url);
-        if (text) readings.push({ url, ...readOfficialPage(text, now) });
+        if (text) {
+          readings.push({ url, ...readOfficialPage(text, now) });
+          texts.push(text);
+        }
       } catch (error) {
         lastError = error.message;
       }
     }
-    if (!readings.length) {
-      failed += 1;
-      state[entry.id] = { ...previous, checkedAt: now.toISOString(), ok: false, error: lastError ?? 'empty page' };
-      return;
+    // Dates checked by hand stand as long as an official page still prints them: a page
+    // also lists aid, interview and other rounds' dates, and those are easy to mix up.
+    const anchor = { deadline: null, opensOn: null };
+    const checked = { deadline: entry.cycle?.deadlineConfirmed ? isoDate(entry.cycle.deadline) : null, opensOn: entry.cycle?.opensConfirmed ? isoDate(entry.cycle.opensOn) : null };
+    for (const key of ['deadline', 'opensOn']) if (checked[key] && checked[key] >= today && texts.some((text) => printsDate(text, checked[key]))) anchor[key] = checked[key];
+    const differs = ['deadline', 'opensOn'].some((key) => checked[key] && checked[key] >= today && !anchor[key] && readings.some((reading) => reading[key] && reading[key] !== checked[key]));
+    if (differs) {
+      // Often the date is on another official page, the one it was taken from.
+      for (const url of [...new Set((entry.evidence ?? []).map((item) => item.url))].filter((url) => /^https?:\/\//.test(url ?? '') && !urls.includes(url)).slice(0, 2)) {
+        try {
+          const text = await fetchPageText(url);
+          for (const key of ['deadline', 'opensOn']) if (checked[key] && !anchor[key] && printsDate(text, checked[key])) anchor[key] = checked[key];
+        } catch {
+          // the page we did read stands
+        }
+      }
     }
-    ok += 1;
-    const deadline = readings.map((reading) => reading.deadline).filter(Boolean).sort()[0] ?? null;
-    const signal = readings.find((reading) => reading.signal)?.signal ?? null;
-    const snippet = readings.find((reading) => reading.snippet)?.snippet ?? null;
-    const changed =
-      Boolean(previous.checkedAt) &&
-      ((signal && signal !== previous.signal) || (deadline && deadline !== previous.deadline));
-    if (changed) changes.push({ id: entry.id, name: entry.name, from: previous.signal, to: signal, deadline });
-    state[entry.id] = {
-      checkedAt: now.toISOString(),
-      ok: true,
-      error: null,
-      signal,
-      deadline,
-      snippet: snippet?.slice(0, 200) ?? null,
-      changedAt: changed ? now.toISOString() : previous.changedAt ?? null,
-      previous: changed ? { signal: previous.signal ?? null, deadline: previous.deadline ?? null } : previous.previous ?? null,
-    };
+    if (anchor.deadline && texts.some(saysExtended)) {
+      // Moved: the later closing date on the page, within two months of the old one.
+      const limit = dateKey(new Date(Date.parse(`${anchor.deadline}T12:00:00`) + 60 * DAY_MS));
+      const later = texts.flatMap((text) => futureDeadlines(text, now)).filter((day) => day > anchor.deadline && day <= limit).sort();
+      if (later.length) anchor.deadline = later.at(-1);
+    }
+    fresh.set(entry.id, { entry, readings, anchor, text: texts.join('\n'), error: readings.length ? null : lastError ?? 'empty page' });
   });
 
+  // Second reader: only pages that matter soon and that the patterns left open.
+  let aiRead = 0;
+  const unsettled = [];
+  for (const [id, page] of fresh) {
+    const { readings, text } = page;
+    if (!readings.length || text.length < 200) continue;
+    const settled = readings.some((reading) => reading.signal && reading.signal !== 'weak-open') && readings.some((reading) => reading.deadline || reading.opensOn);
+    if (settled) continue;
+    const previous = state[id] ?? {};
+    const cached = previous.aiHash === textHash(text) ? previous.aiAnswer : null;
+    // Same page, already read by the AI: its answer still stands, until a date in it goes by.
+    const opened = cached?.signal === 'opening' && !cached.opensApprox && cached.opensOn && cached.opensOn <= today;
+    if (cached && !opened && !(cached.deadline && cached.deadline < today)) page.answer = cached;
+    else unsettled.push(page);
+  }
+  if (readPages && unsettled.length) {
+    const answers = await readPages(unsettled.map(({ entry, readings, text }) => ({ id: entry.id, name: entry.name, url: readings[0].url, text })));
+    for (const page of unsettled) {
+      const answer = answers.get(page.entry.id);
+      if (!answer) continue;
+      aiRead += 1;
+      page.answer = answer;
+    }
+  }
+  for (const page of fresh.values()) {
+    const { readings, text, answer } = page;
+    if (!answer) continue;
+    readings.unshift({ url: readings[0].url, year: readings[0].year, ...answer, ai: true });
+    page.aiHash = textHash(text);
+  }
+
+  for (const { entry, readings, anchor, error, aiHash, answer } of fresh.values()) {
+    const previous = state[entry.id] ?? {};
+    if (!readings.length) {
+      failed += 1;
+      state[entry.id] = { ...previous, checkedAt: now.toISOString(), ok: false, error, failures: (previous.failures ?? 0) + 1 };
+      continue;
+    }
+    ok += 1;
+    // Rows never read by this reader have nothing to compare with.
+    const known = previous.reader === READER_VERSION && previous.lastReadAt ? previous : null;
+    const rank = { open: 0, opening: 1, closed: 2, 'weak-open': 3 };
+    const clear = readings.filter((reading) => reading.signal).sort((a, b) => rank[a.signal] - rank[b.signal]);
+    const dated = clear.find((item) => item.signal === 'opening' && item.opensOn && !item.opensApprox && item.opensOn > today);
+    const undatedOpen = clear[0]?.signal === 'open' && !clear[0].opensOn;
+    const signalFrom = readings.find((item) => item.ai && item.signal) ?? (undatedOpen ? dated : null) ?? clear[0] ?? null;
+    const deadline = readings.map((item) => item.deadline).filter(Boolean).sort()[0] ?? null;
+    let reading = {
+      signal: signalFrom?.signal ?? null,
+      opensOn: signalFrom?.opensOn ?? readings.map((item) => item.opensOn).find(Boolean) ?? null,
+      opensApprox: Boolean((signalFrom?.opensOn ? signalFrom : readings.find((item) => item.opensOn))?.opensApprox),
+      deadline,
+      deadlineApprox: readings.some((item) => item.deadline === deadline && item.deadlineApprox),
+      snippet: signalFrom?.snippet ?? null,
+      year: Math.max(0, ...readings.map((item) => item.year ?? 0)) || null,
+    };
+    if (anchor?.deadline) {
+      reading.deadline = anchor.deadline;
+      reading.deadlineApprox = false;
+      // "Closed" next to a closing date still ahead is about another round.
+      if (reading.signal === 'closed') reading.signal = null;
+    }
+    if (anchor?.opensOn) {
+      reading.opensOn = anchor.opensOn;
+      reading.opensApprox = false;
+      if (anchor.opensOn > today) reading.signal = 'opening';
+    }
+    // A loading screen or a blank page is no news: keep what it said a few days ago.
+    const isClear = Boolean(reading.signal) && reading.signal !== 'weak-open';
+    const carry = !isClear && known?.signal && known.signal !== 'weak-open' && now.getTime() - Date.parse(known.signalAt ?? 0) <= STALE_DAYS * DAY_MS;
+    if (carry) {
+      reading = {
+        ...reading,
+        signal: known.signal,
+        opensOn: known.opensOn,
+        opensApprox: known.opensApprox,
+        deadline: reading.deadline ?? (known.deadline >= today ? known.deadline : null),
+        deadlineApprox: reading.deadline ? reading.deadlineApprox : known.deadlineApprox,
+        snippet: known.snippet,
+      };
+    }
+    const past = readings.map((item) => item.pastDeadline).filter(Boolean).sort().at(-1);
+    const lastDeadline = reading.deadline >= today ? null : past ?? (known?.deadline && known.deadline < today ? known.deadline : known?.lastDeadline ?? null);
+    const change = pageChange(known, reading, now);
+    if (change) changes.push({ id: entry.id, name: entry.name, change, from: previous.signal ?? null, to: reading.signal, deadline: reading.deadline, opensOn: reading.opensOn });
+    state[entry.id] = {
+      checkedAt: now.toISOString(),
+      lastReadAt: now.toISOString(),
+      reader: READER_VERSION,
+      ok: true,
+      error: null,
+      failures: 0,
+      ...reading,
+      lastSignal: isClear ? reading.signal : known?.lastSignal ?? null,
+      signalAt: isClear ? now.toISOString() : known?.signalAt ?? null,
+      lastDeadline,
+      mention: previous.mention ?? null,
+      snippet: reading.snippet?.slice(0, 200) ?? null,
+      ai: Boolean(signalFrom?.ai),
+      aiHash: aiHash ?? previous.aiHash ?? null,
+      aiAnswer: answer ?? (aiHash ? null : previous.aiAnswer ?? null),
+      openedAt: change === 'opened' ? now.toISOString() : reading.signal === 'open' ? known?.openedAt ?? null : null,
+      change: change ?? previous.change ?? null,
+      changedAt: change ? now.toISOString() : previous.changedAt ?? null,
+      previous: change ? { signal: previous.signal ?? null, deadline: previous.deadline ?? null } : previous.previous ?? null,
+    };
+  }
+
+  // Posts about a tracked program, kept as a hint on its card.
+  for (const [id, item] of mentions) {
+    state[id] = {
+      ...(state[id] ?? {}),
+      mention: { title: item.title, url: item.url, source: item.sourceName, at: item.publishedAt ?? now.toISOString() },
+    };
+  }
+
   if (save) saveCatalogState(state);
-  if (due.length) logger.log?.(`[catalog] Checked ${due.length} official page(s): ${ok} read, ${failed} failed, ${changes.length} changed.`);
+  if (due.length) logger.log?.(`[catalog] Checked ${due.length} official page(s): ${ok} read${aiRead ? ` (${aiRead} settled by AI)` : ''}, ${failed} failed, ${changes.length} changed.`);
   return { state, checked: due.length, ok, failed, changes };
+}
+
+function textHash(text) {
+  return sha1(String(text ?? '').replace(/\d{1,2}:\d{2}(?::\d{2})?/g, '').replace(/\s+/g, ' ')).slice(0, 12);
 }
