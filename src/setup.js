@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { createInterface } from 'node:readline';
 import { stdin, stdout } from 'node:process';
@@ -7,6 +7,7 @@ import { sendTestEmail, describeMailConfig } from './mailer.js';
 import { installSchedule, parseScheduleTime, scheduleStatus } from './schedule.js';
 import { evaluateCatalog, loadCatalog, loadCatalogState } from './catalog.js';
 import { normalizePlaces, placeName } from './geo.js';
+import { askPaid } from './paid-ai.js';
 import { ageOn, loadProfile, normalizeProfile, PROFILE_FILE } from './profile.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -89,6 +90,48 @@ export function askHidden(rl, query) {
       resolve(answer.trim());
     });
   });
+}
+
+/** Set lines in .env in place, leaving every other line as it is. */
+export function withEnvLines(text, values) {
+  const lines = text.replace(/\n+$/, '').split('\n');
+  for (const [key, value] of Object.entries(values)) {
+    const line = `${key}=${value}`;
+    const at = lines.findIndex((entry) => entry.startsWith(`${key}=`));
+    if (at === -1) lines.push(line);
+    else {
+      lines[at] = line;
+      // A second copy further down would win when the file is read.
+      for (let index = lines.length - 1; index > at; index -= 1) if (lines[index].startsWith(`${key}=`)) lines.splice(index, 1);
+    }
+  }
+  return `${lines.join('\n').replace(/^\n+/, '')}\n`;
+}
+
+/** Ask for the Anthropic key without showing it, try it once, and only then save it. */
+export async function runAiKey() {
+  const config = loadConfig();
+  const rl = createInterface({ input: stdin, output: stdout });
+  let key;
+  try {
+    key = (await askHidden(rl, 'Anthropic API key (input hidden), then Enter: ')).replace(/\s+/g, '');
+  } finally {
+    rl.close();
+  }
+  if (!/^sk-ant-[\w-]{20,}$/.test(key)) throw new Error('That does not look like an Anthropic API key (it starts with "sk-ant-"). Nothing was saved.');
+  const paid = { ...config.paidAi, model: config.paidAi.model || 'claude-haiku-5-5' };
+  process.env.ANTHROPIC_API_KEY = key;
+  stdout.write(`Trying it with ${paid.model}…\n`);
+  try {
+    await askPaid('Answer with the single word: ready', paid, { timeoutMs: 60_000, maxTokens: 2000 });
+  } catch (error) {
+    throw new Error(`The key was not saved: ${error.message}`);
+  }
+  const before = existsSync(paths.env) ? readFileSync(paths.env, 'utf8') : '';
+  const temp = `${paths.env}.${process.pid}.tmp`;
+  writeFileSync(temp, withEnvLines(before, { ANTHROPIC_API_KEY: key, AI_BACKUP_MODEL: paid.model }), { mode: 0o600 });
+  renameSync(temp, paths.env);
+  stdout.write(`It works and is saved in ${paths.env}. At most $${paid.monthlyUsd} a month will be used (AI_BACKUP_MONTHLY_USD).\n`);
 }
 
 function askRaw(rl, prompt) {
@@ -355,6 +398,7 @@ export async function runSetup() {
       stdout.write('AI review is enabled. If the model is not reachable, the watcher falls back to keyword rules.\n');
     }
 
+    // No ENRICH_LIMIT or LLM_LIMIT: they stay managed, so old lines go and the code default applies.
     const values = {
       DIGEST_TO: to,
       MAIL_FROM: mail.from,
@@ -368,11 +412,9 @@ export async function runSetup() {
       SEND_EMPTY: 'true',
       SAVE_WITHOUT_EMAIL: String(provider === '4'),
       MAX_AGE_DAYS: '60',
-      ENRICH_LIMIT: '30',
       USE_LLM: String(useLlm),
       OPENCODE_MODEL: model,
       OPENCODE_BIN: 'opencode',
-      LLM_LIMIT: '24',
       LLM_TIMEOUT_MS: '240000',
     };
 

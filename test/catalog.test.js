@@ -44,13 +44,15 @@ test('RSI and SSP come back as "later" (too young this cycle)', () => {
 });
 
 test('UWC is ineligible when the next intake is past the age limit', () => {
-  const result = evaluateProgram(byId('uwc-polska'), PROFILE, { now: NOW });
+  // Its own entry: the shipped one now has a birth-date window that changes each round.
+  const school = normalizeEntry({ id: 'school', name: 'Two-year school', url: 'https://example.org', tier: 1, confidence: 0.9, eligibility: { minAge: 15, maxAge: 16 }, cycle: { programDates: 'Starts August 2027' } });
+  const result = evaluateProgram(school, PROFILE, { now: NOW });
   assert.equal(result.verdict, 'ineligible');
   assert.equal(result.blockers[0].key, 'age');
 });
 
 test('US-only and paid non-selective programs are ineligible', () => {
-  assert.equal(evaluateProgram(byId('bezos-scholars'), PROFILE, { now: NOW }).blockers[0].key, 'country');
+  assert.ok(evaluateProgram(byId('bezos-scholars'), PROFILE, { now: NOW }).blockers.some((blocker) => blocker.key === 'country'));
   assert.equal(evaluateProgram(byId('immerse-education'), PROFILE, { now: NOW }).blockers[0].key, 'funding');
 });
 
@@ -72,4 +74,11 @@ test('normalizeEntry fills safe defaults', () => {
   const entry = normalizeEntry({ id: 'x', name: 'X Program', url: 'https://example.org' });
   assert.equal(entry.id, 'x');
   assert.ok(Array.isArray(entry.aliases));
+});
+
+test('a grade rule in words lets a school student through', () => {
+  const entry = (gradeRule) => normalizeEntry({ id: 'x', name: 'Contest', kind: 'olympiad', url: 'https://x.org', tier: 2, format: 'in-person', eligibility: { citizenship: 'any', residence: ['PL'], gradeRule }, cost: { model: 'free' }, cycle: { deadlineMonth: 3 } });
+  const level = (rule) => evaluateProgram(entry(rule), PROFILE, { now: NOW }).verdict;
+  for (const rule of ['Students of upper-secondary and primary schools', 'School pupils', 'Pupils of the Polish school system', 'Secondary school and university students', 'Up to the final school year; not yet a university student', 'Grades 9-12']) assert.equal(level(rule), 'eligible', rule);
+  assert.notEqual(level('Undergraduates only'), 'eligible');
 });

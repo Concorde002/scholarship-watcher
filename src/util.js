@@ -59,6 +59,16 @@ export function collapseWhitespace(input = '') {
   return String(input).replace(/\s+/g, ' ').trim();
 }
 
+/** ASCII-fold so one regex covers "września" and "wrzesnia". Same length per letter. */
+export function fold(input = '') {
+  return String(input)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ł/g, 'l')
+    .replace(/Ł/g, 'L')
+    .replace(/ß/g, 'ss');
+}
+
 export function truncate(input = '', max = 200, suffix = '…') {
   const text = collapseWhitespace(input);
   if (text.length <= max) return text;
@@ -91,16 +101,20 @@ export function itemId(url) {
   return sha1(canonicalUrl(url)).slice(0, 12);
 }
 
+/** Letters of every alphabet count: with a-z only, all Russian headlines of one year looked the same. */
+function words(title) {
+  return fold(decodeEntities(String(title ?? '')))
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+    .split(' ')
+    .filter(Boolean);
+}
+
+const FINGERPRINT_SKIP = new Set('the a an and or of for to in on at with by'.split(' '));
+
 /** Used to spot the same opportunity reposted under a different URL. */
 export function fingerprint(title) {
-  const normalized = decodeEntities(String(title ?? ''))
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .replace(/\b(the|a|an|and|or|of|for|to|in|on|at|with|by)\b/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const normalized = words(title).filter((word) => !FINGERPRINT_SKIP.has(word)).join(' ');
   return normalized.slice(0, 110) || sha1(title).slice(0, 16);
 }
 
@@ -228,15 +242,19 @@ const TOKEN_ALIASES = {
   us: ['united', 'states'],
 };
 
-export function titleTokens(title) {
-  const tokens = decodeEntities(String(title ?? ''))
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
+/* Words that hundreds of different programs share; they cannot tell two apart. */
+const GENERIC_WORDS = new Set(
+  ('summer winter school schools high secondary student students pupil pupils international boarding financial aid academy university college pre precollege global youth teen teens young people competition competitions contest olympiad challenge camp camps course courses open online free new annual edition registration для и в на по школьников школьники учащихся международный международная международные '
+    // Polish listings share these too: "konkurs dla uczniów" is not "konkurs matematyczny dla uczniów".
+    + 'konkurs konkursie olimpiada turniej dla uczniów szkół szkoły szkoła ponadpodstawowych średnich liceum liceów licealistów młodzieży letnia letni obóz program edycja na do we')
     .split(' ')
-    .filter(Boolean);
+    // Folded like the titles, which turns й into и.
+    .flatMap((word) => words(word)),
+);
 
+export function titleTokens(title) {
   const expanded = [];
-  for (const token of tokens) {
+  for (const token of words(title)) {
     if (TOKEN_ALIASES[token]) {
       expanded.push(...TOKEN_ALIASES[token]);
     } else if (token.length > 1 && !TITLE_STOPWORDS.has(token)) {
@@ -285,33 +303,73 @@ function titleYears(title) {
   return new Set([...String(title ?? '').matchAll(/\b(20\d{2})\b/g)].map((match) => match[1]));
 }
 
+/* Every new headline is compared with thousands of others: work each one out once. */
+const titleCache = new Map();
+function titleFacts(title) {
+  const key = String(title ?? '');
+  let facts = titleCache.get(key);
+  if (!facts) {
+    const tokens = titleTokens(title);
+    const distinct = new Set([...tokens].filter((token) => !GENERIC_WORDS.has(token) && !/^20\d\d$/.test(token)));
+    facts = { countries: titleCountries(title), years: titleYears(title), tokens, distinct };
+    if (titleCache.size > 20_000) titleCache.clear();
+    titleCache.set(key, facts);
+  }
+  return facts;
+}
+
+/** The bare name: "Olimpiada Astronomiczna, 70th edition (2026/27)" → "olimpiada astronomiczna". */
+export function coreName(title) {
+  return words(
+    String(title ?? '')
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/\b(?:19|20)\d{2}(?:\s*[/–-]\s*\d{2,4})?\b/g, ' ')
+      .replace(/\b(?:\d+(?:st|nd|rd|th)?|[IVXL]{2,})\.?\s+(?:annual|edition|edycja)\b|\b(?:edition|edycja)\s+(?:\d+|[IVXL]+)\b/gi, ' '),
+  ).join(' ');
+}
+
 /** True when two headlines describe the same program (same tokens, or close). */
 export function similarTitles(left, right) {
-  const countriesA = titleCountries(left);
-  const countriesB = titleCountries(right);
+  const { countries: countriesA, years: yearsA, tokens: a, distinct: ownA } = titleFacts(left);
+  const { countries: countriesB, years: yearsB, tokens: b, distinct: ownB } = titleFacts(right);
   if (countriesA.size && countriesB.size) {
     const shared = [...countriesA].some((country) => countriesB.has(country));
     if (!shared) return false;
   }
 
-  const yearsA = titleYears(left);
-  const yearsB = titleYears(right);
   if (yearsA.size && yearsB.size) {
     const sharedYear = [...yearsA].some((year) => yearsB.has(year));
     if (!sharedYear) return false;
   }
 
-  const a = titleTokens(left);
-  const b = titleTokens(right);
   if (a.size === 0 || b.size === 0) return false;
-  if (a.size < 3 || b.size < 3) {
-    return [...a].join(' ').toLowerCase() === [...b].join(' ').toLowerCase();
-  }
   let intersection = 0;
-  for (const token of a) if (b.has(token)) intersection += 1;
+  let namesShared = false;
+  for (const token of a) {
+    if (!b.has(token)) continue;
+    intersection += 1;
+    if (!/^\d+$/.test(token)) namesShared = true;
+  }
+  // A shared year or number alone says nothing.
+  if (!namesShared) return false;
+  const same = () => [...a].join(' ') === [...b].join(' ');
+  if (a.size < 3 || b.size < 3 || !ownA.size || !ownB.size) return same();
   if (intersection < 3) return false;
+  // "Bocconi summer school" is not "Warsaw summer school": they must share a name,
+  // and only one of the two may add words of its own.
+  const extra = (mine, theirs) => [...mine].some((token) => !theirs.has(token));
+  const extraA = extra(ownA, ownB);
+  if (extraA && extra(ownB, ownA)) return false;
+  // The shared word must be a name: "8 competitions" is not "8 conferences".
+  if (![...ownA].some((token) => ownB.has(token) && !/^\d+$/.test(token))) return false;
   const union = a.size + b.size - intersection;
   return intersection / union >= 0.5;
+}
+
+/** False for what a site shows instead of the page: a sign-in form, a cookie wall or a bot check. */
+export function isRealPage(text) {
+  // A long page may mention cookies and still be the real thing.
+  return text.length >= 1500 || !/sign in to continue|must be signed in|log ?in to (?:continue|facebook|instagram)|enable javascript|checking your browser|just a moment|verify (?:that )?you(?: are|'re) (?:a )?human|access denied|(?:accept|we use) (?:all )?cookies/i.test(text);
 }
 
 export function isHttpUrl(value) {

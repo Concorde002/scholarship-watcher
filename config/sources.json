@@ -7,7 +7,9 @@
       "url": "https://opportunitiescorners.com/feed",
       "homepage": "https://opportunitiescorners.com",
       "enabled": true,
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "opportunitydesk",
@@ -16,7 +18,9 @@
       "url": "https://opportunitydesk.org/feed",
       "homepage": "https://opportunitydesk.org",
       "enabled": true,
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "scholarshipscorner",
@@ -25,7 +29,9 @@
       "url": "https://scholarshipscorner.website/feed",
       "homepage": "https://scholarshipscorner.website",
       "enabled": true,
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "opportunitiescircle",
@@ -34,7 +40,9 @@
       "url": "https://www.opportunitiescircle.com/feed",
       "homepage": "https://www.opportunitiescircle.com",
       "enabled": true,
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "oyaop",
@@ -43,7 +51,9 @@
       "url": "https://www.oyaop.com/feed",
       "homepage": "https://www.oyaop.com",
       "enabled": true,
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "scholars4dev",
@@ -52,7 +62,9 @@
       "url": "https://www.scholars4dev.com/feed",
       "homepage": "https://www.scholars4dev.com",
       "enabled": true,
-      "tags": ["academic"]
+      "tags": [
+        "academic"
+      ]
     },
     {
       "id": "opportunitiesforafricans",
@@ -61,7 +73,9 @@
       "url": "https://opportunitiesforafricans.com/feed",
       "homepage": "https://opportunitiesforafricans.com",
       "enabled": true,
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "youthop-conferences",
@@ -74,7 +88,9 @@
       "maxItems": 40,
       "enabled": false,
       "note": "Cloudflare times out from Node on most runs. The @yopportunities Instagram source is enabled and covers the same posts.",
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "youthop-scholarships",
@@ -88,7 +104,9 @@
       "maxItems": 40,
       "enabled": false,
       "note": "Cloudflare times out from Node on most runs. The @yopportunities Instagram source is enabled and covers the same posts.",
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "oneyoungworld",
@@ -100,7 +118,10 @@
       "titleMin": 20,
       "maxItems": 30,
       "enabled": true,
-      "tags": ["official", "summit"]
+      "tags": [
+        "official",
+        "summit"
+      ]
     },
     {
       "id": "lindau",
@@ -110,7 +131,10 @@
       "homepage": "https://www.lindau-nobel.org",
       "maxItems": 30,
       "enabled": true,
-      "tags": ["official", "academic"]
+      "tags": [
+        "official",
+        "academic"
+      ]
     },
     {
       "id": "mcwglobal",
@@ -120,7 +144,10 @@
       "homepage": "https://mcwglobal.org",
       "maxItems": 30,
       "enabled": true,
-      "tags": ["official", "fellowship"]
+      "tags": [
+        "official",
+        "fellowship"
+      ]
     },
     {
       "id": "tg-scholarshipscorner",
@@ -129,7 +156,9 @@
       "channel": "scholarshipscorner",
       "homepage": "https://t.me/scholarshipscorner",
       "enabled": true,
-      "tags": ["telegram"]
+      "tags": [
+        "telegram"
+      ]
     },
     {
       "id": "tg-opportunitiescorners",
@@ -138,7 +167,9 @@
       "channel": "opcorners",
       "homepage": "https://t.me/opcorners",
       "enabled": true,
-      "tags": ["telegram"]
+      "tags": [
+        "telegram"
+      ]
     },
     {
       "id": "tg-opportunitiescircle",
@@ -147,7 +178,9 @@
       "channel": "opportunitiescircleofficial",
       "homepage": "https://t.me/opportunitiescircleofficial",
       "enabled": true,
-      "tags": ["telegram"]
+      "tags": [
+        "telegram"
+      ]
     },
     {
       "id": "tg-scholarshipregion",
@@ -156,7 +189,9 @@
       "channel": "scholarshipregion",
       "homepage": "https://t.me/scholarshipregion",
       "enabled": true,
-      "tags": ["telegram"]
+      "tags": [
+        "telegram"
+      ]
     },
     {
       "id": "tg-youthopportunities",
@@ -166,7 +201,9 @@
       "homepage": "https://t.me/youthopportunities",
       "enabled": false,
       "note": "No official Telegram channel is linked from youthop.com. @youthopportunities is an unrelated Yemeni channel, so this source is disabled rather than parsing the wrong feed.",
-      "tags": ["telegram"]
+      "tags": [
+        "telegram"
+      ]
     },
     {
       "id": "ig-yopportunities",
@@ -177,7 +214,9 @@
       "homepage": "https://www.instagram.com/yopportunities/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-opportunitiescorners",
@@ -188,7 +227,9 @@
       "homepage": "https://www.instagram.com/opportunities_corners/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-opportunitydesk",
@@ -199,7 +240,9 @@
       "homepage": "https://www.instagram.com/opportunitydesk/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-scholarshipscorner",
@@ -210,7 +253,9 @@
       "homepage": "https://www.instagram.com/scholarshipscorner/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-opportunitiescircle",
@@ -221,7 +266,9 @@
       "homepage": "https://www.instagram.com/opportunitiescircleofficial/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-oyaopportunities",
@@ -232,7 +279,9 @@
       "homepage": "https://www.instagram.com/oya_opportunity/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-fellowshipsguide",
@@ -243,7 +292,9 @@
       "homepage": "https://www.instagram.com/fellowships.guide/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-glornoscholarships",
@@ -254,7 +305,9 @@
       "homepage": "https://www.instagram.com/glornoscholarships/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-opportunitiesforafricans",
@@ -265,7 +318,9 @@
       "homepage": "https://www.instagram.com/opportunitiesforafricans/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "ig-afterschoolafrica",
@@ -276,7 +331,9 @@
       "homepage": "https://www.instagram.com/afterschoolafrica/",
       "maxItems": 12,
       "enabled": true,
-      "tags": ["instagram"]
+      "tags": [
+        "instagram"
+      ]
     },
     {
       "id": "profellow",
@@ -286,7 +343,9 @@
       "homepage": "https://www.profellow.com",
       "enabled": false,
       "note": "Blocked by Cloudflare (HTTP 403) for non-browser clients. Enable if you put an RSS bridge in front of it.",
-      "tags": ["academic"]
+      "tags": [
+        "academic"
+      ]
     },
     {
       "id": "armacad",
@@ -298,7 +357,9 @@
       "titleMin": 25,
       "enabled": false,
       "note": "No feed and the public homepage currently lists stale calls. Kept here so it is easy to re-enable.",
-      "tags": ["academic"]
+      "tags": [
+        "academic"
+      ]
     },
     {
       "id": "for9a",
@@ -309,7 +370,9 @@
       "maxItems": 80,
       "enabled": false,
       "note": "Arabic-language feed (1.4 MB). The English keyword classifier would drop most items; enable and add Arabic keywords in src/analyze.js if you want it.",
-      "tags": ["aggregator"]
+      "tags": [
+        "aggregator"
+      ]
     },
     {
       "id": "euraxess",
@@ -321,7 +384,10 @@
       "titleMin": 20,
       "enabled": false,
       "note": "No public RSS feed; the search page is JavaScript-rendered. Kept as a placeholder.",
-      "tags": ["official", "academic"]
+      "tags": [
+        "official",
+        "academic"
+      ]
     },
     {
       "id": "falling-walls",
@@ -333,7 +399,10 @@
       "titleMin": 20,
       "enabled": false,
       "note": "No opportunities feed; the site is event-programme focused. Covered indirectly by the aggregators.",
-      "tags": ["official", "summit"]
+      "tags": [
+        "official",
+        "summit"
+      ]
     },
     {
       "id": "hpair",
@@ -345,7 +414,10 @@
       "titleMin": 20,
       "enabled": false,
       "note": "No feed; applications are hosted on Airtable. Covered indirectly by the aggregators.",
-      "tags": ["official", "summit"]
+      "tags": [
+        "official",
+        "summit"
+      ]
     },
     {
       "id": "wyf",
@@ -357,7 +429,10 @@
       "titleMin": 20,
       "enabled": false,
       "note": "Site returned HTTP 523 during setup. Covered indirectly by the aggregators.",
-      "tags": ["official", "summit"]
+      "tags": [
+        "official",
+        "summit"
+      ]
     },
     {
       "id": "hansen",
@@ -369,7 +444,2029 @@
       "titleMin": 20,
       "enabled": false,
       "note": "Site did not respond during setup. Covered indirectly by the aggregators.",
-      "tags": ["official", "fellowship"]
+      "tags": [
+        "official",
+        "fellowship"
+      ]
+    },
+    {
+      "id": "eurodesk-pl-rss",
+      "name": "Eurodesk Polska · all news",
+      "type": "rss",
+      "url": "https://www.eurodesk.pl/rss/all",
+      "homepage": "https://www.eurodesk.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "mojestypendium-konkursy",
+      "name": "MojeStypendium · contests feed",
+      "type": "rss",
+      "url": "https://www.mojestypendium.pl/feed/?post_type=konkurs",
+      "homepage": "https://www.mojestypendium.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "mojestypendium-konkursy-p2",
+      "name": "MojeStypendium · contests feed, page 2",
+      "type": "rss",
+      "url": "https://www.mojestypendium.pl/feed/?post_type=konkurs&paged=2",
+      "homepage": "https://www.mojestypendium.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "mojestypendium-zagraniczne",
+      "name": "MojeStypendium · scholarships abroad feed",
+      "type": "rss",
+      "url": "https://www.mojestypendium.pl/feed/?post_type=stypendium_zagr",
+      "homepage": "https://www.mojestypendium.pl",
+      "enabled": true,
+      "audience": "university",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "mojestypendium-artykuly",
+      "name": "MojeStypendium · round-up articles",
+      "type": "rss",
+      "url": "https://www.mojestypendium.pl/feed/",
+      "homepage": "https://www.mojestypendium.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ko-szczecin-konkursy",
+      "name": "Kuratorium Szczecin · themed contests and olympiads",
+      "type": "html",
+      "url": "https://www.gov.pl/web/kuratorium-oswiaty-w-szczecinie/konkursy-tematyczne-turnieje-i-olimpiady",
+      "homepage": "https://www.gov.pl",
+      "linkPattern": "gov\\.pl/web/kuratorium-oswiaty-w-szczecinie/(?=[^/]*(konkurs|olimpiad|turniej|stypend|zaproszen|edycj|etap|wynik|zglosz))(?!konkursy-(przedmiotowe|tematyczne))[a-z0-9-]{15,}$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ko-lodz-konkursy",
+      "name": "Kuratorium Łódź · other contests and projects",
+      "type": "rss",
+      "url": "https://www.kuratorium.lodz.pl/kategoria/konkursy-pozostale-i-projekty/feed/",
+      "homepage": "https://www.kuratorium.lodz.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ko-warszawa-konkursy",
+      "name": "Kuratorium Warszawa · other contests and tournaments",
+      "type": "html",
+      "url": "https://www.kuratorium.waw.pl/pl/rodzice-i-uczniowie/konkursy-i-olimpiady/inne-konkursy-turnieje",
+      "homepage": "https://www.kuratorium.waw.pl",
+      "linkPattern": "inne-konkursy-turnieje/[0-9]+,",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "titleMax": 900
+    },
+    {
+      "id": "ko-gdansk-konkursy",
+      "name": "Kuratorium Gdańsk · contests, olympiads, tournaments",
+      "type": "rss",
+      "url": "https://www.kuratorium.gda.pl/category/rodziceuczniowie/konkursyolimpiady-turnieje/feed/",
+      "homepage": "https://www.kuratorium.gda.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ko-katowice-konkursy",
+      "name": "Kuratorium Katowice · contests, olympiads, tournaments",
+      "type": "rss",
+      "url": "https://kuratorium.katowice.pl/index.php/category/szkoly-i-organy-prowadzace/konkursy-olimpiady-turnieje/feed/",
+      "homepage": "https://kuratorium.katowice.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ko-gorzow-konkursy",
+      "name": "Kuratorium Gorzów · olympiads, tournaments and other contests",
+      "type": "rss",
+      "url": "https://ko-gorzow.edu.pl/category/rodzice-i-uczniowie/konkursy-olimpiady-i-turnieje/olimpiady-turnieje-i-inne-konkursy/feed/",
+      "homepage": "https://ko-gorzow.edu.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ko-olsztyn-konkursy",
+      "name": "Kuratorium Olsztyn · contests for schools",
+      "type": "rss",
+      "url": "https://www.ko.olsztyn.pl/category/konkursy-dla-szkol/feed/",
+      "homepage": "https://www.ko.olsztyn.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ko-bialystok-konkursy",
+      "name": "Kuratorium Białystok · other contests",
+      "type": "rss",
+      "url": "https://kuratorium.bialystok.pl/category/rodzice-i-uczniowie/konkursy-olimpiady-turnieje/pozostale-konkursy/feed",
+      "homepage": "https://kuratorium.bialystok.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ko-wroclaw",
+      "name": "Kuratorium Wrocław · news",
+      "type": "rss",
+      "url": "https://www.kuratorium.wroclaw.pl/feed/",
+      "homepage": "https://www.kuratorium.wroclaw.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "gnews-pss-uwc",
+      "name": "Google News · Polish Scholarship Scheme and UWC",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=(%22Polish%20Scholarship%20Scheme%22%20OR%20%22Szko%C5%82y%20Zjednoczonego%20%C5%9Awiata%22%20OR%20%22United%20World%20Colleges%22%20OR%20%22stypendium%20do%20szko%C5%82y%22)%20when%3A60d&hl=pl&gl=PL&ceid=PL:pl",
+      "homepage": "https://news.google.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "gnews-konkurs-ponadpodstawowe",
+      "name": "Google News · contests for secondary schools",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22szk%C3%B3%C5%82%20ponadpodstawowych%22%20konkurs%20when%3A14d&hl=pl&gl=PL&ceid=PL:pl",
+      "homepage": "https://news.google.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "gnews-olimpiada",
+      "name": "Google News · olympiads for secondary schools",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=intitle%3Aolimpiada%20%22szk%C3%B3%C5%82%20ponadpodstawowych%22%20when%3A30d&hl=pl&gl=PL&ceid=PL:pl",
+      "homepage": "https://news.google.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "gnews-hackathon",
+      "name": "Google News · youth hackathons",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=hackathon%20m%C5%82odzie%C5%BC%20when%3A30d&hl=pl&gl=PL&ceid=PL:pl",
+      "homepage": "https://news.google.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "gnews-licealisci",
+      "name": "Google News · licealistów in title",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=intitle%3Alicealist%C3%B3w%20when%3A21d&hl=pl&gl=PL&ceid=PL:pl",
+      "homepage": "https://news.google.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "urania-konkursy",
+      "name": "Urania - contests tag",
+      "type": "html",
+      "url": "https://www.urania.edu.pl/tagi/konkursy",
+      "homepage": "https://www.urania.edu.pl",
+      "linkPattern": "urania\\.edu\\.pl/wiadomosci/(?!6-2026)",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "esero-kopernik",
+      "name": "ESERO Polska (Copernicus Science Centre)",
+      "type": "rss",
+      "url": "https://esero.kopernik.org.pl/feed/",
+      "homepage": "https://esero.kopernik.org.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "fizyczne-sciezki",
+      "name": "Fizyczne Ścieżki (NCBJ and IF PAN physics contest)",
+      "type": "rss",
+      "url": "https://fizycznesciezki.pl/feed/",
+      "homepage": "https://fizycznesciezki.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "olimpiada-przedsiebiorczosci",
+      "name": "Olimpiada Przedsiębiorczości - Biznes i Zarządzanie",
+      "type": "html",
+      "url": "https://www.olimpiada.edu.pl/aktualnosci",
+      "homepage": "https://www.olimpiada.edu.pl",
+      "linkPattern": "olimpiada\\.edu\\.pl/aktualnosci/index/id/[0-9]+",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "men-terminy-olimpiad",
+      "name": "Ministry of Education - olympiad timetable 2026/27",
+      "type": "html",
+      "url": "https://www.gov.pl/web/edukacja/terminy-olimpiad-w-roku-szkolnym-20262027",
+      "homepage": "https://www.gov.pl",
+      "linkPattern": "gov\\.pl/attachment/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "warszawa-edukacja",
+      "name": "Warsaw Education Office",
+      "type": "html",
+      "url": "https://edukacja.um.warszawa.pl/",
+      "homepage": "https://edukacja.um.warszawa.pl",
+      "linkPattern": "edukacja\\.um\\.warszawa\\.pl/-/",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "czacki-konkursy",
+      "name": "LO Czackiego Warsaw - contests",
+      "type": "html",
+      "url": "https://www.czacki.edu.pl/kategoria/konkursy",
+      "homepage": "https://www.czacki.edu.pl",
+      "linkPattern": "czacki\\.edu\\.pl/news/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "fundusz-zdolni",
+      "name": "Krajowy Fundusz na rzecz Dzieci (ZDOLNI)",
+      "type": "rss",
+      "url": "https://fundusz.org/feed/",
+      "homepage": "https://fundusz.org",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "adamed-smartup",
+      "name": "ADAMED SmartUP",
+      "type": "rss",
+      "url": "https://adamedsmartup.pl/feed/",
+      "homepage": "https://adamedsmartup.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "educationusa-pl",
+      "name": "EducationUSA Poland",
+      "type": "rss",
+      "url": "https://educationusa.pl/feed/",
+      "homepage": "https://educationusa.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "cogito",
+      "name": "Cogito (magazine for liceum pupils)",
+      "type": "rss",
+      "url": "https://cogito.com.pl/feed/",
+      "homepage": "https://cogito.com.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "digital-university-fundacja",
+      "name": "Fundacja Digital University",
+      "type": "rss",
+      "url": "https://fundacja.digitaluniversity.pl/feed/",
+      "homepage": "https://fundacja.digitaluniversity.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "europarl-warsaw",
+      "name": "European Parliament Liaison Office in Warsaw",
+      "type": "html",
+      "url": "https://warsaw.europarl.europa.eu/pl/",
+      "homepage": "https://warsaw.europarl.europa.eu",
+      "linkPattern": "warsaw\\.europarl\\.europa\\.eu/pl/(news|dossiers/youth)",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "pnwm",
+      "name": "Polsko-Niemiecka Współpraca Młodzieży (PNWM)",
+      "type": "rss",
+      "url": "https://pnwm.org/feed/",
+      "homepage": "https://pnwm.org",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "pafw",
+      "name": "Polish-American Freedom Foundation",
+      "type": "rss",
+      "url": "https://pafw.pl/feed/",
+      "homepage": "https://pafw.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "schuman-foundation",
+      "name": "Fundacja Schumana",
+      "type": "rss",
+      "url": "https://schuman.pl/feed/",
+      "homepage": "https://schuman.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "konkursydladzieci-14plus",
+      "name": "KonkursyDlaDzieci - ages 14 and up",
+      "type": "html",
+      "url": "https://konkursydladzieci.eu/baza-konkursow/powyzej-14-lat/",
+      "homepage": "https://konkursydladzieci.eu",
+      "linkPattern": "konkursydladzieci\\.eu/zobacz/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "shchedrovitskiy-json",
+      "name": "Shchedrovitskiy catalogue of opportunities for ages 12-18 (JSON)",
+      "type": "json",
+      "url": "https://www.shchedrovitskiy.org/opportunities/data.json",
+      "homepage": "https://www.shchedrovitskiy.org",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "maxItems": 1000,
+      "map": {
+        "items": "items",
+        "title": "n",
+        "url": "u",
+        "where": {
+          "i": [
+            "yes",
+            "cond"
+          ],
+          "c": [
+            "free",
+            "aid"
+          ],
+          "t": [
+            "comp",
+            "camp",
+            "res",
+            "exch"
+          ],
+          "st": [
+            "open"
+          ]
+        },
+        "summary": [
+          "Cost: x.en.p",
+          "Format: x.en.f",
+          "Who: x.en.k",
+          "Deadline: x.en.d",
+          "Deadline date: dl.iso",
+          "x.en.desc"
+        ],
+        "edition": [
+          "st",
+          "dl.iso"
+        ]
+      },
+      "catalogue": true
+    },
+    {
+      "id": "borderless-exchange",
+      "name": "Borderless · exchanges",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?type=Exchange",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "tg-youthgrants",
+      "name": "Youth Grants · Telegram",
+      "type": "telegram",
+      "channel": "youthgrants",
+      "homepage": "https://t.me/youthgrants",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-edugrandsuz",
+      "name": "Edu Grands · Telegram",
+      "type": "telegram",
+      "channel": "edugrandsuz",
+      "homepage": "https://t.me/edugrandsuz",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-bolatedit",
+      "name": "The Education Edit by Bolat N · Telegram",
+      "type": "telegram",
+      "channel": "bolatedit",
+      "homepage": "https://t.me/bolatedit",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-mentoria",
+      "name": "Mentoria Opportunities · Telegram",
+      "type": "telegram",
+      "channel": "mentoria_organization",
+      "homepage": "https://t.me/mentoria_organization",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-caass",
+      "name": "CAASS · Telegram",
+      "type": "telegram",
+      "channel": "ca_association_ss",
+      "homepage": "https://t.me/ca_association_ss",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-pasha-harvard",
+      "name": "Pasha Harvard - US admissions · Telegram",
+      "type": "telegram",
+      "channel": "pasha_harvard",
+      "homepage": "https://t.me/pasha_harvard",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-jasa",
+      "name": "Jasa Opportunities · Telegram",
+      "type": "telegram",
+      "channel": "jasa_project",
+      "homepage": "https://t.me/jasa_project",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-studyon",
+      "name": "STUDY.ON · Telegram",
+      "type": "telegram",
+      "channel": "StudyOn_Agency",
+      "homepage": "https://t.me/StudyOn_Agency",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-dreamhigh",
+      "name": "Dream High · Telegram",
+      "type": "telegram",
+      "channel": "kukukakaaa",
+      "homepage": "https://t.me/kukukakaaa",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-nextstepuni",
+      "name": "Next Step Uni · Telegram",
+      "type": "telegram",
+      "channel": "nextstepuni",
+      "homepage": "https://t.me/nextstepuni",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-myextra",
+      "name": "My Extra · Telegram",
+      "type": "telegram",
+      "channel": "myextrakz",
+      "homepage": "https://t.me/myextrakz",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-shineyourcv",
+      "name": "Shine Your CV · Telegram",
+      "type": "telegram",
+      "channel": "shineyourcv",
+      "homepage": "https://t.me/shineyourcv",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-thinkstepp",
+      "name": "ThinkStep Humanities · Telegram",
+      "type": "telegram",
+      "channel": "thinkstepp",
+      "homepage": "https://t.me/thinkstepp",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-youthbridge",
+      "name": "Youth Bridge · Telegram",
+      "type": "telegram",
+      "channel": "YouthBridge_byAWSD",
+      "homepage": "https://t.me/YouthBridge_byAWSD",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-tviyspace",
+      "name": "Tviy Kosmos Mozhlyvostei · Telegram",
+      "type": "telegram",
+      "channel": "tviyspace",
+      "homepage": "https://t.me/tviyspace",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-grantgo",
+      "name": "GrantGO · Telegram",
+      "type": "telegram",
+      "channel": "GrantGoUz",
+      "homepage": "https://t.me/GrantGoUz",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-opportunitiesalarm",
+      "name": "Vozmozhnosti dlya shkolnikov · Telegram",
+      "type": "telegram",
+      "channel": "opportunitiesalarm",
+      "homepage": "https://t.me/opportunitiesalarm",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-zula",
+      "name": "Opportunities with Zula · Telegram",
+      "type": "telegram",
+      "channel": "opportunities_zula",
+      "homepage": "https://t.me/opportunities_zula",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-fri-borderless",
+      "name": "Borderless main channel · Telegram",
+      "type": "telegram",
+      "channel": "borderless_community",
+      "homepage": "https://t.me/borderless_community",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "ig-stypendia-pss",
+      "name": "Polish Scholarship Scheme · Instagram",
+      "type": "instagram",
+      "handle": "stypendia_pss",
+      "url": "https://www.instagram.com/stypendia_pss/",
+      "homepage": "https://www.instagram.com/stypendia_pss/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-uwcpoland",
+      "name": "UWC Poland · Instagram",
+      "type": "instagram",
+      "handle": "uwcpoland",
+      "url": "https://www.instagram.com/uwcpoland/",
+      "homepage": "https://www.instagram.com/uwcpoland/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-horyzonty",
+      "name": "Stypendium Horyzonty · Instagram",
+      "type": "instagram",
+      "handle": "stypendium.horyzonty",
+      "url": "https://www.instagram.com/stypendium.horyzonty/",
+      "homepage": "https://www.instagram.com/stypendium.horyzonty/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-adamed-smartup",
+      "name": "ADAMED SmartUP · Instagram",
+      "type": "instagram",
+      "handle": "adamed_smartup",
+      "url": "https://www.instagram.com/adamed_smartup/",
+      "homepage": "https://www.instagram.com/adamed_smartup/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-fundusz-zdolni",
+      "name": "Fundusz ZDOLNI · Krajowy Fundusz na rzecz Dzieci · Instagram",
+      "type": "instagram",
+      "handle": "fundusz_zdolni",
+      "url": "https://www.instagram.com/fundusz_zdolni/",
+      "homepage": "https://www.instagram.com/fundusz_zdolni/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-zwolnieni-z-teorii",
+      "name": "Zwolnieni z Teorii · Instagram",
+      "type": "instagram",
+      "handle": "zwolnieni_z_teorii",
+      "url": "https://www.instagram.com/zwolnieni_z_teorii/",
+      "homepage": "https://www.instagram.com/zwolnieni_z_teorii/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-explory",
+      "name": "E(x)plory · Instagram",
+      "type": "instagram",
+      "handle": "explory_open_mind",
+      "url": "https://www.instagram.com/explory_open_mind/",
+      "homepage": "https://www.instagram.com/explory_open_mind/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-mojestypendium",
+      "name": "MojeStypendium · Instagram",
+      "type": "instagram",
+      "handle": "mojestypendium",
+      "url": "https://www.instagram.com/mojestypendium/",
+      "homepage": "https://www.instagram.com/mojestypendium/",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-eurodesk-polska",
+      "name": "Eurodesk Polska · Instagram",
+      "type": "instagram",
+      "handle": "eurodesk_polska",
+      "url": "https://www.instagram.com/eurodesk_polska/",
+      "homepage": "https://www.instagram.com/eurodesk_polska/",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-eyppoland",
+      "name": "European Youth Parliament Poland · Instagram",
+      "type": "instagram",
+      "handle": "eyppoland",
+      "url": "https://www.instagram.com/eyppoland/",
+      "homepage": "https://www.instagram.com/eyppoland/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-snowday",
+      "name": "Snowday · Instagram",
+      "type": "instagram",
+      "handle": "snowday_edu",
+      "url": "https://www.instagram.com/snowday_edu/",
+      "homepage": "https://www.instagram.com/snowday_edu/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-borderless",
+      "name": "Borderless · Instagram",
+      "type": "instagram",
+      "handle": "borderless.so",
+      "url": "https://www.instagram.com/borderless.so/",
+      "homepage": "https://www.instagram.com/borderless.so/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-sciencefair",
+      "name": "ScienceFair.io · Instagram",
+      "type": "instagram",
+      "handle": "sciencefair.io",
+      "url": "https://www.instagram.com/sciencefair.io/",
+      "homepage": "https://www.instagram.com/sciencefair.io/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-studentcompetitions",
+      "name": "Student Competitions · Instagram",
+      "type": "instagram",
+      "handle": "studentcompetitions",
+      "url": "https://www.instagram.com/studentcompetitions/",
+      "homepage": "https://www.instagram.com/studentcompetitions/",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-myextra",
+      "name": "My Extra · Instagram",
+      "type": "instagram",
+      "handle": "myextra.kz",
+      "url": "https://www.instagram.com/myextra.kz/",
+      "homepage": "https://www.instagram.com/myextra.kz/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-caass",
+      "name": "CAASS · Instagram",
+      "type": "instagram",
+      "handle": "caass.official",
+      "url": "https://www.instagram.com/caass.official/",
+      "homepage": "https://www.instagram.com/caass.official/",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-yaleygs",
+      "name": "Yale Young Global Scholars · Instagram",
+      "type": "instagram",
+      "handle": "yaleygs",
+      "url": "https://www.instagram.com/yaleygs/",
+      "homepage": "https://www.instagram.com/yaleygs/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-theearthprize",
+      "name": "The Earth Prize · Instagram",
+      "type": "instagram",
+      "handle": "theearthprize",
+      "url": "https://www.instagram.com/theearthprize/",
+      "homepage": "https://www.instagram.com/theearthprize/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-blueocean",
+      "name": "Blue Ocean Student Entrepreneur Competition · Instagram",
+      "type": "instagram",
+      "handle": "blueoceancompetition",
+      "url": "https://www.instagram.com/blueoceancompetition/",
+      "homepage": "https://www.instagram.com/blueoceancompetition/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-johnlocke",
+      "name": "John Locke Institute · Instagram",
+      "type": "instagram",
+      "handle": "johnlockeinstitute",
+      "url": "https://www.instagram.com/johnlockeinstitute/",
+      "homepage": "https://www.instagram.com/johnlockeinstitute/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-teensinai",
+      "name": "Teens in AI · Instagram",
+      "type": "instagram",
+      "handle": "teensinai",
+      "url": "https://www.instagram.com/teensinai/",
+      "homepage": "https://www.instagram.com/teensinai/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-rise",
+      "name": "Rise for the World · Instagram",
+      "type": "instagram",
+      "handle": "risefortheworld",
+      "url": "https://www.instagram.com/risefortheworld/",
+      "homepage": "https://www.instagram.com/risefortheworld/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-opholympiad",
+      "name": "Online Physics Olympiad · Instagram",
+      "type": "instagram",
+      "handle": "opholympiad",
+      "url": "https://www.instagram.com/opholympiad/",
+      "homepage": "https://www.instagram.com/opholympiad/",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-youthexchanges",
+      "name": "Erasmus Youth Exchanges · Instagram",
+      "type": "instagram",
+      "handle": "youthexchanges",
+      "url": "https://www.instagram.com/youthexchanges/",
+      "homepage": "https://www.instagram.com/youthexchanges/",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "ig-opportunitiesforyouth",
+      "name": "Opportunities For Youth · Instagram",
+      "type": "instagram",
+      "handle": "opportunitiesforyouth",
+      "url": "https://www.instagram.com/opportunitiesforyouth/",
+      "homepage": "https://www.instagram.com/opportunitiesforyouth/",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "instagram"
+      ]
+    },
+    {
+      "id": "hackclub-programs",
+      "name": "Hack Club programs feed",
+      "type": "rss",
+      "url": "https://hackclub.com/api/v1/events/rss",
+      "homepage": "https://hackclub.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "hackclub-events-json",
+      "name": "Hack Club programs API",
+      "type": "json",
+      "url": "https://hackclub.com/api/v1/events",
+      "homepage": "https://hackclub.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "maxItems": 80,
+      "quietOk": true,
+      "map": {
+        "items": "data",
+        "title": "name",
+        "url": "url",
+        "where": {
+          "status": [
+            "upcoming",
+            "ongoing"
+          ],
+          "format": [
+            "in-person",
+            "both"
+          ]
+        },
+        "summary": [
+          "description",
+          "Where: inPerson.location",
+          "Starts: startDate",
+          "Requirements: requirements"
+        ],
+        "date": "announcedAt"
+      }
+    },
+    {
+      "id": "hackclub-hackathons",
+      "name": "Hack Club high-school hackathons list",
+      "type": "json",
+      "url": "https://hackathons.hackclub.com/api/events/upcoming/",
+      "homepage": "https://hackathons.hackclub.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true,
+      "map": {
+        "title": "name",
+        "url": "website",
+        "where": {
+          "country": [
+            "Poland",
+            "Germany",
+            "Czechia",
+            "Czech Republic",
+            "Austria",
+            "France",
+            "Spain",
+            "Italy",
+            "United Kingdom",
+            "Sweden",
+            "Netherlands",
+            "Lithuania",
+            "Latvia",
+            "Estonia",
+            "Ukraine",
+            "Slovakia",
+            "Hungary",
+            "Switzerland",
+            "Belgium",
+            "Denmark",
+            "Finland",
+            "Norway",
+            "Portugal",
+            "Ireland",
+            "Romania",
+            "Greece"
+          ]
+        },
+        "summary": [
+          "Hackathon for high-school students in: city",
+          "country",
+          "Starts: start"
+        ],
+        "date": "createdAt"
+      }
+    },
+    {
+      "id": "devpost-highschool",
+      "name": "Devpost hackathons matching 'high school'",
+      "type": "json",
+      "url": "https://devpost.com/api/hackathons?status[]=upcoming&status[]=open&search=high%20school",
+      "homepage": "https://devpost.com",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "map": {
+        "items": "hackathons",
+        "title": "title",
+        "url": "url",
+        "summary": [
+          "Where: displayed_location.location",
+          "Submissions: submission_period_dates",
+          "Themes: themes",
+          "Prizes: prize_amount",
+          "Organiser: organization_name"
+        ],
+        "edition": [
+          "submission_period_dates"
+        ]
+      }
+    },
+    {
+      "id": "opportunity-board-md",
+      "name": "The Opportunity Board · new listings file",
+      "type": "markdown",
+      "url": "https://raw.githubusercontent.com/dylanshackle809-dot/theopportunityboard/HEAD/new-opportunities.md",
+      "homepage": "https://raw.githubusercontent.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "maxItems": 500,
+      "catalogue": true
+    },
+    {
+      "id": "studentcompetitions",
+      "name": "Student Competitions",
+      "type": "html",
+      "url": "https://studentcompetitions.com/competitions",
+      "homepage": "https://studentcompetitions.com",
+      "linkPattern": "studentcompetitions\\.com/competitions/(?!category)[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "titleMin": 10,
+      "catalogue": true
+    },
+    {
+      "id": "hackathonhub-eu",
+      "name": "HackathonHub Europe",
+      "type": "html",
+      "url": "https://hackathonhub.eu/events",
+      "homepage": "https://hackathonhub.eu",
+      "linkPattern": "hackathonhub\\.eu/events/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "titleMin": 8,
+      "maxItems": 100,
+      "quietOk": true,
+      "requiredKeyword": "poland|warsaw|krak|wroc|teen|high.?school|pupil|\\bschool"
+    },
+    {
+      "id": "aisafety-training-teen",
+      "name": "AISafety.com training list, teen filter",
+      "type": "html",
+      "url": "https://www.aisafety.com/training",
+      "homepage": "https://www.aisafety.com",
+      "linkPattern": "utm_campaign=training",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "titleMin": 8,
+      "maxItems": 200,
+      "quietOk": true,
+      "requiredKeyword": "rationality|non-?trivial|high.?school|teen|under.?18"
+    },
+    {
+      "id": "luma-warsaw",
+      "name": "Luma · Warsaw hackathons",
+      "type": "json",
+      "url": "https://api2.luma.com/discover/get-paginated-events?discover_place_api_id=discplace-PTcuEQVHuySJe8N&pagination_limit=50",
+      "homepage": "https://api2.luma.com",
+      "enabled": true,
+      "audience": "startup",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true,
+      "requiredKeyword": "hackat|hackaton|challenge|competition|konkurs|fellowship",
+      "map": {
+        "items": "entries",
+        "title": "event.name",
+        "url": "event.url",
+        "urlPrefix": "https://luma.com/",
+        "summary": [
+          "Event in: event.geo_address_info.city",
+          "Starts: event.start_at"
+        ],
+        "date": "event.nothing"
+      }
+    },
+    {
+      "id": "borderless-free-open-1",
+      "name": "Borderless · free and open now (page 1)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?free=yes&status=open&sort=due",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-free-open-2",
+      "name": "Borderless · free and open now (page 2)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?free=yes&status=open&sort=due&page=2",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-competitions-open-1",
+      "name": "Borderless · open competitions (page 1)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=Competition&sort=due",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-competitions-open-2",
+      "name": "Borderless · open competitions (page 2)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=Competition&sort=due&page=2",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-competitions-open-3",
+      "name": "Borderless · open competitions (page 3)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=Competition&sort=due&page=3",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-olympiads-open",
+      "name": "Borderless · open olympiads",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=Olympiad",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-essays-open",
+      "name": "Borderless · open essay contests",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=EssayContest&sort=due",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-summer-open-1",
+      "name": "Borderless · open summer programs (page 1)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=SummerProgram&sort=due",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-summer-open-2",
+      "name": "Borderless · open summer programs (page 2)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=SummerProgram&sort=due&page=2",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-summer-open-3",
+      "name": "Borderless · open summer programs (page 3)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=SummerProgram&sort=due&page=3",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-summer-open-4",
+      "name": "Borderless · open summer programs (page 4)",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=SummerProgram&sort=due&page=4",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-research-open",
+      "name": "Borderless · open research programs",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?status=open&type=Research&sort=due",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "borderless-free-in-person",
+      "name": "Borderless · free in-person programs, any status",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?free=yes&format=InPerson",
+      "homepage": "https://borderless.so",
+      "linkPattern": "/extracurricular-programs/[a-z0-9-]+/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "ofy-under-18",
+      "name": "Opportunities For Youth · posts mentioning under 18",
+      "type": "rss",
+      "url": "https://opportunitiesforyouth.org/?s=%22under+18%22&feed=rss2",
+      "homepage": "https://opportunitiesforyouth.org",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "ofy-high-school",
+      "name": "Opportunities For Youth · posts mentioning high school students",
+      "type": "rss",
+      "url": "https://opportunitiesforyouth.org/?s=%22high+school+students%22&feed=rss2",
+      "homepage": "https://opportunitiesforyouth.org",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "opportunitiesradar-high-school",
+      "name": "Opportunities Radar · posts mentioning high school students",
+      "type": "rss",
+      "url": "https://opportunitiesradar.com/?s=%22high+school+students%22&feed=rss2",
+      "homepage": "https://opportunitiesradar.com",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "opportunitydesk-contests",
+      "name": "Opportunity Desk · contests category",
+      "type": "rss",
+      "url": "https://opportunitydesk.org/category/contests/feed/",
+      "homepage": "https://opportunitydesk.org",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "open-doors-substack",
+      "name": "Open Doors (Galina Fed, Substack)",
+      "type": "rss",
+      "url": "https://galinafed.substack.com/feed",
+      "homepage": "https://galinafed.substack.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "green-schools-alliance",
+      "name": "Green Schools Alliance · student opportunities",
+      "type": "html",
+      "url": "https://www.greenschoolsalliance.org/student-opportunities",
+      "homepage": "https://www.greenschoolsalliance.org",
+      "linkPattern": "^https?://(?!www\\.(greenschools|instagram|facebook))",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "titleMin": 12,
+      "catalogue": true
+    },
+    {
+      "id": "kuratorium-opole",
+      "name": "Kuratorium Opole · upper-secondary search feed",
+      "type": "rss",
+      "url": "https://www.kuratorium.opole.pl/?s=ponadpodstawowych&feed=rss2",
+      "homepage": "https://www.kuratorium.opole.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "kuratorium-poznan",
+      "name": "Kuratorium Poznań · upper-secondary search feed",
+      "type": "rss",
+      "url": "https://ko.poznan.pl/?s=ponadpodstawowych&feed=rss2",
+      "homepage": "https://ko.poznan.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "kuratorium-krakow",
+      "name": "Kuratorium Kraków · contest search feed",
+      "type": "rss",
+      "url": "https://kuratorium.krakow.pl/?s=konkurs&feed=rss2",
+      "homepage": "https://kuratorium.krakow.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "kuratorium-kielce",
+      "name": "Kuratorium Kielce · contest search feed",
+      "type": "rss",
+      "url": "https://kuratorium.kielce.pl/?s=konkurs&feed=rss2",
+      "homepage": "https://kuratorium.kielce.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "eu-learning-corner",
+      "name": "EU Learning Corner · news and competitions",
+      "type": "html",
+      "url": "https://learning-corner.learning.europa.eu/news-and-competitions_en",
+      "homepage": "https://learning-corner.learning.europa.eu",
+      "linkPattern": "/news-and-competitions/[a-z0-9-]+-20\\d\\d-\\d\\d-\\d\\d_en$",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "frse-news",
+      "name": "FRSE (Polish Erasmus+ agency) · filtered news",
+      "type": "html",
+      "url": "https://www.frse.org.pl/aktualnosci",
+      "homepage": "https://www.frse.org.pl",
+      "linkPattern": "frse\\.org\\.pl/aktualnosci/[a-z0-9-]*(konkurs|nabor|mlodzie|wymian|stypend|rekrut|zglos|uczni|discover)[a-z0-9-]*$",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "polsa-contests",
+      "name": "Polish Space Agency (POLSA), contest search feed",
+      "type": "rss",
+      "url": "https://polsa.gov.pl/?s=konkurs&feed=rss2",
+      "homepage": "https://polsa.gov.pl",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "collegium-invisibile",
+      "name": "Collegium Invisibile · news (Wioska Olimpijska camp)",
+      "type": "html",
+      "url": "https://www.ci.edu.pl/aktualnosci",
+      "homepage": "https://www.ci.edu.pl",
+      "linkPattern": "ci\\.edu\\.pl/aktualnosci/(?!page)[a-z0-9-]+/?$",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "titleMax": 600,
+      "quietOk": true
+    },
+    {
+      "id": "diamentowy-indeks-agh",
+      "name": "Olimpiada o Diamentowy Indeks AGH",
+      "type": "rss",
+      "url": "https://www.diament.agh.edu.pl/feed/",
+      "homepage": "https://www.diament.agh.edu.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "olimpiada-ai",
+      "name": "Olimpiada Sztucznej Inteligencji",
+      "type": "html",
+      "url": "https://www.oai.edu.pl/",
+      "homepage": "https://www.oai.edu.pl",
+      "linkPattern": "forms\\.gle|iaio-official\\.org/$|ioai-official\\.org/$|euroai-official\\.org",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "titleMin": 10,
+      "quietOk": true
+    },
+    {
+      "id": "olimpiada-informatyczna",
+      "name": "Olimpiada Informatyczna",
+      "type": "rss",
+      "url": "https://www.oi.edu.pl/feed/",
+      "homepage": "https://www.oi.edu.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "olimpiada-filozoficzna",
+      "name": "Olimpiada Filozoficzna (Polish Philosophical Society)",
+      "type": "rss",
+      "url": "https://ptfilozofia.pl/?s=olimpiada&feed=rss2",
+      "homepage": "https://ptfilozofia.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "olimpiada-chemiczna",
+      "name": "Olimpiada Chemiczna",
+      "type": "rss",
+      "url": "https://www.olchem.edu.pl/feed/",
+      "homepage": "https://www.olchem.edu.pl",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "krzyzowa-recruitment",
+      "name": "Krzyżowa Foundation · recruitment",
+      "type": "html",
+      "url": "https://www.krzyzowa.pl/pl/projekty/rekrutacje",
+      "homepage": "https://www.krzyzowa.pl",
+      "linkPattern": "/projekty/rekrutacje/\\d+-",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "titleMax": 600,
+      "quietOk": true
+    },
+    {
+      "id": "youthgrants-uz-sitemap",
+      "name": "YouthGrants.uz catalogue (sitemap)",
+      "type": "sitemap",
+      "url": "https://youthgrants.uz/sitemap.xml",
+      "homepage": "https://youthgrants.uz",
+      "linkPattern": "youthgrants\\.uz/grants/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "maxItems": 150,
+      "catalogue": true
+    },
+    {
+      "id": "tg-airiseproject",
+      "name": "AIRISE · Telegram",
+      "type": "telegram",
+      "channel": "airiseproject",
+      "homepage": "https://t.me/airiseproject",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-scholars-compass",
+      "name": "Scholars' Compass · Telegram",
+      "type": "telegram",
+      "channel": "scholars_compass",
+      "homepage": "https://t.me/scholars_compass",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-self-construction1",
+      "name": "Career guidance / internships / courses · Telegram",
+      "type": "telegram",
+      "channel": "self_construction1",
+      "homepage": "https://t.me/self_construction1",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-harmonyschool-cc",
+      "name": "Harmony School college counselling · Telegram",
+      "type": "telegram",
+      "channel": "harmonyschool_cc",
+      "homepage": "https://t.me/harmonyschool_cc",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-nextyou",
+      "name": "NextYou · Telegram",
+      "type": "telegram",
+      "channel": "nextyouchannel",
+      "homepage": "https://t.me/nextyouchannel",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-uvoice",
+      "name": "U.VOICE25 Opportunities · Telegram",
+      "type": "telegram",
+      "channel": "uvoiceopportunities",
+      "homepage": "https://t.me/uvoiceopportunities",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-risccd",
+      "name": "Riviera School college counselling · Telegram",
+      "type": "telegram",
+      "channel": "risccd",
+      "homepage": "https://t.me/risccd",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-vklchs",
+      "name": "10:11 Vkliuchaisia (teen opportunities, Ukraine) · Telegram",
+      "type": "telegram",
+      "channel": "vklchs",
+      "homepage": "https://t.me/vklchs",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-mozhlyvosti-school",
+      "name": "MOZHLYVOSTI, school hashtag only · Telegram",
+      "type": "telegram",
+      "channel": "mozhlyvosti?q=%23%D1%88%D0%BA%D0%BE%D0%BB%D1%8F%D1%80%D1%96",
+      "homepage": "https://t.me/mozhlyvosti",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-school-grants",
+      "name": "Grants and contests for school students · Telegram",
+      "type": "telegram",
+      "channel": "school_grants",
+      "homepage": "https://t.me/school_grants",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "eurodesk-opportunity-finder",
+      "name": "Eurodesk Opportunity Finder",
+      "type": "rss",
+      "url": "https://programmes.eurodesk.eu/rss",
+      "homepage": "https://programmes.eurodesk.eu",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "maxItems": 400
+    },
+    {
+      "id": "eurodesk-pl-granty",
+      "name": "Eurodesk Polska · Granty",
+      "type": "html",
+      "url": "https://www.eurodesk.pl/granty",
+      "homepage": "https://www.eurodesk.pl",
+      "linkPattern": "eurodesk\\.pl/granty/(?!c/|organizator/)[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "european-youth-portal-news",
+      "name": "European Youth Portal · news (sitemap)",
+      "type": "sitemap",
+      "url": "https://youth.europa.eu/news/sitemap.xml",
+      "homepage": "https://youth.europa.eu",
+      "linkPattern": "youth\\.europa\\.eu/news/[a-z0-9-]+_en$",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "leticia-study-abroad",
+      "name": "Studying Abroad News (Substack, Brazil)",
+      "type": "rss",
+      "url": "https://leticiazonnerlusa.substack.com/feed",
+      "homepage": "https://leticiazonnerlusa.substack.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
+    },
+    {
+      "id": "gnews-pl-konkursy",
+      "name": "Google News PL · contests, olympiads and scholarships for secondary schools",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=(olimpiada+OR+konkurs+OR+stypendium)+%22szk%C3%B3%C5%82+ponadpodstawowych%22+when:30d&hl=pl&gl=PL&ceid=PL:pl",
+      "homepage": "https://news.google.com",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "gnews-essay",
+      "name": "Google News · essay contests 2027",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=intitle%3A%22essay%20competition%22%20OR%20intitle%3A%22essay%20contest%22%202027%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+      "homepage": "https://news.google.com",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "radar"
+      ],
+      "quietOk": true
+    },
+    {
+      "id": "eduavenues-competitions",
+      "name": "EduAvenues · competitions for high-school students",
+      "type": "html",
+      "url": "https://www.eduavenues.com/student-opportunities/competitions-for-high-school-students",
+      "homepage": "https://www.eduavenues.com",
+      "linkPattern": "eduavenues\\.com/student-opportunities/[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "pathfind-competitions",
+      "name": "Pathfind · competitions",
+      "type": "html",
+      "url": "https://www.getpathfind.com/competitions",
+      "homepage": "https://www.getpathfind.com",
+      "linkPattern": "getpathfind\\.com/opportunities/(?!ocw-|berklee)[a-z0-9-]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ],
+      "catalogue": true
+    },
+    {
+      "id": "tg-grandzoneuz",
+      "name": "Grand Zone · Telegram",
+      "type": "telegram",
+      "channel": "grandzoneuz",
+      "homepage": "https://t.me/grandzoneuz",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-muqaddas-counseling",
+      "name": "Muqaddas Sirojiddinovna, University Counselor · Telegram",
+      "type": "telegram",
+      "channel": "muqaddas_counseling",
+      "homepage": "https://t.me/muqaddas_counseling",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-econ-for-teens",
+      "name": "E.C.O.N for TEENS · Telegram",
+      "type": "telegram",
+      "channel": "econ_for_teens",
+      "homepage": "https://t.me/econ_for_teens",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "tg-creative-asia-school",
+      "name": "Creative Asia, posts mentioning school students · Telegram",
+      "type": "telegram",
+      "channel": "we_project?q=%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA",
+      "homepage": "https://t.me/we_project",
+      "enabled": true,
+      "audience": "mixed",
+      "tags": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "html-borderless-ecs",
+      "name": "Borderless extracurricular programs database",
+      "type": "html",
+      "url": "https://borderless.so/extracurricular-programs?page=1",
+      "homepage": "https://borderless.so",
+      "linkPattern": "^https://borderless\\.so/extracurricular-programs/[^/?#]+/[^/?#]+$",
+      "enabled": true,
+      "audience": "high-school",
+      "tags": [
+        "radar"
+      ]
     }
   ]
 }

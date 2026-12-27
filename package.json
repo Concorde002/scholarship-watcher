@@ -17,6 +17,7 @@
     "preview:llm": "node src/index.js run --dry-run --no-save",
     "setup": "node src/index.js setup",
     "profile": "node src/index.js profile",
+    "ai-key": "node src/index.js ai-key",
     "instagram:login": "node src/index.js instagram-login",
     "instagram:status": "node src/index.js instagram-status",
     "dashboard": "node src/dashboard.js",
@@ -25,10 +26,13 @@
     "test-email": "node src/index.js test-email",
     "decide": "node src/index.js decide",
     "check-sources": "node src/index.js check-sources",
+    "sources:test": "node scripts/check-sources.mjs",
+    "catch-up": "node src/index.js catch-up",
     "schedule": "node src/index.js schedule",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "cheerio": "^1.1.2",
     "dotenv": "^17.2.3",
     "fast-xml-parser": "^5.3.1",

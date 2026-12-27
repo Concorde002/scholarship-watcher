@@ -10,3 +10,6 @@ cloud/.wrangler/
 
 # Personal profile: birth date and nationality. Never commit.
 config/profile.json
+
+# Your own application history. Never commit.
+config/applications.json

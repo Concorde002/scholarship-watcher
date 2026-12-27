@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -41,6 +41,34 @@ export function runDue({ time = '08:00', lastSentAt = null, now = new Date() } =
   const last = lastSentAt ? new Date(lastSentAt) : null;
   const due = !last || Number.isNaN(last.getTime()) || last < slot;
   return { due, slot, last };
+}
+
+/** Stop idle sleep while `pid` lives. Closing the lid still sleeps, so the email has to go out early too. */
+export function keepAwake(pid = process.pid, { platform = process.platform, run = spawn } = {}) {
+  if (platform !== 'darwin') return false;
+  const child = run('/usr/bin/caffeinate', ['-i', '-w', String(pid)], { stdio: 'ignore', detached: true });
+  child.on?.('error', () => {});
+  child.unref?.();
+  return true;
+}
+
+/**
+ * Last resort against a run that never ends: launchd starts no new one while it lives.
+ * Counts time awake, so a night asleep does not end a healthy run.
+ */
+export function startWatchdog(maxMs, onExpire, { tickMs = 10_000, clock = Date.now, every = setInterval } = {}) {
+  let last = clock();
+  let awake = 0;
+  const timer = every(() => {
+    const elapsed = clock() - last;
+    last += elapsed;
+    awake += Math.min(elapsed, 2 * tickMs);
+    if (awake < maxMs) return;
+    clearInterval(timer);
+    onExpire();
+  }, tickMs);
+  timer?.unref?.();
+  return () => clearInterval(timer);
 }
 
 function xmlEscape(value) {

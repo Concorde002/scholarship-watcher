@@ -13,6 +13,7 @@ import { ageProfile, describeAge, isConference } from './eligibility.js';
 import { dateKey, daysUntil, formatDate } from './util.js';
 import { loadProfile } from './profile.js';
 import { evaluateCatalog, loadCatalog, loadCatalogState } from './catalog.js';
+import { evaluateHistory, loadHistory } from './history.js';
 import { decide, loadDecisions, saveDecisions } from './decisions.js';
 import { preparePersonalDigest } from './personal-digest.js';
 
@@ -301,6 +302,7 @@ function buildForYou() {
     profile,
     accepted: Object.values(store.items),
     catalog,
+    history: evaluateHistory(loadHistory(), catalog, { now }),
     decisions: loadDecisions(),
     links: false,
     stats: { scanned: status?.counts?.unique, sourceCount: status?.sources?.filter((source) => source.state === 'live').length },

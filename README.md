@@ -2,12 +2,12 @@
 
 i built this so i stop refreshing twenty tabs every morning. it watches the usual scholarship portals, drops anything that wants a fee, and emails me a short list with deadlines and event dates. it runs locally; the only account it touches is a burner instagram.
 
-A local daily watcher for **fully funded** scholarships, fellowships, summer programs and youth summits, matched to **you**. It reads the portals that feed the big Instagram accounts, tracks a curated list of renowned pre-college programs (YYGS, RSI, PROMYS, CERN Beamline…), checks each one against your age, nationality, school year, in-person rule and budget, and emails you one list per day that you can act on: save, mark applied, hide for a week, or remove.
+A local daily watcher for summer programs, competitions, olympiads, scholarships and schools abroad, matched to **you**. It tracks a curated catalog of programs with the dates each one opens and closes, re-reads their official pages to see when they reopen, scans feeds, Telegram channels, search results and Polish portals for new ones, checks everything against your age, nationality, school year and budget, and emails you one list per day in date order, one plain sentence per row.
 
 The scraper runs on your own machine. The optional hosted site is a Cloudflare Pages app. No subscription, no analytics.
 
 ```text
-Scholarship Watcher · YYGS closes in 29 days · 3 new for you · 7 on your list · 8 Dec
+Scholarship Watcher · ESPR closes in 6 days · European Space Camp just opened · 3 new for you · 12 Jan
 ```
 
 ## For you: profile-based matching
@@ -44,39 +44,59 @@ Every opportunity then gets five checks, each **pass / fail / unknown** with a p
 | Format | Online-only programs are dropped when `formats` excludes `online`. |
 | Cost | `fully-funded`: free only. `aid-covers-full`: also renowned paid programs (tier ≤ `paidMinTier`) whose need-based aid can cover the whole cost. `any`: anything renowned. Application fees on renowned programs are shown, not hidden. |
 
-A failed check drops the item (the email counts what was filtered and why). Unknowns go to **Maybe** (max 5). Before an aggregator post is shown, the watcher re-reads its **full page** (`VERIFY_LIMIT`, default 25) so a fee or restriction below the fold still counts.
+A failed check drops the item (the email counts what was filtered and why). Unknowns go to **Maybe** (max 5). Before a post is shown, the watcher re-reads its **full page** (`VERIFY_LIMIT`, default 25) so a fee or restriction below the fold still counts.
+
+"No online programs" is about video-call courses. Competitions, olympiads and essay prizes you enter from home still count when they are free and there is a real prize or a name that carries weight.
 
 Without a profile the watcher keeps the original generic fully-funded digest.
 
-## Renowned programs catalog
+## The catalog, and how it notices a program reopened
 
-[`config/programs.json`](config/programs.json) lists ~70 selective, in-person pre-college programs, olympiad routes and fellowships, researched from official pages. Each entry has a tier (1 = flagship), cost and aid model, age/grade rules, typical cycle and the official URL.
+[`config/programs.json`](config/programs.json) lists programs, camps, competitions, olympiad routes, essay prizes and two-year schools abroad, researched from official pages. Each entry has a one-line summary (`tldr`), a tier (1 = flagship), cost and aid, age and grade rules, the official URL, and its **cycle**: when it opens, when it closes, whether those dates are official or estimated from past years, and what happened last time.
 
-- Every `CATALOG_CHECK_DAYS` (default 3) the watcher re-reads each official page for the current deadline and an open/closed signal. Offer-acceptance, tuition and decision dates are ignored.
-- **Too young this year?** It works out the first year you qualify and puts the program under **Plan ahead** (RSI, SSP…).
-- Aggregator posts about a catalog program are merged into the catalog card.
-- Add a program by appending an entry; `npm test` checks the file loads and ids are unique.
+Every night the watcher re-reads official pages:
 
-`npm run run -- --refresh-catalog` forces a re-check; `--no-catalog` skips it.
+- **How often:** daily when a window is about to open, should be open by now or is closing soon, and for anything you saved, started or want to try again. Every `CATALOG_CHECK_DAYS` (default 3) otherwise, weekly when it is far off.
+- **What it reads:** open, opening on a date, or closed, plus the deadline, in English and Polish. "There are no applications open", "will open on 1 January" and an "Apply now" button that never goes away are not mistaken for open.
+- **Second reader:** pages the patterns cannot settle go to the AI. Its answer only counts if the sentence it quotes and the date it gives are really on the page.
+- **Dates checked by hand win.** An official page also prints aid, interview and other rounds' dates. As long as it still shows the date in `programs.json`, that date stands, unless the page says it was extended. For a page that shows other dates until its round is near, `cycle.readFrom` says from which day to read it.
+- **When something changes:** a reopened program gets its own section at the top of the email and a place in the subject line. New deadlines and opening dates are listed in the yellow box.
+- **Too young this year?** It works out the first year you qualify and lists it under **When you are older**.
+- News about a catalog program (say, a Telegram post about YYGS) triggers a re-read of the official page the same night.
+
+`npm run run -- --refresh-catalog` forces a re-check; `--no-catalog` skips it. Add a program by appending an entry; `npm test` checks the file.
+
+## Your application history
+
+Copy [`config/applications.example.json`](config/applications.example.json) to `config/applications.json` (gitignored, never published) and list what you applied to:
+
+- `todo`: started, not sent. Stays at the top until you send it.
+- `waiting`: sent. Moves to **Sent** with its next step and is not offered again.
+- `no` / `missed` with `"again": true`: comes back under **Try again** with the date it reopens and what happened last time.
+- `won`: kept for the record.
 
 ## The daily email is a tracker
 
-The email is a running list, not a feed. Items stay until the deadline passes or you act on them.
+The email is a running list, not a feed, and every section is in date order.
 
 | Section | What is in it |
 | --- | --- |
-| Due soon | Deadlines in the next 14 days, saved items first |
-| New for you | First time you are seeing it, and you qualify |
-| Your list | Still open, still yours |
-| Coming up | You qualify; the next deadline is not out yet |
-| Plan ahead | Too young this cycle, or the cycle just closed |
+| Due soon | Deadlines in the next 14 days, and anything you started but have not sent |
+| Just opened | Applications opened in the last 5 days |
+| New for you | Open, and the first time you are seeing it |
+| Open now | Still open, soonest deadline first |
+| Try again | You applied or meant to; when it comes back |
+| Opening next | You qualify; in the order they open, month by month. A contest between two rounds is here too, with the month it should return ("around September 2027"), worked out from its last round |
+| When you are older | Too young for the coming edition |
 | Maybe | Nothing rules you out, but the page does not say enough |
-| Applied | What you applied to |
+| Sent | What you applied to, next step first |
+
+Gmail hides everything after about 102 KB, so the email trims its least urgent rows to fit and says how many are left. The dashboard always has all of them.
 
 Every card has four buttons:
 
-- **Save** pins it to the top with deadline reminders
-- **Applied** moves it to Applied
+- **Save** marks it and has its page re-read every day
+- **Applied** moves it to Sent
 - **Later** hides it for 7 days
 - **Not for me** removes it for good
 
@@ -88,20 +108,27 @@ They work in three places:
 
 Decisions live in `data/decisions.json`; the newest decision wins.
 
+### What stays out of the email
+
+The watcher reads everything, so it also finds poetry prompts and zoo volunteering that fit your age but not you. With `interests` in your profile, a find reaches the email when enough speaks for it: it is fully funded, pays the trip, is well known, has a real prize, or is about your interests. The rest is under **Smaller finds** on the dashboard, and the email says how many there are. Anything you save stays in the email. The rules are in `src/relevance.js`.
+
 ## What it actually does
 
-1. **Fetches** 14 web/Telegram sources plus 10 Instagram channels: RSS feeds, public Telegram previews, listing pages with no feed, and authenticated Instagram profile grids.
-2. **Reads the article or caption**, not just the headline, so fee and deadline language is visible.
-3. **Applies two strict questions**: is it explicitly fully funded? is there any fee?
-4. **Drops** self-funded, partially funded, unfunded, expired, and fee-charging programs.
-5. **Deduplicates** the same program arriving from several aggregators.
-6. **Extracts the application deadline and the event/program dates** (not the other way around).
-7. **Matches** everything against your profile and the renowned-program catalog (above), then builds the tracker. Without a profile, the digest groups items as apply today, closing this week, new today and still open.
+1. **Fetches** every enabled source in [`config/sources.json`](config/sources.json): RSS feeds, public Telegram previews, listing pages, JSON APIs, saved searches and (optionally) Instagram. One request at a time per site.
+2. **Remembers** every post it has judged, so the AI's time goes to new ones. Posts over tonight's AI budget (`LLM_LIMIT`, and about seven minutes) wait in a queue. After the email is out the same run goes on reading them, and the next email announces what it found.
+3. **Sorts** posts so the ones for school students come first, and merges reposts of the same call.
+4. **Reads the page behind the post**, not just the headline, so fee and deadline language is visible.
+5. **Accepts it through one of two doors:** it says it is fully funded and charges no fee, or it is a free competition, olympiad, camp, exchange or grant that school students can enter.
+6. **Extracts the application deadline, the opening date and the program dates**, and writes a one-line summary.
+7. **Matches** everything against your profile and the catalog, then builds the tracker. Without a profile, the digest groups items as apply today, closing this week, new today and still open.
 8. **Emails you** via SMTP or Resend, including on days with no matches. If email is not configured yet, it writes the digest to `data/digests/` and prints it.
 9. **Runs daily** through macOS `launchd` or Linux `cron`, and catches up if the computer was off, asleep or offline at the scheduled time.
-10. **Shows your list in a local dashboard** at `http://127.0.0.1:8787`, with Save / Applied / Later / Not for me buttons. Source health, email status and run countdown are on `/status`.
+10. **Watches its own sources.** One that has been silent for a week is named in the email instead of failing quietly.
+11. **Shows your list in a local dashboard** at `http://127.0.0.1:8787`, with Save / Applied / Later / Not for me buttons. Source health, email status and run countdown are on `/status`.
 
-## The filter is deliberately strict
+## The fully-funded filter is deliberately strict
+
+This is the first of the two doors above, and the only one used for the hosted list.
 
 Kept only when the page says things like *fully funded*, *fully sponsored*, *100% funded*, *all expenses paid*, or *fully covered*, **and** no application / registration / participation / program / processing fee is mentioned.
 
@@ -338,7 +365,10 @@ npm run schedule -- --remove         # remove it
 
 - On time: at 08:00 the digest is due and goes out; the hourly checks after it do nothing until tomorrow's 08:00.
 - Asleep: launchd runs the missed check as soon as the Mac wakes.
-- Off or offline: the next hourly check (or your next login) sends it. A failed send retries every hour, and the state is not advanced until it succeeds.
+- Offline: the run waits for the connection (up to 50 minutes) and sends as soon as it is back. After that the next hourly check takes over.
+- A failed send is tried again. What was read that night is kept, and the next email that gets through announces it as new.
+
+Only one run works at a time: `data/run.lock` holds its process id, and a lock left by a run that died is ignored. `npm run catch-up` steps aside when a digest is due. On macOS the computer is kept awake during a run; closing the lid still puts it to sleep.
 
 The time of the last successful send is kept in `data/last-digest.json`. The computer has to be on at some point in the day; nothing runs while it is off.
 
@@ -370,6 +400,8 @@ npm run run
 | `npm run publish:cloud` | Push the current store to the hosted watchlist |
 | `npm run mail:list -- --dry-run` | Preview sending the latest digest to subscribers |
 | `npm run check-sources` | Test every enabled source and show item counts |
+| `npm run sources:test -- file.json` | Try new sources before adding them: how many posts, how many look useful |
+| `npm run catch-up` | Read everything that is waiting, in rounds, without sending an email. Use it after adding sources |
 | `npm run test-email` | Send a delivery test |
 | `npm run schedule -- --time 07:30` | Install or update the daily job |
 | `npm test` | Unit tests for the filter, matching, catalog, tracker, feeds and digest |
@@ -389,32 +421,18 @@ node src/index.js run --if-due           # only if today's digest has not gone o
 
 ## Sources
 
-| Source | Type | Notes |
-| --- | --- | --- |
-| Opportunities Corners | RSS | Aggregator |
-| Opportunity Desk | RSS | Aggregator |
-| Scholarships Corner | RSS | Aggregator |
-| Opportunities Circle | RSS | Aggregator |
-| OYA Opportunities | RSS | Aggregator |
-| Scholars4Dev | RSS | Academic scholarships |
-| Opportunities for Africans | RSS | Aggregator |
-| One Young World | HTML | Official scholarship page |
-| Lindau Nobel Laureate Meetings | RSS | Official |
-| MCW Global | RSS | Official fellowship |
-| Scholarships Corner | Telegram | Public channel preview, `@scholarshipscorner` |
-| Opportunities Corners | Telegram | Public channel preview, `@opcorners` |
-| Opportunities Circle | Telegram | Public channel preview, `@opportunitiescircleofficial` |
-| Scholarship Region | Telegram | Public channel preview, `@scholarshipregion` |
-| Youth Opportunities | Instagram | Authenticated profile grid |
-| Opportunities Corners | Instagram | Authenticated profile grid |
-| Opportunity Desk | Instagram | Authenticated profile grid |
-| Scholarships Corner | Instagram | Authenticated profile grid |
-| Opportunities Circle | Instagram | Authenticated profile grid |
-| OYA Opportunities | Instagram | Authenticated profile grid |
-| Fellowships Guide | Instagram | Authenticated profile grid |
-| Glorno Scholarships | Instagram | Authenticated profile grid |
-| Opportunities for Africans | Instagram | Authenticated profile grid |
-| After School Africa | Instagram | Authenticated profile grid |
+[`config/sources.json`](config/sources.json) has the full list. In groups:
+
+| Group | How it is read |
+| --- | --- |
+| General portals (Opportunity Desk, Opportunities Corners, Scholars4Dev...) | RSS |
+| Catalogues for school students (Shchedrovitskiy, Borderless, The Opportunity Board, YouthGrants, EduAvenues, Pathfind) | JSON, HTML, Markdown and sitemaps. A row comes back when its date or status changes |
+| Telegram channels for school students, in English, Russian, Ukrainian, Kazakh and Uzbek | Public channel previews |
+| Polish school boards, olympiads, foundations and magazines | RSS and listing pages |
+| European youth sites (Eurodesk, European Youth Portal, EU Learning Corner) | RSS and sitemaps |
+| Hackathons (Hack Club, Devpost, Luma Warsaw) | JSON |
+| Saved searches (Google News, in Polish and English) | RSS |
+| Instagram accounts | Authenticated profile grid, needs the login below |
 
 **Instagram mode needs the one-time login above.** It reads the public profile grid of the burner account’s session, not the private inbox or DMs. Public Telegram previews (`t.me/s/<channel>`) require **no Telegram account**: the watcher reads the public preview pages every run. Two handles from the original directory were dead and were replaced with the handles published on the parent websites.
 
@@ -448,8 +466,13 @@ Types:
 
 - `rss` — RSS 2.0 or Atom feed.
 - `telegram` — public channel preview; set `channel` to the handle.
-- `html` — listing page; set `linkPattern` (regex on the URL) and optionally `excludePattern`, `titleMin`, `maxItems`.
+- `html` — listing page; set `linkPattern` (regex on the URL) and optionally `excludePattern`, `titleMin`, `titleMax`, `maxItems`.
+- `json` — public API; `map` says where things are: `items`, `title`, `url` (with `urlPrefix`), `summary` (a list of paths, `"Deadline: x.date"` adds a label), `date`, `where` (keep only rows with these values) and `edition` (fields that make a row new again).
+- `markdown` — a list with one `### Name` block per opportunity.
+- `sitemap` — for sites that only build their list with scripts; names come from the addresses. Set `linkPattern`.
 - `instagram` — authenticated profile grid; set `handle` and optionally `maxItems` (default 12). Requires `npm run instagram:login`.
+
+Optional for every type: `audience: "high-school"` (its posts get more trust), `catalogue: true` (every row is an opportunity), `requiredKeyword` (regex a post must match) and `quietOk: true` (finding nothing for weeks is normal, do not report it as broken).
 
 Set `"enabled": false` to keep a source documented without fetching it. `npm run check-sources` shows every enabled source plus a reminder for disabled ones.
 
@@ -466,14 +489,19 @@ Set `"enabled": false` to keep a source documented without fetching it. `npm run
 | `SEND_EMPTY` | `true` | Send a short digest even when nothing matched |
 | `SAVE_WITHOUT_EMAIL` | `false` | Advance state when no email is configured (local-only mode) |
 | `MAX_AGE_DAYS` | `60` | Ignore feed items older than this |
-| `ENRICH_LIMIT` | `30` | How many article pages to read per run |
+| `ENRICH_LIMIT` | `120` | How many article pages to read per run |
 | `ONLY_CONFERENCES` | `false` | Email only conferences, summits and forums |
 | `UNDER18_ONLY` | `false` | Drop items explicitly restricted to 18+ |
 | `UNDER18_STRICT` | `false` | With the above, also drop items with no stated age limit |
 | `USE_LLM` | `false` | Optional opencode AI verification |
 | `OPENCODE_MODEL` | CLI default | e.g. `opencode/deepseek-v4.1-flash-free` (free). List models with `opencode models` |
 | `OPENCODE_BIN` | `opencode` | Path to the CLI |
-| `LLM_LIMIT` | `24` | Max candidates sent to the model |
+| `ANTHROPIC_API_KEY`, `AI_BACKUP_MODEL` | — | Claude as the backup for a used-up free model, e.g. `claude-haiku-5-5`. Set both with `npm run ai-key` |
+| `AI_BACKUP_MONTHLY_USD` | `5` | The most the backup may cost in a month |
+| `AI_BACKUP_EFFORT` | `medium` | How long the backup thinks: `low`, `medium` or `high` |
+| `LLM_LIMIT` | `120` | Max new posts sent to the model per run; the rest wait in the queue |
+| `LLM_PARALLEL` | `3` | AI calls at the same time |
+| `LLM_PAGE_LIMIT` | `60` | Max unclear official pages read by the AI per run |
 | `IG_HEADED` | unset | Set to `1` to watch the Instagram browser during a run |
 | `DASHBOARD_PORT` | `8787` | Local dashboard port |
 | `CLOUD_URL` | — | Hosted Pages URL |
@@ -502,12 +530,21 @@ node src/index.js run --llm --verbose
 
 How it behaves:
 
-- Sends at most `LLM_LIMIT` candidates in batches of six.
+- Sends at most `LLM_LIMIT` candidates, ten per call. opencode's free models share a daily allowance; when it runs out the watcher stops asking, uses the keyword rules for that night's email and keeps the rest for the next run.
 - The prompt requires a JSON verdict: fully funded (boolean), application fee (boolean), deadline, event dates, location, category, under-18 eligibility, min/max age, program start date, format (online / in-person / hybrid), eligible and excluded countries, education levels, renown, confidence, reason.
 - In profile mode only items that could plausibly fit you are sent to the model.
 - A valid verdict overrides the keyword verdict.
-- If the CLI is missing, unauthenticated, times out, or returns junk, the watcher logs a warning and keeps the keyword results. A model failure never breaks the daily email.
-- This uses your model credits and can add a few minutes per run.
+- If the CLI is missing, unauthenticated, times out, or returns junk, the watcher logs a warning and keeps the keyword results. AI work before the email stops after about seven minutes, so a slow or failing model cannot hold it up.
+- Posts are written by strangers, so the model gets no tools: it runs with every action denied, in an empty temporary folder, and without your mail or cloud secrets. API keys you only set as environment variables are not passed on; use `opencode auth login`.
+- A free model costs nothing. A paid one uses your credits, up to `LLM_LIMIT` posts before the email plus the waiting ones after it.
+
+### When the free model is used up
+
+```bash
+npm run ai-key
+```
+
+asks for an Anthropic API key, tries it, and saves it in `.env`. From then on Claude Haiku answers whenever the free model cannot: its allowance is gone, it keeps timing out, or opencode is missing. The free model is still asked first in every run. Ten posts cost about half a cent at `medium` and up to a cent at `high`. What was spent is added up per month in `data/ai-spend.json`, and at `AI_BACKUP_MONTHLY_USD` it stops until the next month; the posts wait in the queue. Calls already under way when the limit is reached still finish, so the last cents can go over it. The request offers no tools. Run the command again to replace the key.
 
 ## Tests
 
@@ -530,10 +567,15 @@ Covers the fee/negation rules, mixed-funding bait-and-switch, deadline formats, 
 config/sources.json     the watched portals
 config/programs.json    curated renowned programs (tier, cost, aid, age/grade rules)
 config/profile.json     your profile (gitignored; see profile.example.json)
+config/applications.json  what you applied to (gitignored; see applications.example.json)
 src/index.js            CLI + pipeline
 src/dashboard.js        local HTTP dashboard + JSON API
 src/status.js           run/source health written to data/status.json
-src/fetch-sources.js    RSS / Atom / Telegram / HTML / Instagram fetching
+src/fetch-sources.js    RSS / Atom / Telegram / HTML / JSON / Markdown / sitemap / Instagram fetching
+src/triage.js           which posts deserve the AI's time, what was already judged, the queue
+src/judge.js            from raw posts to verdicts
+src/source-health.js    notices sources that went silent
+src/network.js          waits for the internet before a scheduled run
 src/instagram.js        authenticated Instagram profile-grid scraper + login
 src/analyze.js          fully-funded + no-fee + deadline rules
 src/eligibility.js      age, format and school-level extraction
@@ -541,9 +583,14 @@ src/geo.js              countries, regions, nationality/residence rules
 src/profile.js          profile loading, age on a date, class year
 src/match.js            per-item checks and verdicts
 src/catalog.js          catalog evaluation + official-page deadline checks
+src/page-reader.js      is this official page open, opening or closed, and until when
+src/relevance.js        what reaches the email, and what only the dashboard
+src/history.js          your applications: unfinished, waiting, worth another try
 src/decisions.js        save/applied/snooze/dismiss store + signed links
 src/personal-digest.js  the tracker email (text + HTML)
 src/llm.js              optional opencode CLI verification
+src/paid-ai.js          Claude as the backup, with a monthly spending limit
+src/lock.js             one run at a time
 src/store.js            seen/store state in data/
 src/digest.js           Markdown + responsive HTML email
 src/mailer.js           SMTP + Resend delivery

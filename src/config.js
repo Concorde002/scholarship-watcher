@@ -30,6 +30,13 @@ function int(value, fallback) {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
+/** An amount that cannot be read must never mean "no limit". */
+function amount(value, fallback) {
+  if (value === undefined || String(value).trim() === '') return fallback;
+  const parsed = Number(String(value).replace(',', '.'));
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+}
+
 export function loadSources() {
   const raw = readFileSync(paths.sources, 'utf8');
   const parsed = JSON.parse(raw);
@@ -37,8 +44,10 @@ export function loadSources() {
 }
 
 export function loadConfig() {
+  const llmLimit = int(process.env.LLM_LIMIT, 120);
   return {
-    enrichLimit: int(process.env.ENRICH_LIMIT, 30),
+    // Never fewer pages than posts for the AI, or posts reach it without their page text.
+    enrichLimit: Math.max(int(process.env.ENRICH_LIMIT, 120), llmLimit),
     maxAgeDays: int(process.env.MAX_AGE_DAYS, 60),
     sendEmpty: bool(process.env.SEND_EMPTY, true),
     saveWithoutEmail: bool(process.env.SAVE_WITHOUT_EMAIL, false),
@@ -48,8 +57,16 @@ export function loadConfig() {
     under18Strict: bool(process.env.UNDER18_STRICT, false),
     llmModel: process.env.OPENCODE_MODEL?.trim() || '',
     llmBin: process.env.OPENCODE_BIN?.trim() || 'opencode',
-    llmLimit: int(process.env.LLM_LIMIT, 24),
+    llmLimit,
+    llmParallel: int(process.env.LLM_PARALLEL, 3),
+    llmPageLimit: int(process.env.LLM_PAGE_LIMIT, 60),
     llmTimeoutMs: int(process.env.LLM_TIMEOUT_MS, 240_000),
+    /** Claude, asked only when the free model has nothing left. Off without a model or ANTHROPIC_API_KEY. */
+    paidAi: {
+      model: process.env.AI_BACKUP_MODEL?.trim() || '',
+      effort: process.env.AI_BACKUP_EFFORT?.trim() || 'medium',
+      monthlyUsd: amount(process.env.AI_BACKUP_MONTHLY_USD, 5),
+    },
     catalogCheckDays: int(process.env.CATALOG_CHECK_DAYS, 3),
     verifyLimit: int(process.env.VERIFY_LIMIT, 25),
     mailSubscribersPersonal: bool(process.env.MAIL_SUBSCRIBERS_PERSONAL, false),

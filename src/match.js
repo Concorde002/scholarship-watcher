@@ -11,9 +11,9 @@
  *   funding  - fully funded and fee-free, or a renowned program whose aid
  *              can cover the full cost (catalog only)
  */
-import { parseDateIn } from './analyze.js';
+import { CONTEST_KINDS, parseDateIn } from './analyze.js';
 import { FACTS_VERSION, detectDelivery, detectLevels, extractAgePolicy } from './eligibility.js';
-import { checkGeo, extractGeo } from './geo.js';
+import { checkGeo, extractGeo, geoFromSummary } from './geo.js';
 import { ageOn, interestMatches, profileCodes } from './profile.js';
 import { dateKey } from './util.js';
 
@@ -27,6 +27,8 @@ function addDays(iso, days) {
 function itemText(item) {
   return [item.title, item.summary, item.pageText].filter(Boolean).join('\n');
 }
+
+const US_CLUB = /\b(?:DECA|FBLA|BPA|HOSA|SkillsUSA|FCCLA|FFA|TSA|4-H|Science Olympiad \(Division)\b/;
 
 /**
  * Facts the matcher needs. New items carry them from classify()/the AI pass;
@@ -43,7 +45,14 @@ export function itemFacts(item) {
           return { minAge: parsed.minAge, maxAge: parsed.maxAge, label: parsed.label };
         })();
   const format = trusted && item.format ? item.format : detectDelivery(text).format;
-  const geo = trusted && item.geo ? item.geo : extractGeo(`${item.title ?? ''}\n${text}`);
+  // "Not stated" is no answer: read the text again, it may say so in words learned later.
+  const known = trusted && item.geo && item.geo.restricted != null;
+  let read = known ? null : extractGeo(`${item.title ?? ''}\n${text}`);
+  // The AI's one line often says it ("for US 11th graders") where its list of countries stayed empty.
+  if (read && read.restricted == null) read = geoFromSummary(item.tldr) ?? read;
+  // Contests of the US career clubs are for members of a chapter at your school.
+  if (read && read.restricted == null && US_CLUB.test(item.title ?? '')) read = { restricted: true, allowed: ['US'], except: [], evidence: 'for members of a US school club' };
+  const geo = known || (trusted && item.geo && read.restricted == null) ? item.geo : read;
   const levels =
     trusted && Array.isArray(item.levels) ? item.levels : detectLevels({ title: item.title, text }).levels;
   return { age, format, geo, levels };
@@ -118,7 +127,16 @@ export function checkLevel(profile, levels, { startYear = null } = {}) {
   return { result: 'fail', text: `For ${names.join(' / ')}${profile.classOf ? ` — you finish school in ${profile.classOf}` : ''}` };
 }
 
-export function checkFormat(profile, format) {
+/**
+ * @param {object} what  kind of opportunity, and whether it is worth entering
+ *   from home (a prize, or a name that carries weight). "No online programs"
+ *   is about sitting in video calls, not about sending an essay to a contest.
+ */
+export function checkFormat(profile, format, { kind = null, worthwhile = false } = {}) {
+  if (CONTEST_KINDS.includes(kind) && format !== 'in-person' && !(format === 'hybrid' && profile.formats?.includes('hybrid'))) {
+    if (worthwhile) return { result: 'pass', text: 'You enter from home' };
+    if (format === 'online') return { result: 'fail', text: 'Online contest without a real prize' };
+  }
   if (!format || format === 'unknown') return { result: 'unknown', text: 'Format not stated' };
   if ((profile.formats ?? []).includes(format)) {
     return { result: 'pass', text: format === 'hybrid' ? 'Has an in-person part' : 'In person' };
@@ -144,10 +162,10 @@ export function costLine(cost = {}) {
   const parts = [];
   switch (cost.model) {
     case 'fully-funded':
-      parts.push(cost.travelCovered ? 'Fully funded, travel included' : 'Fully funded');
+      parts.push({ true: 'Fully funded, travel included', partly: 'Fully funded, part of the travel too', false: 'Fully funded (you pay travel)' }[cost.travelCovered] ?? 'Fully funded');
       break;
     case 'free':
-      parts.push(cost.travelCovered ? 'Free, travel covered' : 'Free');
+      parts.push({ true: 'Free, travel covered', partly: 'Free, part of the travel covered' }[cost.travelCovered] ?? 'Free');
       break;
     case 'free-no-travel':
       parts.push('Free (you pay travel)');
@@ -164,6 +182,7 @@ export function costLine(cost = {}) {
               : 'no aid';
       parts.push(`${tuition ?? 'Tuition'} · ${aid}${cost.aidForInternational === false ? ' (not for internationals)' : ''}`);
       if (cost.travelCovered === false) parts.push('travel not covered');
+      else if (cost.travelCovered === true || cost.travelCovered === 'partly') parts.push(cost.travelCovered === true ? 'travel covered' : 'some travel help');
       break;
     }
     case 'paid-no-aid':
@@ -174,7 +193,7 @@ export function costLine(cost = {}) {
   }
   const fee = money(cost.applicationFee);
   if (fee && cost.applicationFee.amount > 0) {
-    parts.push(`${fee} application fee${cost.applicationFee.waivable ? ' (waivable)' : ''}`);
+    parts.push(`${fee} ${cost.applicationFee.label ?? 'application fee'}${cost.applicationFee.waivable ? ' (waivable)' : ''}`);
   }
   return parts.join(' · ');
 }
@@ -206,6 +225,11 @@ export function checkCatalogCost(profile, entry) {
 }
 
 function checkItemFunding(item) {
+  if (item.lane === 'open') {
+    if (item.applicationFee === 'charged') return { result: 'fail', text: 'Charges a fee' };
+    const label = item.freeToEnter === true || !CONTEST_KINDS.includes(item.kind) ? 'Free' : 'No entry fee mentioned';
+    return { result: 'pass', text: item.prize ? `${label} · ${item.prize}` : label };
+  }
   if (item.status === 'accepted' || item.status === undefined) {
     if (item.applicationFee === 'charged') return { result: 'fail', text: 'Charges a fee' };
     if (item.fullyFunded === false) return { result: 'fail', text: 'Not fully funded' };
@@ -259,7 +283,7 @@ export function matchItem(item, profile, { now = new Date() } = {}) {
     age: checkAge(profile, facts.age, { start, deadline: item.deadline, now, levels: facts.levels }),
     country: checkGeo(facts.geo, profileCodes(profile)),
     level: checkLevel(profile, facts.levels, { startYear }),
-    format: checkFormat(profile, facts.format),
+    format: checkFormat(profile, facts.format, { kind: item.kind, worthwhile: (item.renown ?? 0) >= 2 || Boolean(item.prize) }),
     funding: checkItemFunding(item),
   };
   const { verdict, blockers } = verdictOf(checks);
